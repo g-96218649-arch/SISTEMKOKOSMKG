@@ -1336,15 +1336,15 @@
         </div>
       </div>
 
-      <!-- Notis Sandaran Data Pencapaian (Hanya dipaparkan jika gagal dihubungi) -->
+      <!-- Notis Sandaran Data Pencapaian (Hanya dipaparkan jika gagal dihubungi & tiada data simpanan) -->
       <div id="pencapaianFallbackBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-slate-200">
           <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
           </svg>
           <div>
-            <span class="font-bold text-amber-300">Mod Pratonton Pencapaian (Data Contoh):</span>
-            Sambungan terus ke Google Sheet <code>gid=1907975673</code> disekat buat sementara waktu. Data sebenar lajur <strong>PENCAPAIAN</strong> akan dimuat automatik apabila diakses terus melalui internet.
+            <span class="font-bold text-amber-300">Tiada Data Pencapaian Buat Masa Ini:</span>
+            Sambungan terus ke Google Sheet <code>gid=1907975673</code> tidak dapat dicapai buat sementara waktu. Tiada data contoh dipaparkan dan lajur <strong>PENCAPAIAN</strong> akan dikemas kini secara automatik apabila data baharu tersedia.
           </div>
         </div>
         <button type="button" onclick="fetchPencapaianData(true)"
@@ -1676,17 +1676,7 @@
       ['Program', '20/02/2027', 'Kursus Kepimpinan AJK Tertinggi Koko — Contoh', 'Pentadbir & SU Koko', 'Bilik Seminar SMKG (8:00 pg)', 'Sekolah', 'Bengkel pengurusan fail & kepimpinan (data contoh)']
     ];
 
-    // Data Contoh Lajur PENCAPAIAN Sahaja (Sandaran luar talian)
-    const SAMPLE_PENCAPAIAN_ROWS = [
-      ['PENCAPAIAN'],
-      ['Johan'], ['Johan'], ['Johan'], ['Johan'], ['Johan'],
-      ['Naib Johan'], ['Naib Johan'], ['Naib Johan'], ['Naib Johan'],
-      ['Ketiga'], ['Ketiga'], ['Ketiga'],
-      ['Saguhati'], ['Saguhati'],
-      ['Penyertaan'], ['Penyertaan'], ['Penyertaan'], ['Penyertaan'], ['Penyertaan'], ['Penyertaan']
-    ];
-
-    // Keadaan Aplikasi (Application State)
+    // Keadaan Aplikasi (Application State) — Data contoh pencapaian dibuang
     const appState = {
       isLiveData: false,
       isCachedOffline: false,
@@ -1700,6 +1690,8 @@
       pencapaian: {
         isLiveData: false,
         isCachedOffline: false,
+        isConnectionError: false,
+        lastCsvText: '',
         columnHeader: 'PENCAPAIAN',
         counts: [],       // [{ label, count, pct }]
         totalValid: 0,
@@ -1711,6 +1703,9 @@
     // Kekunci simpanan cache luar talian (PWA Offline Fallback)
     const CACHE_KEY_TAKWIM = 'smkg_takwim_csv_cache_v1';
     const CACHE_KEY_PENCAPAIAN = 'smkg_pencapaian_csv_cache_v1';
+
+    // =========================================================================
+    // 2. LENCANA RASMI SMKG (SANDARAN SVG) & KUNCI LOGO SEKOLAH
     // =========================================================================
     function getSmkgCrestSvg(prefix, className) {
       return `
@@ -2151,30 +2146,37 @@
           throw new Error('Data CSV kosong atau format tidak lengkap.');
         }
 
+        const ok = processMatrix(matrix, true, 'Google Sheets (Langsung)');
+        if (!ok) {
+          throw new Error('Gagal memproses struktur CSV takwim.');
+        }
+
         appState.isCachedOffline = false;
         saveLocalCache(CACHE_KEY_TAKWIM, csvText);
-        processMatrix(matrix, true, 'Data Langsung Google Sheet');
+        updateSyncUI();
+
         if (showToastFeedback) {
-          showToast(`Berjaya segerak ${appState.items.length} rekod terus dari Google Sheet!`, 'success');
+          showToast(`Berjaya segerak ${appState.items.length} rekod takwim dari Google Sheets!`, 'success');
         }
       } catch (err) {
-        console.warn('Gagal menyambung terus ke Google Sheet CSV:', err);
+        console.warn('Gagal menyambung terus ke Google Sheet Takwim:', err);
         const cached = loadLocalCache(CACHE_KEY_TAKWIM);
         const cachedMatrix = cached ? parseCSV(cached.csv) : null;
 
         if (cachedMatrix && cachedMatrix.length >= 2) {
+          processMatrix(cachedMatrix, false, 'Simpanan Luar Talian (Cache)');
           appState.isCachedOffline = true;
-          processMatrix(cachedMatrix, false, 'Data Simpanan Luar Talian');
           appState.lastSyncedAt = new Date(cached.savedAt);
           updateSyncUI();
           if (showToastFeedback) {
-            showToast('Sambungan gagal. Memaparkan rekod Takwim terakhir yang disimpan.', 'warning');
+            showToast('Sambungan gagal. Memaparkan rekod takwim terakhir yang disimpan.', 'warning');
           }
         } else {
           appState.isCachedOffline = false;
           processMatrix(SAMPLE_RAW_ROWS, false, 'Mod Pratonton (Data Contoh)');
+          updateSyncUI();
           if (showToastFeedback) {
-            showToast('Tidak dapat mencapai Google Sheet buat masa ini. Memaparkan data contoh.', 'warning');
+            showToast('Sambungan disekat buat sementara. Mod pratonton contoh diaktifkan.', 'warning');
           }
         }
       } finally {
@@ -2194,34 +2196,40 @@
 
       if (appState.isLiveData) {
         if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        if (syncLabel) syncLabel.textContent = `Langsung • ${appState.items.length} rekod`;
-        if (metaText) metaText.textContent = `Disambung ke Google Sheets (${appState.items.length} rekod takwim dikesan • Kemas kini ${timeStr})`;
+        if (syncLabel) syncLabel.textContent = 'Langsung';
+        if (metaText) {
+          metaText.textContent = `Data langsung Google Sheets • ${appState.items.length} rekod dimuatkan • Kemas kini ${timeStr}`;
+        }
         if (banner) banner.classList.add('hidden');
       } else if (appState.isCachedOffline) {
         if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-sky-400';
-        if (syncLabel) syncLabel.textContent = `Cache • ${appState.items.length} rekod`;
-        if (metaText) metaText.textContent = `Mod luar talian: memaparkan ${appState.items.length} rekod takwim simpanan terakhir (${timeStr}).`;
+        if (syncLabel) syncLabel.textContent = 'Cache';
+        if (metaText) {
+          metaText.textContent = `Mod luar talian: memaparkan ${appState.items.length} rekod takwim simpanan terakhir (${timeStr})`;
+        }
         if (banner) banner.classList.add('hidden');
       } else {
         if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        if (syncLabel) syncLabel.textContent = 'Mod Contoh';
-        if (metaText) metaText.textContent = `Memaparkan ${appState.items.length} rekod takwim contoh (pratonton). Sambungkan ke rangkaian / muat naik CSV untuk data rasmi.`;
+        if (syncLabel) syncLabel.textContent = 'Pratonton';
+        if (metaText) {
+          metaText.textContent = `Mod pratonton contoh • ${appState.items.length} rekod (${timeStr})`;
+        }
         if (banner) banner.classList.remove('hidden');
       }
     }
 
     function updateDetectedHeadersUI() {
-      const container = document.getElementById('detectedHeadersList');
-      if (container) {
-        if (!appState.rawHeaders.length) {
-          container.textContent = 'Tiada lajur dikesan.';
-        } else {
-          container.innerHTML = appState.rawHeaders
-            .map(h => `<span class="inline-block px-2 py-0.5 mr-1.5 mb-1.5 rounded-lg bg-sky-500/15 text-sky-300 font-semibold">${escapeHtml(h)}</span>`)
-            .join('');
-        }
-      }
+      const listEl = document.getElementById('detectedHeadersList');
       const penEl = document.getElementById('detectedPencapaianHeader');
+
+      if (listEl) {
+        listEl.innerHTML = appState.rawHeaders.length > 0
+          ? appState.rawHeaders.map(h =>
+              `<span class="inline-block mr-1.5 mb-1.5 px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 font-semibold">${escapeHtml(h)}</span>`
+            ).join('')
+          : 'Tiada lajur dikesan lagi.';
+      }
+
       if (penEl) {
         penEl.innerHTML = appState.pencapaian.totalValid > 0
           ? `Lajur aktif: <span class="px-2 py-0.5 rounded-lg bg-amber-400/20 text-amber-300 font-bold">${escapeHtml(appState.pencapaian.columnHeader)}</span> (${appState.pencapaian.totalValid} rekod sah, ${appState.pencapaian.counts.length} kategori)`
@@ -2229,12 +2237,32 @@
       }
     }
 
+    // Tetapkan paparan pencapaian kepada keadaan kosong (tanpa data contoh)
+    function resetPencapaianEmpty(isConnectionError = false, columnHeader = 'PENCAPAIAN', totalBlank = 0) {
+      appState.pencapaian = {
+        isLiveData: !isConnectionError,
+        isCachedOffline: false,
+        isConnectionError,
+        lastCsvText: isConnectionError ? appState.pencapaian.lastCsvText : '',
+        columnHeader,
+        counts: [],
+        totalValid: 0,
+        totalBlank,
+        lastSyncedAt: new Date()
+      };
+      updatePencapaianUI();
+      updateDetectedHeadersUI();
+      renderPencapaianCharts();
+    }
+
     // Ambil data khas Analitik Pencapaian Murid (HANYA lajur PENCAPAIAN)
-    async function fetchPencapaianData(showToastFeedback = false) {
+    async function fetchPencapaianData(showToastFeedback = false, isSilent = false) {
       const icon = document.getElementById('pencapaianRefreshIcon');
       const pill = document.getElementById('pencapaianSourcePill');
-      if (icon) icon.classList.add('animate-spin');
-      if (pill) pill.textContent = 'Menyegerak...';
+      const prevTotal = appState.pencapaian.totalValid;
+
+      if (!isSilent && icon) icon.classList.add('animate-spin');
+      if (!isSilent && pill) pill.textContent = 'Menyegerak...';
 
       try {
         const sep = PENCAPAIAN_SHEET_CSV_URL.includes('?') ? '&' : '?';
@@ -2245,14 +2273,40 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const csvText = await response.text();
+        if (isSilent && csvText === appState.pencapaian.lastCsvText && appState.pencapaian.isLiveData) {
+          return;
+        }
+
         const matrix = parseCSV(csvText);
-        appState.pencapaian.isCachedOffline = false;
-        const ok = processPencapaianMatrix(matrix, true);
-        if (!ok) throw new Error('Lajur PENCAPAIAN tidak ditemui.');
+        if (!matrix || matrix.length === 0) {
+          saveLocalCache(CACHE_KEY_PENCAPAIAN, csvText);
+          resetPencapaianEmpty(false, 'PENCAPAIAN', 0);
+          appState.pencapaian.lastCsvText = csvText;
+          if (showToastFeedback) {
+            showToast('Sambungan berjaya, tetapi data pencapaian masih kosong.', 'warning');
+          }
+          return;
+        }
+
+        const ok = processPencapaianMatrix(matrix, true, false, csvText);
+        if (!ok) {
+          resetPencapaianEmpty(false, 'PENCAPAIAN', 0);
+          appState.pencapaian.lastCsvText = csvText;
+          if (showToastFeedback) {
+            showToast('Lajur PENCAPAIAN masih kosong atau belum wujud. Paparan dibiarkan kosong.', 'warning');
+          }
+          return;
+        }
 
         saveLocalCache(CACHE_KEY_PENCAPAIAN, csvText);
+
         if (showToastFeedback) {
-          showToast(`Berjaya segerak ${appState.pencapaian.totalValid} rekod lajur PENCAPAIAN!`, 'success');
+          const msg = appState.pencapaian.totalValid > 0
+            ? `Berjaya segerak ${appState.pencapaian.totalValid} rekod lajur PENCAPAIAN!`
+            : 'Sambungan berjaya, tetapi belum ada rekod dalam lajur PENCAPAIAN.';
+          showToast(msg, appState.pencapaian.totalValid > 0 ? 'success' : 'warning');
+        } else if (isSilent && appState.pencapaian.totalValid > 0 && appState.pencapaian.totalValid !== prevTotal) {
+          showToast(`Data pencapaian baharu dikesan (${appState.pencapaian.totalValid} rekod)!`, 'success');
         }
       } catch (err) {
         console.warn('Gagal menyambung terus ke Google Sheet Pencapaian:', err);
@@ -2260,23 +2314,23 @@
         const cachedMatrix = cached ? parseCSV(cached.csv) : null;
 
         if (cachedMatrix && cachedMatrix.length >= 2) {
-          appState.pencapaian.isCachedOffline = true;
-          const okCached = processPencapaianMatrix(cachedMatrix, false);
-          if (okCached) {
+          const okCached = processPencapaianMatrix(cachedMatrix, false, true, cached.csv);
+          if (okCached && appState.pencapaian.totalValid > 0) {
             appState.pencapaian.lastSyncedAt = new Date(cached.savedAt);
             updatePencapaianUI();
             if (showToastFeedback) {
               showToast('Sambungan gagal. Memaparkan rekod Pencapaian terakhir yang disimpan.', 'warning');
             }
           } else {
-            appState.pencapaian.isCachedOffline = false;
-            processPencapaianMatrix(SAMPLE_PENCAPAIAN_ROWS, false);
+            resetPencapaianEmpty(true);
+            if (showToastFeedback) {
+              showToast('Tiada data pencapaian tersedia buat masa ini. Paparan dibiarkan kosong.', 'warning');
+            }
           }
         } else {
-          appState.pencapaian.isCachedOffline = false;
-          processPencapaianMatrix(SAMPLE_PENCAPAIAN_ROWS, false);
+          resetPencapaianEmpty(true);
           if (showToastFeedback) {
-            showToast('Tidak dapat mencapai Google Sheet Pencapaian buat masa ini. Memaparkan data contoh.', 'warning');
+            showToast('Tidak dapat mencapai Google Sheet Pencapaian buat masa ini. Paparan dibiarkan kosong.', 'warning');
           }
         }
       } finally {
@@ -2284,9 +2338,9 @@
       }
     }
 
-    // Cari & proses HANYA lajur bernama PENCAPAIAN
-    function processPencapaianMatrix(matrix, isLive) {
-      if (!matrix || matrix.length < 2) return false;
+    // Cari & proses HANYA lajur bernama PENCAPAIAN (menyokong helaian yang masih kosong)
+    function processPencapaianMatrix(matrix, isLive, isCachedOffline = false, csvText = '') {
+      if (!matrix || matrix.length < 1) return false;
 
       let headerRowIdx = -1;
       let colIdx = -1;
@@ -2352,6 +2406,9 @@
 
       appState.pencapaian = {
         isLiveData: isLive,
+        isCachedOffline,
+        isConnectionError: false,
+        lastCsvText: csvText,
         columnHeader,
         counts,
         totalValid,
@@ -2388,7 +2445,7 @@
         ? `${String(p.lastSyncedAt.getHours()).padStart(2, '0')}:${String(p.lastSyncedAt.getMinutes()).padStart(2, '0')}`
         : '-';
 
-      if (p.isLiveData) {
+      if (p.isLiveData && p.totalValid > 0) {
         if (banner) banner.classList.add('hidden');
         if (pill) {
           pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 shrink-0';
@@ -2397,7 +2454,16 @@
         if (meta) {
           meta.innerHTML = `Sumber aktif: lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> sahaja (${p.totalValid} rekod sah${p.totalBlank ? `, ${p.totalBlank} sel kosong dikecualikan` : ''} • Kemas kini ${timeStr})`;
         }
-      } else if (p.isCachedOffline) {
+      } else if (p.isLiveData && p.totalValid === 0) {
+        if (banner) banner.classList.add('hidden');
+        if (pill) {
+          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 shrink-0';
+          pill.textContent = 'Kosong';
+        }
+        if (meta) {
+          meta.innerHTML = `Belum ada rekod dalam lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span>. Paparan akan dikemas kini secara automatik apabila data baharu dimasukkan (Semakan ${timeStr}).`;
+        }
+      } else if (p.isCachedOffline && p.totalValid > 0) {
         if (banner) banner.classList.add('hidden');
         if (pill) {
           pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 shrink-0';
@@ -2409,11 +2475,11 @@
       } else {
         if (banner) banner.classList.remove('hidden');
         if (pill) {
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-300 shrink-0';
-          pill.textContent = 'Mod Contoh';
+          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 shrink-0';
+          pill.textContent = 'Tiada Data';
         }
         if (meta) {
-          meta.innerHTML = `Memaparkan data contoh lajur <span class="font-semibold text-amber-300">PENCAPAIAN</span> (${p.totalValid} rekod pratonton).`;
+          meta.innerHTML = `Tiada data pencapaian buat masa ini (lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> dibiarkan kosong sehingga data baharu tersedia).`;
         }
       }
     }
@@ -2657,7 +2723,7 @@
         if (donutWrap) {
           donutWrap.innerHTML = '';
           if (data.length === 0 || p.totalValid === 0) {
-            donutWrap.innerHTML = emptyStateHtml('Tiada rekod sah ditemui dalam lajur PENCAPAIAN.');
+            donutWrap.innerHTML = emptyStateHtml('Belum ada data pencapaian. Paparan akan dikemas kini secara automatik apabila data baharu dimasukkan.');
           } else {
             const slices = data.slice(0, 7).map((d, i) => ({ ...d, color: palette[i % palette.length] }));
             if (data.length > 7) {
@@ -2747,7 +2813,7 @@
         if (barWrap) {
           barWrap.innerHTML = '';
           if (data.length === 0 || p.totalValid === 0) {
-            barWrap.innerHTML = emptyStateHtml('Tiada rekod sah ditemui dalam lajur PENCAPAIAN.');
+            barWrap.innerHTML = emptyStateHtml('Belum ada data pencapaian. Paparan akan dikemas kini secara automatik apabila data baharu dimasukkan.');
           } else {
             const containerWidth = Math.max(280, barWrap.clientWidth || 480);
             const padX = 8;
@@ -3846,6 +3912,13 @@
       handleInitialHash();
       fetchSheetData(false);
       fetchPencapaianData(false);
+
+      // Semakan berkala senyap untuk kemas kini automatik apabila terdapat data pencapaian baharu
+      setInterval(() => {
+        if (navigator.onLine && !document.hidden) {
+          fetchPencapaianData(false, true);
+        }
+      }, 60000);
     });
   </script>
 </body>
