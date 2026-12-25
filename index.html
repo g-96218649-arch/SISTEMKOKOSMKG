@@ -6,6 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Koko SMKG | Portal Pengurusan Kokurikulum Bersepadu</title>
 
+  <!-- Tetapan PWA (Progressive Web App) & Ikon Lencana Rasmi SMKG -->
+  <meta name="description" content="Sistem Pengurusan Kokurikulum SMK Georgetown menggabungkan pangkalan data murid, rekod kehadiran mingguan, pentaksiran PAJSK, takwim serta analitik pencapaian murid." />
+  <meta name="theme-color" content="#070d1a" />
+  <meta name="application-name" content="KOKO SMKG" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KOKO SMKG" />
+  <meta name="msapplication-TileColor" content="#070d1a" />
+  <meta name="msapplication-TileImage" content="https://iili.io/DkRzuBzh.png" />
+  <link id="pwaFavicon" rel="icon" type="image/png" href="https://iili.io/DkRzuBzh.png" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" sizes="192x192" href="https://iili.io/DkRzuBzh.png" />
+  <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
+
   <!-- Fon Moden Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1532,6 +1546,43 @@
             <div id="detectedPencapaianHeader" class="text-xs theme-text-muted">Memuatkan...</div>
           </div>
         </div>
+
+        <div id="pwaInfoBox" class="p-4 rounded-2xl theme-soft border theme-border space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-white">4. Aplikasi Web Progresif (PWA) &amp; Pemasangan</h4>
+            <span id="pwaModeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-400/25">Pelayar Web</span>
+          </div>
+          <p class="theme-text-muted text-xs leading-relaxed">
+            Sistem ini dilengkapi konfigurasi <strong>PWA</strong> menggunakan lencana rasmi SMK Georgetown, pintasan menu pantas dan simpanan cache data Google Sheet untuk capaian luar talian.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="px-3 py-2 rounded-xl bg-slate-900/50 border theme-border">
+              <div class="theme-text-subtle uppercase font-bold tracking-wider text-[10px]">Manifest &amp; Lencana</div>
+              <div id="pwaManifestStatus" class="text-slate-100 font-semibold mt-0.5">Menyediakan...</div>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-slate-900/50 border theme-border">
+              <div class="theme-text-subtle uppercase font-bold tracking-wider text-[10px]">Service Worker</div>
+              <div id="pwaSwStatus" class="text-slate-100 font-semibold mt-0.5">Menyemak...</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" id="pwaInstallActionBtn" onclick="installPwa()"
+              class="btn-accent inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold">
+              Pasang Aplikasi (PWA)
+            </button>
+            <button type="button" onclick="downloadManifestFile()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold theme-card border theme-border text-slate-200 hover:border-amber-400 transition">
+              Muat Turun manifest.json
+            </button>
+            <button type="button" onclick="downloadServiceWorkerFile()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold theme-card border theme-border text-slate-200 hover:border-amber-400 transition">
+              Muat Turun sw.js
+            </button>
+          </div>
+          <p class="text-[11px] theme-text-subtle leading-relaxed">
+            <em>Nota hosting:</em> Untuk pemasangan penuh ala aplikasi telefon (WebAPK Android/Chrome &amp; cache luar talian penuh), muat naik fail HTML ini (dinamakan <code>index.html</code>) bersama fail <code>manifest.json</code> dan <code>sw.js</code> di atas ke pelayan HTTPS seperti GitHub Pages atau Netlify.
+          </p>
+        </div>
       </div>
       <div class="px-6 py-4 border-t theme-border theme-soft flex justify-end">
         <button type="button" onclick="closeModal('guideModal')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">
@@ -1638,6 +1689,7 @@
     // Keadaan Aplikasi (Application State)
     const appState = {
       isLiveData: false,
+      isCachedOffline: false,
       sourceLabel: 'Menyambung...',
       rawHeaders: [],
       rawRows: [],
@@ -1647,6 +1699,7 @@
       lastSyncedAt: null,
       pencapaian: {
         isLiveData: false,
+        isCachedOffline: false,
         columnHeader: 'PENCAPAIAN',
         counts: [],       // [{ label, count, pct }]
         totalValid: 0,
@@ -1655,11 +1708,9 @@
       }
     };
 
-    // =========================================================================
-    // 2. LENCANA VEKTOR SMKG ("UNA MENTE") & LOGO PNG PILIHAN
-    //    Susunan 4 suku selari dengan lencana rasmi SMKG:
-    //    Kiri Atas: Emas + Pokok Pinang | Kanan Atas: Hitam + Buku Terbuka
-    //    Kiri Bawah: Hitam + Ombak Selat | Kanan Bawah: Emas + Obor Ilmu
+    // Kekunci simpanan cache luar talian (PWA Offline Fallback)
+    const CACHE_KEY_TAKWIM = 'smkg_takwim_csv_cache_v1';
+    const CACHE_KEY_PENCAPAIAN = 'smkg_pencapaian_csv_cache_v1';
     // =========================================================================
     function getSmkgCrestSvg(prefix, className) {
       return `
@@ -2100,15 +2151,31 @@
           throw new Error('Data CSV kosong atau format tidak lengkap.');
         }
 
+        appState.isCachedOffline = false;
+        saveLocalCache(CACHE_KEY_TAKWIM, csvText);
         processMatrix(matrix, true, 'Data Langsung Google Sheet');
         if (showToastFeedback) {
           showToast(`Berjaya segerak ${appState.items.length} rekod terus dari Google Sheet!`, 'success');
         }
       } catch (err) {
         console.warn('Gagal menyambung terus ke Google Sheet CSV:', err);
-        processMatrix(SAMPLE_RAW_ROWS, false, 'Mod Pratonton (Data Contoh)');
-        if (showToastFeedback) {
-          showToast('Tidak dapat mencapai Google Sheet buat masa ini. Memaparkan data contoh.', 'warning');
+        const cached = loadLocalCache(CACHE_KEY_TAKWIM);
+        const cachedMatrix = cached ? parseCSV(cached.csv) : null;
+
+        if (cachedMatrix && cachedMatrix.length >= 2) {
+          appState.isCachedOffline = true;
+          processMatrix(cachedMatrix, false, 'Data Simpanan Luar Talian');
+          appState.lastSyncedAt = new Date(cached.savedAt);
+          updateSyncUI();
+          if (showToastFeedback) {
+            showToast('Sambungan gagal. Memaparkan rekod Takwim terakhir yang disimpan.', 'warning');
+          }
+        } else {
+          appState.isCachedOffline = false;
+          processMatrix(SAMPLE_RAW_ROWS, false, 'Mod Pratonton (Data Contoh)');
+          if (showToastFeedback) {
+            showToast('Tidak dapat mencapai Google Sheet buat masa ini. Memaparkan data contoh.', 'warning');
+          }
         }
       } finally {
         if (heroIcon) heroIcon.classList.remove('animate-spin');
@@ -2129,6 +2196,11 @@
         if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         if (syncLabel) syncLabel.textContent = `Langsung • ${appState.items.length} rekod`;
         if (metaText) metaText.textContent = `Disambung ke Google Sheets (${appState.items.length} rekod takwim dikesan • Kemas kini ${timeStr})`;
+        if (banner) banner.classList.add('hidden');
+      } else if (appState.isCachedOffline) {
+        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-sky-400';
+        if (syncLabel) syncLabel.textContent = `Cache • ${appState.items.length} rekod`;
+        if (metaText) metaText.textContent = `Mod luar talian: memaparkan ${appState.items.length} rekod takwim simpanan terakhir (${timeStr}).`;
         if (banner) banner.classList.add('hidden');
       } else {
         if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
@@ -2174,17 +2246,38 @@
 
         const csvText = await response.text();
         const matrix = parseCSV(csvText);
+        appState.pencapaian.isCachedOffline = false;
         const ok = processPencapaianMatrix(matrix, true);
         if (!ok) throw new Error('Lajur PENCAPAIAN tidak ditemui.');
 
+        saveLocalCache(CACHE_KEY_PENCAPAIAN, csvText);
         if (showToastFeedback) {
           showToast(`Berjaya segerak ${appState.pencapaian.totalValid} rekod lajur PENCAPAIAN!`, 'success');
         }
       } catch (err) {
         console.warn('Gagal menyambung terus ke Google Sheet Pencapaian:', err);
-        processPencapaianMatrix(SAMPLE_PENCAPAIAN_ROWS, false);
-        if (showToastFeedback) {
-          showToast('Tidak dapat mencapai Google Sheet Pencapaian buat masa ini. Memaparkan data contoh.', 'warning');
+        const cached = loadLocalCache(CACHE_KEY_PENCAPAIAN);
+        const cachedMatrix = cached ? parseCSV(cached.csv) : null;
+
+        if (cachedMatrix && cachedMatrix.length >= 2) {
+          appState.pencapaian.isCachedOffline = true;
+          const okCached = processPencapaianMatrix(cachedMatrix, false);
+          if (okCached) {
+            appState.pencapaian.lastSyncedAt = new Date(cached.savedAt);
+            updatePencapaianUI();
+            if (showToastFeedback) {
+              showToast('Sambungan gagal. Memaparkan rekod Pencapaian terakhir yang disimpan.', 'warning');
+            }
+          } else {
+            appState.pencapaian.isCachedOffline = false;
+            processPencapaianMatrix(SAMPLE_PENCAPAIAN_ROWS, false);
+          }
+        } else {
+          appState.pencapaian.isCachedOffline = false;
+          processPencapaianMatrix(SAMPLE_PENCAPAIAN_ROWS, false);
+          if (showToastFeedback) {
+            showToast('Tidak dapat mencapai Google Sheet Pencapaian buat masa ini. Memaparkan data contoh.', 'warning');
+          }
         }
       } finally {
         if (icon) icon.classList.remove('animate-spin');
@@ -2303,6 +2396,15 @@
         }
         if (meta) {
           meta.innerHTML = `Sumber aktif: lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> sahaja (${p.totalValid} rekod sah${p.totalBlank ? `, ${p.totalBlank} sel kosong dikecualikan` : ''} • Kemas kini ${timeStr})`;
+        }
+      } else if (p.isCachedOffline) {
+        if (banner) banner.classList.add('hidden');
+        if (pill) {
+          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 shrink-0';
+          pill.textContent = 'Cache';
+        }
+        if (meta) {
+          meta.innerHTML = `Mod luar talian: memaparkan lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> simpanan terakhir (${p.totalValid} rekod sah • ${timeStr}).`;
         }
       } else {
         if (banner) banner.classList.remove('hidden');
@@ -2828,6 +2930,7 @@
     }
 
     function openGuideModal() {
+      updatePwaStatusUI();
       openModal('guideModal');
     }
 
@@ -3234,10 +3337,513 @@
     // =========================================================================
     // 9. PERMULAAN APLIKASI
     // =========================================================================
+    // 8B. PROGRESSIVE WEB APP (PWA) — MANIFEST, IKON LENCANA & SERVICE WORKER
+    // =========================================================================
+    let deferredInstallPrompt = null;
+    const pwaState = {
+      manifestStatus: 'Menyediakan...',
+      swStatus: 'Menyemak...',
+      isStandalone: false,
+      canInstall: false
+    };
+
+    function saveLocalCache(key, csvText) {
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          csv: csvText,
+          savedAt: new Date().toISOString()
+        }));
+      } catch (e) {
+        // Abaikan jika storan disekat dalam persekitaran pratonton
+      }
+    }
+
+    function loadLocalCache(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.csv === 'string' && parsed.csv.trim() !== '') {
+          return parsed;
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    function isRunningStandalone() {
+      try {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getSafeBaseUrl() {
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          return window.location.href.split('#')[0].split('?')[0];
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // Jana ikon aplikasi segi empat sama (192x192 & 512x512) daripada lencana sekolah
+    function buildPwaIcons() {
+      const fallbackIcons = [
+        { src: SCHOOL_LOGO_URL, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ];
+
+      return new Promise((resolve) => {
+        try {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            try {
+              const createSquareIcon = (size, padRatio) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#070d1a';
+                ctx.fillRect(0, 0, size, size);
+
+                const pad = size * padRatio;
+                const avail = size - pad * 2;
+                const iw = img.naturalWidth || size;
+                const ih = img.naturalHeight || size;
+                const scale = Math.min(avail / iw, avail / ih);
+                const dw = iw * scale;
+                const dh = ih * scale;
+                ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+                return canvas.toDataURL('image/png');
+              };
+
+              const icon192 = createSquareIcon(192, 0.08);
+              const icon512 = createSquareIcon(512, 0.08);
+              const iconMask = createSquareIcon(512, 0.14);
+
+              const fav = document.getElementById('pwaFavicon');
+              const apple = document.getElementById('pwaAppleIcon');
+              if (fav) fav.href = icon192;
+              if (apple) apple.href = icon192;
+
+              resolve([
+                { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+                { src: iconMask, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+              ]);
+            } catch (err) {
+              resolve(fallbackIcons);
+            }
+          };
+          img.onerror = () => resolve(fallbackIcons);
+          img.src = SCHOOL_LOGO_URL;
+        } catch (err) {
+          resolve(fallbackIcons);
+        }
+      });
+    }
+
+    function buildPwaManifestObj(icons, forDownload = false) {
+      const baseUrl = forDownload ? null : getSafeBaseUrl();
+      let startUrl = './';
+      let scopeUrl = './';
+      let appId = './';
+
+      if (baseUrl) {
+        try {
+          startUrl = baseUrl;
+          scopeUrl = new URL('./', baseUrl).href;
+          appId = new URL(baseUrl).pathname || './';
+        } catch (e) {}
+      }
+
+      const shortcutBase = baseUrl || './';
+
+      return {
+        id: appId,
+        name: 'Dashboard Koko SMKG',
+        short_name: 'KOKO SMKG',
+        description: 'Sistem Pengurusan Kokurikulum SMK Georgetown menggabungkan pangkalan data murid, rekod kehadiran mingguan, pentaksiran PAJSK, takwim serta analitik pencapaian murid.',
+        start_url: startUrl,
+        scope: scopeUrl,
+        display: 'standalone',
+        display_override: ['standalone', 'minimal-ui'],
+        orientation: 'any',
+        background_color: '#070d1a',
+        theme_color: '#070d1a',
+        lang: 'ms',
+        categories: ['education', 'productivity'],
+        icons,
+        shortcuts: [
+          {
+            name: '3 Sistem Koko',
+            short_name: '3 Sistem',
+            url: `${shortcutBase}#sistem`,
+            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+          },
+          {
+            name: 'Takwim Koko',
+            short_name: 'Takwim',
+            url: `${shortcutBase}#takwim`,
+            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+          },
+          {
+            name: 'Carta Organisasi',
+            short_name: 'Organisasi',
+            url: `${shortcutBase}#organisasi`,
+            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+          },
+          {
+            name: 'Analitik Pencapaian',
+            short_name: 'Analitik',
+            url: `${shortcutBase}#analitik`,
+            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+          }
+        ]
+      };
+    }
+
+    function getServiceWorkerCode() {
+      return [
+        '// Service Worker Rasmi — Dashboard Koko SMKG (PWA)',
+        "const CACHE_NAME = 'koko-smkg-pwa-v1';",
+        'const PRECACHE_URLS = [',
+        "  './',",
+        "  './manifest.json',",
+        "  '" + SCHOOL_LOGO_URL + "'",
+        '];',
+        '',
+        "self.addEventListener('install', (event) => {",
+        '  event.waitUntil(',
+        '    caches.open(CACHE_NAME).then((cache) =>',
+        '      Promise.allSettled(',
+        '        PRECACHE_URLS.map((url) => cache.add(url).catch(() => null))',
+        '      )',
+        '    )',
+        '  );',
+        '  self.skipWaiting();',
+        '});',
+        '',
+        "self.addEventListener('activate', (event) => {",
+        '  event.waitUntil(',
+        '    caches.keys().then((keys) =>',
+        '      Promise.all(',
+        '        keys',
+        "          .filter((key) => key.startsWith('koko-smkg-pwa-') && key !== CACHE_NAME)",
+        '          .map((key) => caches.delete(key))',
+        '      )',
+        '    ).then(() => self.clients.claim())',
+        '  );',
+        '});',
+        '',
+        'function getNormalizedSheetKey(requestUrl) {',
+        '  try {',
+        '    const u = new URL(requestUrl);',
+        "    u.searchParams.delete('t');",
+        '    return u.toString();',
+        '  } catch (e) {',
+        '    return requestUrl;',
+        '  }',
+        '}',
+        '',
+        "self.addEventListener('fetch', (event) => {",
+        '  const req = event.request;',
+        "  if (req.method !== 'GET') return;",
+        "  if (!req.url.startsWith('http')) return;",
+        '',
+        '  // Google Sheets CSV: Network-First (buang ?t= agar cache luar talian tepat)',
+        "  if (req.url.includes('docs.google.com/spreadsheets')) {",
+        '    const cacheKey = getNormalizedSheetKey(req.url);',
+        '    event.respondWith(',
+        '      fetch(req)',
+        '        .then((res) => {',
+        '          if (res && res.ok) {',
+        '            const copy = res.clone();',
+        '            caches.open(CACHE_NAME).then((c) => c.put(cacheKey, copy));',
+        '          }',
+        '          return res;',
+        '        })',
+        '        .catch(() => caches.match(cacheKey))',
+        '    );',
+        '    return;',
+        '  }',
+        '',
+        '  // Navigasi HTML: Network-First dengan sandaran cache luar talian',
+        "  if (req.mode === 'navigate') {",
+        '    event.respondWith(',
+        '      fetch(req)',
+        '        .then((res) => {',
+        '          if (res && res.ok) {',
+        '            const copy = res.clone();',
+        '            caches.open(CACHE_NAME).then((c) => c.put(req, copy));',
+        '          }',
+        '          return res;',
+        '        })',
+        "        .catch(() => caches.match(req).then((m) => m || caches.match('./')))",
+        '    );',
+        '    return;',
+        '  }',
+        '',
+        '  // Aset Statik, CDN, Fon & Lencana Sekolah: Stale-While-Revalidate',
+        '  event.respondWith(',
+        '    caches.match(req).then((cached) => {',
+        '      const networkFetch = fetch(req)',
+        '        .then((res) => {',
+        "          if (res && (res.ok || res.type === 'opaque')) {",
+        '            const copy = res.clone();',
+        '            caches.open(CACHE_NAME).then((c) => c.put(req, copy));',
+        '          }',
+        '          return res;',
+        '        })',
+        '        .catch(() => cached);',
+        '      return cached || networkFetch;',
+        '    })',
+        '  );',
+        '});',
+        '',
+        "self.addEventListener('message', (event) => {",
+        "  if (event.data && event.data.type === 'SKIP_WAITING') {",
+        '    self.skipWaiting();',
+        '  }',
+        '});'
+      ].join('\n');
+    }
+
+    async function initPwa() {
+      pwaState.isStandalone = isRunningStandalone();
+      const linkEl = document.getElementById('pwaManifestLink');
+
+      // 1) Semak jika fail fizikal ./manifest.json sudah wujud di pelayan HTTPS
+      let usedExternalManifest = false;
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const probe = await fetch('./manifest.json', { cache: 'no-store' });
+          const ct = (probe.headers.get('content-type') || '').toLowerCase();
+          if (probe.ok && (ct.includes('json') || ct.includes('manifest'))) {
+            if (linkEl) linkEl.href = './manifest.json';
+            pwaState.manifestStatus = 'Aktif (manifest.json rasmi)';
+            usedExternalManifest = true;
+          }
+        }
+      } catch (e) {}
+
+      // 2) Jika mod fail tunggal, jana Manifest Blob dinamik bersama lencana sekolah
+      if (!usedExternalManifest) {
+        try {
+          const icons = await buildPwaIcons();
+          const manifestObj = buildPwaManifestObj(icons, false);
+          const blob = new Blob([JSON.stringify(manifestObj, null, 2)], {
+            type: 'application/manifest+json'
+          });
+          const url = URL.createObjectURL(blob);
+          if (linkEl) {
+            if (linkEl.dataset.blobUrl) URL.revokeObjectURL(linkEl.dataset.blobUrl);
+            linkEl.href = url;
+            linkEl.dataset.blobUrl = url;
+          }
+          pwaState.manifestStatus = 'Aktif (lencana rasmi SMKG)';
+        } catch (err) {
+          pwaState.manifestStatus = 'Gagal menjana manifest';
+        }
+      }
+
+      updatePwaStatusUI();
+      registerServiceWorker();
+    }
+
+    async function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) {
+        pwaState.swStatus = 'Tidak disokong pelayar';
+        updatePwaStatusUI();
+        return;
+      }
+
+      const isSecureHost =
+        window.location.protocol === 'https:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      if (!isSecureHost) {
+        pwaState.swStatus = 'Perlu HTTPS (sedia dimuat turun)';
+        updatePwaStatusUI();
+        return;
+      }
+
+      try {
+        const probe = await fetch('./sw.js', { cache: 'no-store' });
+        const ct = (probe.headers.get('content-type') || '').toLowerCase();
+        if (!probe.ok || !ct.includes('javascript')) {
+          pwaState.swStatus = 'Mod fail tunggal (muat turun sw.js)';
+          updatePwaStatusUI();
+          return;
+        }
+
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        pwaState.swStatus = 'Aktif & sedia luar talian';
+        updatePwaStatusUI();
+
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+              showToast('Versi baharu Dashboard Koko SMKG sedia digunakan.', 'success');
+            }
+          });
+        });
+      } catch (err) {
+        pwaState.swStatus = 'Mod fail tunggal (sw.js belum ada)';
+        updatePwaStatusUI();
+      }
+    }
+
+    function updatePwaStatusUI() {
+      setText('pwaManifestStatus', pwaState.manifestStatus);
+      setText('pwaSwStatus', pwaState.swStatus);
+
+      const badge = document.getElementById('pwaModeBadge');
+      if (badge) {
+        if (pwaState.isStandalone) {
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25';
+          badge.textContent = 'Mod Aplikasi Dipasang';
+        } else if (pwaState.canInstall) {
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30';
+          badge.textContent = 'Sedia Dipasang';
+        } else {
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-400/25';
+          badge.textContent = navigator.onLine ? 'Dalam Talian' : 'Luar Talian';
+        }
+      }
+
+      const installBtn = document.getElementById('pwaInstallActionBtn');
+      if (installBtn) {
+        installBtn.textContent = pwaState.isStandalone
+          ? 'Aplikasi Sudah Dipasang'
+          : pwaState.canInstall
+            ? 'Pasang Sekarang (PWA)'
+            : 'Pasang Aplikasi (PWA)';
+      }
+    }
+
+    async function installPwa() {
+      if (isRunningStandalone()) {
+        showToast('Dashboard Koko SMKG sudah dibuka sebagai aplikasi PWA.', 'success');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const result = await deferredInstallPrompt.userChoice;
+          if (result && result.outcome === 'accepted') {
+            showToast('Memasang Dashboard Koko SMKG ke skrin utama...', 'success');
+          } else {
+            showToast('Pemasangan dibatalkan.', 'warning');
+          }
+          deferredInstallPrompt = null;
+          pwaState.canInstall = false;
+          updatePwaStatusUI();
+        } catch (err) {
+          showToast('Sila pasang melalui menu pelayar ("Install App" / "Add to Home Screen").', 'warning');
+        }
+        return;
+      }
+
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      if (isIos) {
+        showToast('iPhone/iPad (Safari): Tekan ikon Kongsi (Share) → pilih "Add to Home Screen".', 'warning');
+      } else {
+        showToast('Guna menu pelayar → "Install App" / "Add to Home Screen", atau hoskan bersama manifest.json & sw.js di HTTPS.', 'warning');
+      }
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Fail ${filename} berjaya dimuat turun.`, 'success');
+      } catch (err) {
+        showToast(`Gagal memuat turun ${filename}.`, 'error');
+      }
+    }
+
+    function downloadManifestFile() {
+      const staticIcons = [
+        { src: SCHOOL_LOGO_URL, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ];
+      const manifestObj = buildPwaManifestObj(staticIcons, true);
+      downloadTextFile('manifest.json', JSON.stringify(manifestObj, null, 2), 'application/manifest+json');
+    }
+
+    function downloadServiceWorkerFile() {
+      downloadTextFile('sw.js', getServiceWorkerCode(), 'application/javascript');
+    }
+
+    function handleInitialHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      if (h === '#organisasi' || h === '#tab-organisasi') {
+        switchViewTab('organisasi');
+        setTimeout(() => {
+          const target = document.getElementById('tab-organisasi');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      pwaState.canInstall = true;
+      updatePwaStatusUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      pwaState.canInstall = false;
+      pwaState.isStandalone = true;
+      updatePwaStatusUI();
+      showToast('Dashboard Koko SMKG berjaya dipasang sebagai aplikasi!', 'success');
+    });
+
+    window.addEventListener('online', () => {
+      updatePwaStatusUI();
+      showToast('Sambungan internet pulih. Menyegerak data terkini...', 'success');
+      refreshAllData();
+    });
+
+    window.addEventListener('offline', () => {
+      updatePwaStatusUI();
+      showToast('Mod luar talian aktif. Menggunakan data simpanan peranti.', 'warning');
+    });
+
+    // =========================================================================
+    // 9. PERMULAAN APLIKASI
+    // =========================================================================
     window.addEventListener('load', () => {
       applySchoolLogo();
       updateClock();
       setInterval(updateClock, 30000);
+      initPwa();
+      handleInitialHash();
       fetchSheetData(false);
       fetchPencapaianData(false);
     });
