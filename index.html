@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+  <!-- Tetapan Asas Dokumen & Responsif -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Koko SMKG | Portal Pengurusan Kokurikulum Bersepadu</title>
+
+  <!-- Fon Moden Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- D3.js untuk Visualisasi Carta Interaktif -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Konfigurasi Tema Tunggal: Gelap Eksklusif & Gaya Tambahan -->
+  <style>
+    /* =====================================================================
+       TEMA TUNGGAL: GELAP EKSKLUSIF (SMKG Dark Executive)
+       Kontras tinggi, aksen emas rasmi & kedalaman kaca moden.
+       ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-page: #070d1a;
+      --bg-surface: #111b30;
+      --bg-surface-soft: #172440;
+      --bg-nav: rgba(7, 13, 26, 0.88);
+      --text-nav: #f8fafc;
+      --text-nav-muted: #94a3b8;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --brand-primary: #3b82f6;
+      --brand-primary-hover: #60a5fa;
+      --brand-accent: #fbbf24;
+      --brand-accent-soft: rgba(251, 191, 36, 0.16);
+      --brand-accent-text: #fde68a;
+      --brand-soft: rgba(59, 130, 246, 0.16);
+      --brand-soft-text: #93c5fd;
+      --hero-overlay-start: rgba(5, 10, 22, 0.94);
+      --hero-overlay-mid: rgba(15, 27, 56, 0.74);
+      --hero-overlay-end: rgba(30, 58, 138, 0.30);
+      --chart-1: #fbbf24;
+      --chart-2: #60a5fa;
+      --chart-3: #34d399;
+      --chart-4: #a78bfa;
+      --chart-5: #fb7185;
+      --chart-6: #38bdf8;
+      --chart-7: #f97316;
+      --chart-8: #2dd4bf;
+      --shadow-card: 0 8px 30px -4px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-card-hover: 0 18px 40px -8px rgba(59, 130, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --badge-ring: rgba(251, 191, 36, 0.38);
+    }
+
+    /* Konfigurasi Umum */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(59, 130, 246, 0.11), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(251, 191, 36, 0.07), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(16, 185, 129, 0.06), transparent 60%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .theme-nav {
+      background-color: var(--bg-nav);
+      color: var(--text-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .theme-card-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--brand-primary);
+    }
+
+    .theme-soft {
+      background-color: var(--bg-surface-soft);
+      border-color: var(--border-color);
+    }
+
+    .theme-border {
+      border-color: var(--border-color);
+    }
+
+    .theme-text-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-text-subtle {
+      color: var(--text-subtle);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.45);
+    }
+
+    .btn-accent {
+      background-color: var(--brand-accent);
+      color: #0f172a;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .pill-brand {
+      background-color: var(--brand-soft);
+      color: var(--brand-soft-text);
+    }
+
+    .pill-accent {
+      background-color: var(--brand-accent-soft);
+      color: var(--brand-accent-text);
+    }
+
+    /* Overlay Hero Header dengan kejelasan wajah/subjek yang optimum */
+    .hero-gradient-overlay {
+      background: linear-gradient(
+        105deg,
+        var(--hero-overlay-start) 0%,
+        var(--hero-overlay-mid) 52%,
+        var(--hero-overlay-end) 100%
+      );
+    }
+
+    @media (max-width: 768px) {
+      .hero-gradient-overlay {
+        background: linear-gradient(
+          180deg,
+          var(--hero-overlay-end) 0%,
+          var(--hero-overlay-mid) 45%,
+          var(--hero-overlay-start) 100%
+        );
+      }
+    }
+
+    /* Animasi Halus Kemunculan & Pemuatan */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.35s ease-out both;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    /* Bar Skrol Kemas */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.32);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(148, 163, 184, 0.55);
+    }
+
+    /* Input & Select serasi tema gelap */
+    .theme-input {
+      background-color: var(--bg-surface-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px var(--badge-ring);
+    }
+
+    /* Butang Tab & Sasaran CSV Aktif */
+    .tab-btn,
+    .csv-target-btn {
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active,
+    .csv-target-btn.active {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -2px rgba(59, 130, 246, 0.45);
+    }
+
+    /* Bingkai Lencana Logo Sekolah (Harmoni Gelap & Emas) */
+    .crest-medallion {
+      background: linear-gradient(155deg, rgba(17, 27, 48, 0.92), rgba(7, 13, 26, 0.96));
+      box-shadow:
+        0 18px 36px -8px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(251, 191, 36, 0.55),
+        0 0 28px rgba(251, 191, 36, 0.18);
+    }
+
+    /* Tooltip Terapung untuk Carta D3.js */
+    .d3-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      background: rgba(11, 17, 32, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.15s ease;
+      opacity: 0;
+    }
+
+    /* =====================================================================
+       CARTA ORGANISASI KOKURIKULUM (Paparan Tema Gelap Eksklusif)
+       ===================================================================== */
+    .org-chart-wrapper {
+      width: 100%;
+    }
+    .org-header-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .org-print-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 4px;
+    }
+    .org-school-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+    .org-main-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .org-tier-1 {
+      display: flex;
+      justify-content: center;
+    }
+    .org-tier-1 .org-box {
+      width: 100%;
+      max-width: 300px;
+    }
+    .org-box {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .org-box-primary {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.18), rgba(23, 36, 64, 0.95));
+      border-color: rgba(251, 191, 36, 0.78);
+    }
+    .org-box-secondary {
+      border-color: rgba(96, 165, 250, 0.55);
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.15), rgba(23, 36, 64, 0.95));
+    }
+    .org-role {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      margin-bottom: 3px;
+    }
+    .org-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .org-pos {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .org-col-card {
+      background: var(--bg-surface-soft);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-top: 3px solid #fbbf24;
+      border-radius: 16px;
+      padding: 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .org-col-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      color: #fbbf24;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .org-unit-item {
+      padding: 5px 6px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .org-unit-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .org-teacher {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    /* Susun atur grid responsif pada telefon & tablet */
+    .org-tier-2,
+    .org-tier-4 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .org-tier-3 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .org-connector {
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .org-tier-2,
+      .org-tier-3,
+      .org-tier-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Pokok hierarki 4-lajur penuh dengan garisan penghubung pada skrin besar */
+    @media (min-width: 1024px) {
+      .org-connector {
+        display: block;
+        position: relative;
+        height: 28px;
+        width: 100%;
+      }
+      .org-stem-top {
+        position: absolute;
+        top: 0;
+        width: 2px;
+        height: 14px;
+        background: rgba(251, 191, 36, 0.65);
+        transform: translateX(-50%);
+      }
+      .org-stem-top.center { left: 50%; }
+      .org-stem-top.col-3 { left: 62.5%; }
+      .org-stem-top.left-su { left: 37.5%; }
+      .org-stem-top.right-su { left: 62.5%; }
+      .org-hbar {
+        position: absolute;
+        top: 14px;
+        height: 2px;
+        background: rgba(251, 191, 36, 0.65);
+      }
+      .org-hbar.span-4 { left: 12.5%; right: 12.5%; }
+      .org-hbar.span-su { left: 37.5%; right: 37.5%; }
+      .org-stem-bottom {
+        position: absolute;
+        top: 14px;
+        width: 2px;
+        height: 14px;
+        background: rgba(251, 191, 36, 0.65);
+        transform: translateX(-50%);
+      }
+      .org-stem-bottom.center { left: 50%; }
+
+      .org-tier-2,
+      .org-tier-4 {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0;
+      }
+      .org-tier-3 {
+        display: flex;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 0;
+      }
+      .org-node-4,
+      .org-node-su {
+        width: 25%;
+        padding: 0 7px;
+        position: relative;
+        box-sizing: border-box;
+      }
+      .org-node-4::before,
+      .org-node-su::before {
+        content: '';
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 2px;
+        height: 14px;
+        background: rgba(251, 191, 36, 0.65);
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Mod Cetak (Print Friendly) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; background-image: none !important; color: #000000 !important; }
+      .theme-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; color: #000000 !important; background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- =====================================================================
+       BAR NAVIGASI ATAS (STICKY)
+       Mengandungi Lencana SMKG, Pautan Bahagian & Status Data
+       ===================================================================== -->
+  <header class="theme-nav sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Kiri: Identiti & Lencana Sekolah -->
+        <a href="#utama" class="flex items-center gap-2.5 min-w-0 shrink-0 group">
+          <div id="navLogoContainer"
+            class="w-10 h-10 rounded-xl bg-slate-900/90 p-1 shadow-md flex items-center justify-center shrink-0 ring-1 ring-amber-400/50 overflow-hidden">
+            <!-- Diisi oleh JS (Lencana Vektor SMKG / Logo PNG Rasmi) -->
+          </div>
+          <div class="truncate">
+            <div class="font-display font-extrabold text-sm sm:text-base leading-tight tracking-tight truncate text-white">KOKO SMKG</div>
+            <div class="text-[10px] sm:text-[11px] text-amber-300/90 font-medium leading-tight truncate">Portal Pengurusan Bersepadu</div>
+          </div>
+        </a>
+
+        <!-- Tengah: Pautan Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+          <a href="#utama" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Utama</a>
+          <a href="#sistem" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">3 Sistem Koko</a>
+          <a href="#takwim" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Takwim Koko</a>
+          <a href="#organisasi" onclick="goToOrganisasiTab(event)" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Carta Organisasi</a>
+          <a href="#analitik" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Analitik Pencapaian</a>
+        </nav>
+
+        <!-- Kanan: Status Google Sheet, Panduan & Menu Telefon -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="syncStatusBtn" type="button" onclick="refreshAllData()"
+            title="Klik untuk segerak semula semua data Google Sheet"
+            class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 transition ring-1 ring-white/15">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+            <span id="syncLabel">Menyegerak...</span>
+          </button>
+
+          <button type="button" onclick="openGuideModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="hidden sm:inline">Panduan</span>
+          </button>
+
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()"
+            class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Buka menu navigasi">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mudah Alih -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-white/10 space-y-1">
+        <a href="#utama" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10">Utama</a>
+        <a href="#sistem" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10">3 Sistem Kokurikulum</a>
+        <a href="#takwim" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10">Takwim Kokurikulum</a>
+        <a href="#organisasi" onclick="goToOrganisasiTab(event); toggleMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10">Carta Organisasi Unit</a>
+        <a href="#analitik" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10">Analitik Pencapaian Murid</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       KANDUNGAN UTAMA
+       ===================================================================== -->
+  <main id="utama" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 sm:pb-14 space-y-7 sm:space-y-9">
+
+    <!-- -------------------------------------------------------------------
+         BAHAGIAN 1: COVER HEADER HERO DENGAN GAMBAR & LENCANA SEKOLAH
+         ------------------------------------------------------------------- -->
+    <section class="relative rounded-3xl overflow-hidden shadow-2xl min-h-[290px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-end theme-border border">
+      <!-- Gambar Latar Belakang Cover Header dari pautan pengguna -->
+      <img
+        id="coverHeaderImg"
+        src="https://iili.io/DkRzuBzh.png"
+        alt="Warga Unit Kokurikulum SMK Georgetown"
+        class="absolute inset-0 w-full h-full object-cover object-[center_22%] transition-transform duration-700 hover:scale-[1.02]"
+        onerror="handleCoverError(this)"
+      />
+
+      <!-- Corak Latar Belakang Sandaran (Sekiranya gambar gagal dimuat) -->
+      <div id="coverFallbackBg" class="hidden absolute inset-0" style="background: linear-gradient(135deg, #050a16 0%, #0f1f44 55%, #1e3a8a 100%);">
+        <svg class="w-full h-full opacity-15" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#fbbf24" stroke-width="0.8"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#gridPattern)"/>
+        </svg>
+      </div>
+
+      <!-- Lapisan Gradien Gelap Eksklusif -->
+      <div class="hero-gradient-overlay absolute inset-0"></div>
+
+      <!-- Bar Atas Hero: Tarikh/Masa & Butang Lihat Gambar Penuh -->
+      <div class="relative z-10 flex items-center justify-between px-4 sm:px-8 pt-4 no-print">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white/95 text-[11px] sm:text-xs font-semibold border border-white/15">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="liveClock">Memuatkan tarikh & masa...</span>
+        </div>
+        <button type="button" onclick="openImageModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white text-xs font-medium border border-white/20 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zM11 8v6M8 11h6"/>
+          </svg>
+          <span class="hidden sm:inline">Lihat Gambar Penuh</span>
+        </button>
+      </div>
+
+      <!-- Kandungan Utama Hero Header -->
+      <div class="relative z-10 mt-auto p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 max-w-3xl">
+          <!-- Logo Rasmi Sekolah SMK Georgetown (Kekal & Tidak Boleh Diubah) -->
+          <div class="relative shrink-0">
+            <div id="heroLogoContainer"
+              class="crest-medallion w-24 h-28 sm:w-28 sm:h-32 rounded-2xl p-2 flex items-center justify-center overflow-hidden backdrop-blur-md">
+              <!-- Diisi oleh JS (Imej Logo Tetap SMK Georgetown) -->
+            </div>
+          </div>
+
+          <div class="text-white space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold tracking-wide uppercase shadow-sm">
+              SMK Georgetown, Pulau Pinang
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight drop-shadow-md">
+              DASHBOARD KOKO <span class="text-amber-400">SMKG</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-200 font-medium max-w-xl leading-relaxed drop-shadow">
+              Sistem Pengurusan Kokurikulum menggabungkan pangkalan data murid, rekod kehadiran mingguan, pentaksiran PAJSK, takwim serta analitik pencapaian murid dalam satu paparan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Butang Tindakan Pantas Hero -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+          <a href="#sistem" class="btn-accent inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold shadow-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            Akses 3 Sistem
+          </a>
+          <button type="button" onclick="refreshAllData()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 transition">
+            <svg id="heroRefreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Segerak Data
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         KAD KPI RINGKAS (3 STATUS UTAMA — TANPA KAD PENCAPAIAN TERBAIK)
+         ------------------------------------------------------------------- -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 -mt-3 sm:-mt-5 relative z-20 px-1 sm:px-3">
+      <!-- KPI 1 -->
+      <div class="theme-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl pill-brand flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-2xl sm:text-3xl font-extrabold font-display leading-none text-white">3</div>
+          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Sistem Bersepadu</div>
+        </div>
+      </div>
+
+      <!-- KPI 2 -->
+      <div class="theme-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div id="kpiPerjumpaan" class="text-2xl sm:text-3xl font-extrabold font-display leading-none text-white">-</div>
+          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Perjumpaan Koko</div>
+        </div>
+      </div>
+
+      <!-- KPI 3 -->
+      <div class="theme-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div id="kpiProgram" class="text-2xl sm:text-3xl font-extrabold font-display leading-none text-white">-</div>
+          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Program Koko</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         BAHAGIAN 2: HUB 3 SISTEM PENGURUSAN KOKURIKULUM (MOE-DL)
+         ------------------------------------------------------------------- -->
+    <section id="sistem" class="space-y-4 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="pill-brand inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-1.5">
+            Akses Pantas MOE-DL
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            3 Sistem Utama Pengurusan Kokurikulum
+          </h2>
+          <p class="text-sm theme-text-muted">
+            Klik mana-mana kad sistem untuk melancarkan portal rasmi Google Sites SMKG dalam tab baharu.
+          </p>
+        </div>
+        <button type="button" onclick="openGuideModal()"
+          class="text-xs font-semibold pill-accent px-3 py-2 rounded-xl self-start sm:self-auto hover:brightness-110 transition no-print">
+          Kenapa dibuka dalam tab baharu?
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Kad Sistem 1: Sistem Maklumat Kokurikulum Murid -->
+        <article class="theme-card theme-card-interactive rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-400/25">
+                Sistem 01
+              </span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg leading-snug text-white">
+                SISTEM MAKLUMAT KOKURIKULUM MURID
+              </h3>
+              <p class="text-sm theme-text-muted mt-1.5 leading-relaxed">
+                Semakan & pengurusan pangkalan data keahlian murid mengikut Badan Beruniform, Kelab & Persatuan serta Sukan & Permainan.
+              </p>
+            </div>
+            <ul class="text-xs theme-text-subtle space-y-1.5 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> Pangkalan data keahlian berpusat</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> Carian pantas nama, kelas & unit</li>
+            </ul>
+          </div>
+          <div class="pt-5 mt-5 border-t theme-border flex items-center gap-2">
+            <a href="https://sites.google.com/moe-dl.edu.my/sistemmaklumatkoko/database-murid"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-primary flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold">
+              Buka Sistem
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+            <button type="button" onclick="copyText('https://sites.google.com/moe-dl.edu.my/sistemmaklumatkoko/database-murid', 'Pautan Sistem Maklumat Murid disalin!')"
+              title="Salin pautan sistem"
+              class="p-2.5 rounded-xl theme-soft border theme-border text-slate-200 hover:border-blue-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+            <button type="button" onclick="openSystemModal('maklumat')"
+              title="Lihat maklumat modul"
+              class="p-2.5 rounded-xl theme-soft border theme-border text-slate-200 hover:border-blue-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Kad Sistem 2: Sistem Rekod Kehadiran Perjumpaan Mingguan -->
+        <article class="theme-card theme-card-interactive rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                Sistem 02
+              </span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg leading-snug text-white">
+                SISTEM KEHADIRAN PERJUMPAAN MINGGUAN
+              </h3>
+              <p class="text-sm theme-text-muted mt-1.5 leading-relaxed">
+                Pengisian, pemantauan dan analisis rekod kehadiran murid serta guru penasihat bagi setiap sesi perjumpaan mingguan.
+              </p>
+            </div>
+            <ul class="text-xs theme-text-subtle space-y-1.5 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Rekod mingguan mengikut unit koko</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Rumusan peratus kehadiran pantas</li>
+            </ul>
+          </div>
+          <div class="pt-5 mt-5 border-t theme-border flex items-center gap-2">
+            <a href="https://sites.google.com/moe-dl.edu.my/rekodkehadirankoko/kehadiran-koko"
+               target="_blank" rel="noopener noreferrer"
+               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm">
+              Buka Sistem
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+            <button type="button" onclick="copyText('https://sites.google.com/moe-dl.edu.my/rekodkehadirankoko/kehadiran-koko', 'Pautan Sistem Kehadiran disalin!')"
+              title="Salin pautan sistem"
+              class="p-2.5 rounded-xl theme-soft border theme-border text-slate-200 hover:border-emerald-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+            <button type="button" onclick="openSystemModal('kehadiran')"
+              title="Lihat maklumat modul"
+              class="p-2.5 rounded-xl theme-soft border theme-border text-slate-200 hover:border-emerald-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Kad Sistem 3: Sistem Pengurusan PAJSK -->
+        <article class="theme-card theme-card-interactive rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/25">
+                Sistem 03
+              </span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg leading-snug text-white">
+                SISTEM PENGURUSAN PAJSK
+              </h3>
+              <p class="text-sm theme-text-muted mt-1.5 leading-relaxed">
+                Pentaksiran Aktiviti Jasmani, Sukan & Kokurikulum merangkumi skor penglibatan, pencapaian, jawatan dan penjanaan gred.
+              </p>
+            </div>
+            <ul class="text-xs theme-text-subtle space-y-1.5 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Pengurusan markah & pelaporan murid</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Sokongan evidens & penyelarasan guru</li>
+            </ul>
+          </div>
+          <div class="pt-5 mt-5 border-t theme-border flex items-center gap-2">
+            <a href="https://sites.google.com/moe-dl.edu.my/sistempajsksmkg/sistempajsk1"
+               target="_blank" rel="noopener noreferrer"
+               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow-sm">
+              Buka Sistem
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+            <button type="button" onclick="copyText('https://sites.google.com/moe-dl.edu.my/sistempajsksmkg/sistempajsk1', 'Pautan Sistem PAJSK disalin!')"
+              title="Salin pautan sistem"
+              class="p-2.5 rounded-xl theme-soft border theme-border text-slate-200 hover:border-amber-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+            <button type="button" onclick="openSystemModal('pajsk')"
+              title="Lihat maklumat modul"
+              class="p-2.5 rounded-xl theme-soft border theme-border text-slate-200 hover:border-amber-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         BAHAGIAN 3: TAKWIM KOKURIKULUM (DATA GOOGLE SHEET LANGSUNG)
+         ------------------------------------------------------------------- -->
+    <section id="takwim" class="space-y-4 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <span class="pill-brand inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-1.5">
+            Sinkronisasi Langsung Google Sheets
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            Takwim Kokurikulum SMKG
+          </h2>
+          <p id="sheetMetaText" class="text-sm theme-text-muted">
+            Menyambung ke pangkalan data Google Sheets rasmi SMKG...
+          </p>
+        </div>
+      </div>
+
+      <!-- Notis Sandaran Data (Hanya dipaparkan jika Google Sheet gagal dihubungi / mod contoh) -->
+      <div id="fallbackBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <div class="text-xs sm:text-sm leading-relaxed text-slate-200">
+            <span class="font-bold text-amber-300">Mod Pratonton (Data Contoh):</span>
+            Sambungan terus ke Google Sheet disekat oleh rangkaian/pelayar buat sementara waktu. Data sebenar akan muncul secara automatik apabila dibuka dengan akses internet terus (cth. Google Sites / GitHub Pages).
+          </div>
+        </div>
+        <button type="button" onclick="fetchSheetData(true)"
+          class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+          Cuba Semula
+        </button>
+      </div>
+
+      <!-- Bar Kawalan: Tab Paparan, Carian & Penapis Bulan -->
+      <div class="theme-card rounded-2xl p-3 sm:p-4 space-y-3 no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Tab Kategori -->
+          <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl theme-soft border theme-border">
+            <button type="button" data-tab="semua" onclick="switchViewTab('semua')"
+              class="tab-btn active px-3 py-2 rounded-lg text-xs sm:text-sm font-bold">
+              Ringkasan Depan
+            </button>
+            <button type="button" data-tab="perjumpaan" onclick="switchViewTab('perjumpaan')"
+              class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold">
+              Takwim Perjumpaan
+            </button>
+            <button type="button" data-tab="program" onclick="switchViewTab('program')"
+              class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold">
+              Takwim Program
+            </button>
+            <button type="button" data-tab="organisasi" onclick="switchViewTab('organisasi')"
+              class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold">
+              Carta Organisasi Unit
+            </button>
+            <button type="button" data-tab="mentah" onclick="switchViewTab('mentah')"
+              class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold">
+              Semua Data Sheet
+            </button>
+          </div>
+
+          <!-- Carian & Penapis Bulan -->
+          <div id="takwimFilterControls" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="relative flex-1 sm:w-56">
+              <svg class="w-4 h-4 theme-text-subtle absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+              </svg>
+              <input id="searchInput" type="text" oninput="applyFilters()"
+                placeholder="Cari aktiviti, tempat, unit..."
+                class="theme-input w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <select id="monthFilter" onchange="applyFilters()"
+              aria-label="Tapis mengikut bulan"
+              class="theme-input px-3 py-2 rounded-xl text-xs sm:text-sm font-medium sm:w-40">
+              <option value="all">Semua Bulan</option>
+              <option value="1">Januari</option>
+              <option value="2">Februari</option>
+              <option value="3">Mac</option>
+              <option value="4">April</option>
+              <option value="5">Mei</option>
+              <option value="6">Jun</option>
+              <option value="7">Julai</option>
+              <option value="8">Ogos</option>
+              <option value="9">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Disember</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANDUNGAN TAB: RINGKASAN DEPAN (2 BLOK TAKWIM SAHAJA) -->
+      <div id="tab-semua" class="space-y-6 animate-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- BLOK A: Takwim Perjumpaan Kokurikulum -->
+          <div class="theme-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b theme-border flex items-center justify-between gap-2 theme-soft">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base leading-tight text-white">Takwim Perjumpaan Kokurikulum</h3>
+                  <p class="text-[11px] theme-text-subtle">Jadual perjumpaan mingguan unit koko</p>
+                </div>
+              </div>
+              <button type="button" onclick="switchViewTab('perjumpaan')"
+                class="text-xs font-bold text-emerald-400 hover:underline shrink-0">
+                Lihat Semua →
+              </button>
+            </div>
+            <div id="frontPerjumpaanList" class="p-4 space-y-2.5 flex-1 custom-scroll max-h-[420px] overflow-y-auto">
+              <!-- Diisi oleh JS -->
+            </div>
+          </div>
+
+          <!-- BLOK B: Takwim Program Kokurikulum -->
+          <div class="theme-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b theme-border flex items-center justify-between gap-2 theme-soft">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base leading-tight text-white">Takwim Program Kokurikulum</h3>
+                  <p class="text-[11px] theme-text-subtle">Kejohanan, perkhemahan & program utama</p>
+                </div>
+              </div>
+              <button type="button" onclick="switchViewTab('program')"
+                class="text-xs font-bold text-sky-400 hover:underline shrink-0">
+                Lihat Semua →
+              </button>
+            </div>
+            <div id="frontProgramList" class="p-4 space-y-2.5 flex-1 custom-scroll max-h-[420px] overflow-y-auto">
+              <!-- Diisi oleh JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANDUNGAN TAB: TAKWIM PERJUMPAAN PENUH -->
+      <div id="tab-perjumpaan" class="hidden theme-card rounded-3xl p-4 sm:p-6 animate-in">
+        <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2 text-white">
+          <span class="w-2.5 h-6 rounded-full bg-emerald-400"></span>
+          Senarai Penuh Takwim Perjumpaan Kokurikulum
+        </h3>
+        <div id="fullPerjumpaanList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- KANDUNGAN TAB: TAKWIM PROGRAM PENUH -->
+      <div id="tab-program" class="hidden theme-card rounded-3xl p-4 sm:p-6 animate-in">
+        <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2 text-white">
+          <span class="w-2.5 h-6 rounded-full bg-sky-400"></span>
+          Senarai Penuh Takwim Program Kokurikulum
+        </h3>
+        <div id="fullProgramList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- KANDUNGAN TAB: JADUAL MENTAH GOOGLE SHEET (SEMUA LAJUR ASAL) -->
+      <div id="tab-mentah" class="hidden theme-card rounded-3xl overflow-hidden animate-in">
+        <div class="px-5 py-4 border-b theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 theme-soft">
+          <div>
+            <h3 class="font-display font-bold text-base text-white">Paparan Jadual Penuh Google Sheet</h3>
+            <p class="text-xs theme-text-subtle">Memaparkan semua lajur & baris asal tanpa sebarang pemotongan data.</p>
+          </div>
+          <span id="rawRowCount" class="pill-brand px-3 py-1 rounded-full text-xs font-bold self-start sm:self-auto">0 Rekod</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll max-h-[520px]">
+          <table id="rawDataTable" class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead id="rawTableHead" class="sticky top-0 theme-soft border-b theme-border z-10 text-slate-200"></thead>
+            <tbody id="rawTableBody" class="divide-y theme-border"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KANDUNGAN TAB: CARTA ORGANISASI UNIT KOKURIKULUM TAHUN 2027 -->
+      <div id="tab-organisasi" class="hidden space-y-4 animate-in scroll-mt-24">
+        <!-- Bar Tindakan Cetak & Muat Turun PDF -->
+        <div class="theme-card rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div>
+            <h3 class="font-display font-bold text-base text-white">Carta Organisasi Unit Kokurikulum Tahun 2027</h3>
+            <p class="text-xs theme-text-subtle">Gunakan butang <strong>Cetak</strong> atau <strong>Muat Turun PDF</strong> (pilih destinasi <em>Save as PDF</em> pada tetingkap cetakan bersaiz A4).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="printReport()"
+              class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+              </svg>
+              Cetak
+            </button>
+            <button type="button" onclick="printReport()"
+              class="btn-accent inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              Muat Turun PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Kawasan Laporan Cetakan A4 (.print-content) -->
+        <div class="print-content theme-card rounded-3xl p-4 sm:p-6 lg:p-8">
+          <div class="org-chart-wrapper">
+            <!-- Kepala Laporan Rasmi -->
+            <div class="org-header-block text-center mb-4">
+              <img src="https://iili.io/DkRzuBzh.png" alt="Logo SMK Georgetown" class="org-print-logo" />
+              <div class="org-school-sub">SMK Georgetown, Pulau Pinang</div>
+              <h3 class="org-main-title">CARTA ORGANISASI KOKURIKULUM TAHUN 2027</h3>
+            </div>
+
+            <!-- ARAS 1: PENGERUSI -->
+            <div class="org-tier-1">
+              <div class="org-box org-box-primary">
+                <div class="org-role">Pengerusi</div>
+                <div class="org-name">Haji Ahmad Zailani bin Mohamad Salleh</div>
+                <div class="org-pos">Pengetua</div>
+              </div>
+            </div>
+
+            <!-- Penyambung Aras 1 → Aras 2 -->
+            <div class="org-connector" aria-hidden="true">
+              <div class="org-stem-top center"></div>
+              <div class="org-hbar span-4"></div>
+            </div>
+
+            <!-- ARAS 2: NAIB PENGERUSI & TIMBALAN PENGERUSI -->
+            <div class="org-tier-2">
+              <div class="org-node-4">
+                <div class="org-box">
+                  <div class="org-role">Naib Pengerusi II</div>
+                  <div class="org-name">Nur Analiza binti AB Rahman</div>
+                  <div class="org-pos">PK Hal Ehwal Murid</div>
+                </div>
+              </div>
+              <div class="org-node-4">
+                <div class="org-box">
+                  <div class="org-role">Naib Pengerusi I</div>
+                  <div class="org-name">Abdul Samad bin Ismail</div>
+                  <div class="org-pos">PK Pentadbiran</div>
+                </div>
+              </div>
+              <div class="org-node-4">
+                <div class="org-box org-box-secondary">
+                  <div class="org-role">Timbalan Pengerusi</div>
+                  <div class="org-name">Azariah binti Anuar</div>
+                  <div class="org-pos">PK Kokurikulum</div>
+                </div>
+              </div>
+              <div class="org-node-4">
+                <div class="org-box">
+                  <div class="org-role">Naib Pengerusi III</div>
+                  <div class="org-name">Mohamad Huszaimi bin Husin</div>
+                  <div class="org-pos">PK Pendidikan Khas</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Penyambung Aras 2 (Timbalan Pengerusi) → Aras 3 (Setiausaha) -->
+            <div class="org-connector" aria-hidden="true">
+              <div class="org-stem-top col-3"></div>
+              <div class="org-hbar span-su"></div>
+            </div>
+
+            <!-- ARAS 3: SETIAUSAHA SUKAN & SETIAUSAHA KOKURIKULUM -->
+            <div class="org-tier-3">
+              <div class="org-node-su">
+                <div class="org-box">
+                  <div class="org-role">Setiausaha Sukan Sekolah</div>
+                  <div class="org-name">Mohamed Naim bin Baharuddin</div>
+                </div>
+              </div>
+              <div class="org-node-su">
+                <div class="org-box">
+                  <div class="org-role">Setiausaha Kokurikulum</div>
+                  <div class="org-name">Nur Izzah Zahiah binti Zulaidi</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Penyambung Aras 3 → Aras 4 (4 Unit Kokurikulum) -->
+            <div class="org-connector" aria-hidden="true">
+              <div class="org-stem-top left-su"></div>
+              <div class="org-stem-top right-su"></div>
+              <div class="org-hbar span-4"></div>
+            </div>
+
+            <!-- ARAS 4: 4 KOMPONEN UNIT KOKURIKULUM -->
+            <div class="org-tier-4">
+              <!-- Lajur 1: Badan Beruniform -->
+              <div class="org-node-4">
+                <div class="org-col-card">
+                  <div class="org-col-title">Badan Beruniform</div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kadet Polis</div>
+                    <div class="org-teacher">Nur Izzah Zahiah binti Zulaidi</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kadet Remaja Sekolah</div>
+                    <div class="org-teacher">Muhammad Adam Bukhori Bin Hamidon</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Pasukan Pandu Puteri</div>
+                    <div class="org-teacher">Nur Jumanah binti Md Yassim</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Pengakap</div>
+                    <div class="org-teacher">Mohd Fahmi bin Mohd Yusuf</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">St John Ambulan</div>
+                    <div class="org-teacher">Low Eng Eng</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lajur 2: Kelab dan Persatuan -->
+              <div class="org-node-4">
+                <div class="org-col-card">
+                  <div class="org-col-title">Kelab dan Persatuan</div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kelab Kebudayaan dan Program Pelancongan Pelajar (K3P)</div>
+                    <div class="org-teacher">Rukhairun Fatihah binti Fadzil</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kelab Kerjaya /PRS</div>
+                    <div class="org-teacher">Masliza binti Mat Isa</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kelab Koperasi &amp; Keusahawanan</div>
+                    <div class="org-teacher">Rohafiza binti Rahmat</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kelab UNESCO (PSS) /TVPSS</div>
+                    <div class="org-teacher">Tengku Nurul Aida binti Tengku Lah</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Kelab Rukun Negara / Pencinta Alam</div>
+                    <div class="org-teacher">Siti Hajar binti Hazari</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Persatuan Agama Islam</div>
+                    <div class="org-teacher">Haikal bin Hashim</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Persatuan Bahasa</div>
+                    <div class="org-teacher">Jasmine Wong Xin Yee</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Persatuan STEM</div>
+                    <div class="org-teacher">Nurul Fadzilah binti Ismail</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lajur 3: Sukan dan Permainan -->
+              <div class="org-node-4">
+                <div class="org-col-card">
+                  <div class="org-col-title">Sukan dan Permainan</div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Badminton</div>
+                    <div class="org-teacher">Haikal bin Hashim</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Bola Baling</div>
+                    <div class="org-teacher">Muhammad Afiq Aiman bin Mhd Asri</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Petanque/Floorball</div>
+                    <div class="org-teacher">Wan Nurul Fatimah binti Wan Zahari</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Bola Keranjang</div>
+                    <div class="org-teacher">Khor Chuan Hui</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Bola Sepak</div>
+                    <div class="org-teacher">Mohd Faizul bin Abu Seman</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Olahraga</div>
+                    <div class="org-teacher">Mohamed Naim bin Baharuddin</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Sepak Takraw</div>
+                    <div class="org-teacher">Muhamad Hafizi bin Che Mezam</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lajur 4: Rumah Sukan -->
+              <div class="org-node-4">
+                <div class="org-col-card">
+                  <div class="org-col-title">Rumah Sukan</div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Lee Thean Chu (Ungu)</div>
+                    <div class="org-teacher">Muhammad Afiq Aiman Bin Mhd Asri</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Davies (Biru)</div>
+                    <div class="org-teacher">Haikal bin Hashim</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Bingham (Merah)</div>
+                    <div class="org-teacher">Wan Nurul Fatimah binti Wan Zahari</div>
+                  </div>
+                  <div class="org-unit-item">
+                    <div class="org-unit-name">Magnes (Hijau)</div>
+                    <div class="org-teacher">Muhamad Hafizi bin Che Mezam</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         BAHAGIAN 4: ANALITIK PENCAPAIAN MURID (LAJUR 'PENCAPAIAN' SAHAJA)
+         Sumber: Google Sheet gid=1907975673
+         ------------------------------------------------------------------- -->
+    <section id="analitik" class="space-y-4 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <span class="pill-accent inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-1.5">
+            Visualisasi Data Pencapaian Murid
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            Analitik Pencapaian Murid
+          </h2>
+          <p id="pencapaianMetaText" class="text-sm theme-text-muted">
+            Menyambung ke Google Sheets Pencapaian Murid (lajur <span class="font-semibold text-amber-300">PENCAPAIAN</span> sahaja)...
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="fetchPencapaianData(true)"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold theme-card hover:opacity-90 transition">
+            <svg id="pencapaianRefreshIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Segerak Pencapaian
+          </button>
+        </div>
+      </div>
+
+      <!-- Notis Sandaran Data Pencapaian (Hanya dipaparkan jika gagal dihubungi) -->
+      <div id="pencapaianFallbackBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-slate-200">
+          <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <div>
+            <span class="font-bold text-amber-300">Mod Pratonton Pencapaian (Data Contoh):</span>
+            Sambungan terus ke Google Sheet <code>gid=1907975673</code> disekat buat sementara waktu. Data sebenar lajur <strong>PENCAPAIAN</strong> akan dimuat automatik apabila diakses terus melalui internet.
+          </div>
+        </div>
+        <button type="button" onclick="fetchPencapaianData(true)"
+          class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+          Cuba Semula
+        </button>
+      </div>
+
+      <!-- Bar Ringkasan Statistik Lajur PENCAPAIAN -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="theme-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider font-bold theme-text-subtle">Jumlah Rekod Pencapaian</div>
+            <div id="statTotalPencapaian" class="text-2xl font-extrabold font-display text-white mt-0.5">-</div>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="theme-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider font-bold theme-text-subtle">Kategori Pencapaian Unik</div>
+            <div id="statUniquePencapaian" class="text-2xl font-extrabold font-display text-white mt-0.5">-</div>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="theme-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] uppercase tracking-wider font-bold theme-text-subtle">Paling Kerap Direkodkan</div>
+            <div id="statTopPencapaian" class="text-lg font-extrabold font-display text-amber-300 mt-0.5 truncate">-</div>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- 2 Carta D3.js: Pecahan Peratusan (Donut) & Kekerapan (Bar Mendatar) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Carta Donut: Peratusan Pencapaian Murid -->
+        <div class="lg:col-span-5 theme-card rounded-3xl p-5 flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-bold text-base text-white">Pecahan Pencapaian Murid</h3>
+              <p class="text-xs theme-text-subtle">Taburan peratusan berdasarkan lajur <span class="text-amber-300 font-semibold">PENCAPAIAN</span></p>
+            </div>
+            <span id="pencapaianSourcePill" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300 shrink-0">Memuatkan...</span>
+          </div>
+          <div id="donutChartContainer" class="flex-1 flex flex-col items-center justify-center gap-4 min-h-[260px]"></div>
+        </div>
+
+        <!-- Carta Bar Mendatar: Bilangan Murid Mengikut Pencapaian -->
+        <div class="lg:col-span-7 theme-card rounded-3xl p-5 flex flex-col">
+          <div class="mb-3">
+            <h3 class="font-display font-bold text-base text-white">Bilangan Rekod Mengikut Pencapaian</h3>
+            <p class="text-xs theme-text-subtle">Susunan kekerapan tertinggi ke terendah (lajur <span class="text-amber-300 font-semibold">PENCAPAIAN</span> sahaja)</p>
+          </div>
+          <div id="barChartContainer" class="flex-1 w-full min-h-[260px] custom-scroll overflow-y-auto max-h-[460px]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MODAL 1: BUTIRAN TAKWIM / PROGRAM (+ SALIN WHATSAPP)
+       ===================================================================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="theme-card rounded-3xl max-w-lg w-full overflow-hidden max-h-[90vh] flex flex-col animate-in">
+      <div id="detailModalHeader" class="px-6 py-4 flex items-start justify-between gap-3 text-white bg-emerald-700">
+        <div class="space-y-1 min-w-0">
+          <span id="detailBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 uppercase tracking-wide">
+            Takwim
+          </span>
+          <h3 id="detailTitle" class="font-display font-bold text-lg leading-snug">Tajuk Aktiviti</h3>
+        </div>
+        <button type="button" onclick="closeModal('detailModal')" class="p-1.5 rounded-xl hover:bg-white/15 transition shrink-0" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="detailModalBody" class="p-6 space-y-3 overflow-y-auto custom-scroll text-sm"></div>
+      <div class="px-6 py-4 border-t theme-border theme-soft flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="copyWaBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          Salin Info WhatsApp
+        </button>
+        <button type="button" onclick="closeModal('detailModal')"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold theme-card border theme-border text-slate-200 hover:opacity-90">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: INFO MODUL 3 SISTEM KOKO
+       ===================================================================== -->
+  <div id="systemModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="theme-card rounded-3xl max-w-lg w-full overflow-hidden max-h-[90vh] flex flex-col animate-in">
+      <div id="systemModalHeader" class="px-6 py-4 border-b theme-border theme-soft flex items-start justify-between gap-3">
+        <div>
+          <span class="pill-brand inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1">
+            Modul Rasmi MOE-DL
+          </span>
+          <h3 id="systemModalTitle" class="font-display font-bold text-lg text-white leading-snug">Maklumat Sistem</h3>
+        </div>
+        <button type="button" onclick="closeModal('systemModal')" class="p-1.5 rounded-xl hover:bg-slate-500/20 transition shrink-0" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="systemModalBody" class="p-6 space-y-4 overflow-y-auto custom-scroll text-sm leading-relaxed"></div>
+      <div class="px-6 py-4 border-t theme-border theme-soft flex flex-wrap items-center justify-end gap-2">
+        <button type="button" id="systemModalCopyBtn"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold theme-card border theme-border text-slate-200 hover:opacity-90">
+          Salin Pautan
+        </button>
+        <a id="systemModalLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="btn-accent inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+          Buka Portal Rasmi
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: PAPARAN GAMBAR PENUH COVER HEADER
+       ===================================================================== -->
+  <div id="imageModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative max-w-4xl w-full animate-in">
+      <button type="button" onclick="closeModal('imageModal')"
+        class="absolute -top-11 right-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition"
+        aria-label="Tutup paparan gambar">
+        Tutup ✕
+      </button>
+      <img id="imageModalImg"
+        src="https://iili.io/DkRzuBzh.png"
+        alt="Gambar penuh Warga Unit Kokurikulum SMK Georgetown"
+        class="w-full h-auto max-h-[82vh] object-contain rounded-2xl border border-white/15 shadow-2xl bg-slate-950"
+        onerror="this.src='https://placehold.co/1200x675/0f172a/fbbf24?text=SMK+Georgetown+Kokurikulum'" />
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: PANDUAN ADMIN & STATUS DATA GOOGLE SHEET
+       ===================================================================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="theme-card rounded-3xl max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col animate-in">
+      <div class="px-6 py-4 border-b theme-border theme-soft flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white">Panduan Admin & Status Data SMKG</h3>
+          <p class="text-xs theme-text-subtle">Maklumat sistem, cetakan carta organisasi & semakan lajur Google Sheet</p>
+        </div>
+        <button type="button" onclick="closeModal('guideModal')" class="p-1.5 rounded-xl hover:bg-slate-500/20 transition" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto custom-scroll text-sm leading-relaxed">
+        <div class="p-4 rounded-2xl theme-soft border theme-border space-y-1.5">
+          <h4 class="font-bold text-white">1. Mengapa 3 Sistem Dibuka di Tab Baharu?</h4>
+          <p class="theme-text-muted text-xs sm:text-sm">
+            Portal <strong>Google Sites MOE-DL</strong> (<code>sites.google.com/moe-dl.edu.my</code>) mempunyai sekatan keselamatan automatik (<em>X-Frame-Options</em>) yang menghalang paparan dalam <em>iframe</em>. Butang tab baharu memastikan guru sentiasa dapat log masuk akaun DELIMa dengan lancar.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl theme-soft border theme-border space-y-1.5">
+          <h4 class="font-bold text-white">2. Logo Sekolah Dikunci Secara Rasmi</h4>
+          <p class="theme-text-muted text-xs sm:text-sm">
+            Logo rasmi SMK Georgetown telah ditetapkan secara kekal dalam sistem dan tidak boleh diubah oleh pengguna bagi menjamin keseragaman identiti sekolah.
+          </p>
+        </div>
+
+        <div id="detectedHeadersBox" class="p-4 rounded-2xl theme-soft border theme-border space-y-2">
+          <h4 class="font-bold text-white">3. Status Lajur Google Sheet yang Dikesan</h4>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1">Sheet Takwim (gid=98707742):</div>
+            <div id="detectedHeadersList" class="text-xs theme-text-muted">Memuatkan...</div>
+          </div>
+          <div class="pt-2 border-t theme-border">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Sheet Pencapaian Murid (gid=1907975673):</div>
+            <div id="detectedPencapaianHeader" class="text-xs theme-text-muted">Memuatkan...</div>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t theme-border theme-soft flex justify-end">
+        <button type="button" onclick="closeModal('guideModal')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">
+          Faham & Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip Carta D3.js -->
+  <div id="chartTooltip" class="d3-tooltip"></div>
+
+  <!-- =====================================================================
+       NOTIFIKASI TOAST (PENGGANTI alert())
+       ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[60] flex flex-col gap-2 w-[92vw] sm:w-auto max-w-sm pointer-events-none"></div>
+
+  <!-- =====================================================================
+       SKRIP UTAMA APLIKASI (Logo, Jam, CSV Parser, Penapisan & D3.js)
+       ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI SUMBER DATA & MAKLUMAT SISTEM SMKG
+    // =========================================================================
+    const GOOGLE_SHEET_CSV_URL =
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQaBvNzuD6KXC4sIXF_Tion0bkeC4IZKFb3O1aKCEhSFO4Isp7a5-2ScPrOQUGpIq3q6DpJO4lUi_S5/pub?gid=98707742&single=true&output=csv';
+
+    const PENCAPAIAN_SHEET_CSV_URL =
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQaBvNzuD6KXC4sIXF_Tion0bkeC4IZKFb3O1aKCEhSFO4Isp7a5-2ScPrOQUGpIq3q6DpJO4lUi_S5/pub?gid=1907975673&single=true&output=csv';
+
+    // Pautan Logo Sekolah Rasmi (Kekal & Tidak Boleh Diubah)
+    const SCHOOL_LOGO_URL = 'https://iili.io/DkRzuBzh.png';
+
+    const MALAY_MONTHS = [
+      '', 'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+      'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+    ];
+    const MALAY_MONTHS_SHORT = [
+      '', 'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'
+    ];
+    const MALAY_DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+
+    // Maklumat terperinci bagi 3 sistem pengurusan koko
+    const SYSTEMS_INFO = {
+      maklumat: {
+        title: 'SISTEM MAKLUMAT KOKURIKULUM MURID',
+        url: 'https://sites.google.com/moe-dl.edu.my/sistemmaklumatkoko/database-murid',
+        desc: 'Portal pangkalan data keahlian murid SMK Georgetown bagi pengurusan penempatan unit kokurikulum.',
+        features: [
+          'Pangkalan data keahlian Badan Beruniform, Kelab/Persatuan & Sukan/Permainan.',
+          'Semakan cepat maklumat kelas, rumah sukan & jawatan murid.',
+          'Membantu guru penasihat mengemaskini senarai nama ahli terkini setiap awal sesi.'
+        ],
+        tip: 'Pastikan anda log masuk menggunakan e-mel DELIMa (@moe-dl.edu.my) sebelum membuka pautan.'
+      },
+      kehadiran: {
+        title: 'SISTEM KEHADIRAN PERJUMPAAN MINGGUAN',
+        url: 'https://sites.google.com/moe-dl.edu.my/rekodkehadirankoko/kehadiran-koko',
+        desc: 'Sistem perekodan digital kehadiran perjumpaan kokurikulum mingguan guru penasihat & ahli unit.',
+        features: [
+          'Pengisian kehadiran secara pantas selepas setiap perjumpaan hari Rabu / latihan sukan.',
+          'Pemantauan peratus kehadiran keseluruhan sekolah oleh pentadbir & SU Koko.',
+          'Rujukan rasmi sebelum pengiraan markah kehadiran dalam PAJSK.'
+        ],
+        tip: 'Simpan penanda buku (bookmark) atau akses terus melalui Dashboard Koko SMKG ini selepas sesi perjumpaan.'
+      },
+      pajsk: {
+        title: 'SISTEM PENGURUSAN PAJSK',
+        url: 'https://sites.google.com/moe-dl.edu.my/sistempajsksmkg/sistempajsk1',
+        desc: 'Pusat penyelarasan Pentaksiran Aktiviti Jasmani, Sukan & Kokurikulum (PAJSK) SMKG.',
+        features: [
+          'Penyelarasan skor penglibatan, jawatan, komitmen & pencapaian murid.',
+          'Semakan pengumpulan evidens sijil & pelaporan markah akhir tahun.',
+          'Memudahkan guru tingkatan & guru penasihat membuat semakan silang.'
+        ],
+        tip: 'Rujuk carta Analitik Pencapaian Murid di halaman ini untuk gambaran keseluruhan agihan pencapaian semasa.'
+      }
+    };
+
+    // Data Contoh Takwim (Hanya digunakan sekiranya sambungan CSV disekat/gagal)
+    const SAMPLE_RAW_ROWS = [
+      ['Kategori', 'Tarikh', 'Aktiviti', 'Unit / Anjuran', 'Tempat / Masa', 'Status', 'Catatan'],
+      ['Perjumpaan', '14/01/2026', 'Perjumpaan Mingguan 1 (Mesyuarat Agung) — Contoh', 'Semua Unit Kokurikulum', 'Dewan SMKG (2:00 ptg)', 'Selesai', 'Pelantikan AJK & taklimat tahunan (data contoh)'],
+      ['Perjumpaan', '28/01/2026', 'Perjumpaan Mingguan 2 (Kawad & Pengenalan) — Contoh', 'Badan Beruniform', 'Dataran Perhimpunan (2:00 ptg)', 'Selesai', 'Latihan asas formasi & disiplin unit (data contoh)'],
+      ['Perjumpaan', '11/02/2026', 'Perjumpaan Mingguan 3 (Kemahiran & Projek) — Contoh', 'Kelab & Persatuan', 'Bilik Khas / Makmal (2:00 ptg)', 'Selesai', 'Rangka pelan aktiviti penggal pertama (data contoh)'],
+      ['Perjumpaan', '06/01/2027', 'Perjumpaan Mingguan 1 Sesi 2027 — Contoh', 'Semua Unit Kokurikulum', 'Dewan SMKG (2:00 ptg)', 'Akan Datang', 'Sesi orientasi ahli baharu & pendaftaran (data contoh)'],
+      ['Program', '21/02/2026', 'Kejohanan Merentas Desa SMKG — Contoh', 'Unit Sukan & Rumah Sukan', 'Padang & Sekitar SMKG (7:30 pg)', 'Sekolah', 'Program sukan tahunan melibatkan semua tingkatan (data contoh)'],
+      ['Program', '16/05/2026', 'Perkhemahan Perdana Unit Beruniform — Contoh', 'Semua Badan Beruniform', 'Kem Aktiviti Negeri (2 Hari)', 'Sekolah', 'Aktiviti kepimpinan & ikhtiar hidup (data contoh)'],
+      ['Program', '19/08/2026', 'Bulan Kemerdekaan & Karnival Koko — Contoh', 'Unit Kokurikulum SMKG', 'Dewan SMKG (8:00 pg)', 'Sekolah', 'Pameran kelab, persembahan & pertandingan (data contoh)'],
+      ['Program', '20/02/2027', 'Kursus Kepimpinan AJK Tertinggi Koko — Contoh', 'Pentadbir & SU Koko', 'Bilik Seminar SMKG (8:00 pg)', 'Sekolah', 'Bengkel pengurusan fail & kepimpinan (data contoh)']
+    ];
+
+    // Data Contoh Lajur PENCAPAIAN Sahaja (Sandaran luar talian)
+    const SAMPLE_PENCAPAIAN_ROWS = [
+      ['PENCAPAIAN'],
+      ['Johan'], ['Johan'], ['Johan'], ['Johan'], ['Johan'],
+      ['Naib Johan'], ['Naib Johan'], ['Naib Johan'], ['Naib Johan'],
+      ['Ketiga'], ['Ketiga'], ['Ketiga'],
+      ['Saguhati'], ['Saguhati'],
+      ['Penyertaan'], ['Penyertaan'], ['Penyertaan'], ['Penyertaan'], ['Penyertaan'], ['Penyertaan']
+    ];
+
+    // Keadaan Aplikasi (Application State)
+    const appState = {
+      isLiveData: false,
+      sourceLabel: 'Menyambung...',
+      rawHeaders: [],
+      rawRows: [],
+      items: [],
+      filteredItems: [],
+      activeTab: 'semua',
+      lastSyncedAt: null,
+      pencapaian: {
+        isLiveData: false,
+        columnHeader: 'PENCAPAIAN',
+        counts: [],       // [{ label, count, pct }]
+        totalValid: 0,
+        totalBlank: 0,
+        lastSyncedAt: null
+      }
+    };
+
+    // =========================================================================
+    // 2. LENCANA VEKTOR SMKG ("UNA MENTE") & LOGO PNG PILIHAN
+    //    Susunan 4 suku selari dengan lencana rasmi SMKG:
+    //    Kiri Atas: Emas + Pokok Pinang | Kanan Atas: Hitam + Buku Terbuka
+    //    Kiri Bawah: Hitam + Ombak Selat | Kanan Bawah: Emas + Obor Ilmu
+    // =========================================================================
+    function getSmkgCrestSvg(prefix, className) {
+      return `
+        <svg viewBox="0 0 120 144" class="${className}" role="img" aria-label="Lencana Rasmi SMK Georgetown (Una Mente)">
+          <defs>
+            <linearGradient id="${prefix}-goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+            <linearGradient id="${prefix}-obsidianGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+            <clipPath id="${prefix}-shieldClip">
+              <path d="M16 12 H104 V68 C104 95 82 112 60 122 C38 112 16 95 16 68 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Bayang Belakang Perisai -->
+          <path d="M14 10 H106 V69 C106 98 83 116 60 126 C37 116 14 98 14 69 Z"
+                fill="rgba(0,0,0,0.45)" transform="translate(0, 3)"/>
+
+          <!-- Bingkai Luar Emas -->
+          <path d="M14 10 H106 V69 C106 98 83 116 60 126 C37 116 14 98 14 69 Z"
+                fill="url(#${prefix}-obsidianGrad)" stroke="url(#${prefix}-goldGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+
+          <!-- 4 Suku Dalam Perisai -->
+          <g clip-path="url(#${prefix}-shieldClip)">
+            <rect x="14" y="10" width="46" height="52" fill="url(#${prefix}-goldGrad)"/>
+            <rect x="60" y="10" width="48" height="52" fill="url(#${prefix}-obsidianGrad)"/>
+            <rect x="14" y="62" width="46" height="66" fill="url(#${prefix}-obsidianGrad)"/>
+            <rect x="60" y="62" width="48" height="66" fill="url(#${prefix}-goldGrad)"/>
+
+            <!-- Simbol Kiri Atas: Pokok Pinang (Pulau Pinang) -->
+            <g fill="none" stroke="#0b1120" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M39 54 C38 45 38.5 34 39.5 26" stroke-width="3.6"/>
+              <path d="M39.5 27 C33 21 26 23 23 27" stroke-width="2.6"/>
+              <path d="M39.5 27 C46 21 53 23 55 27" stroke-width="2.6"/>
+              <path d="M39.5 26 C34 17 30 16 26 18" stroke-width="2.4"/>
+              <path d="M39.5 26 C45 17 49 16 53 18" stroke-width="2.4"/>
+              <path d="M39.5 25 C37.5 18 39.5 15 41.5 15" stroke-width="2.2"/>
+              <path d="M39.5 31 C33 29 28 32 25 36" stroke-width="2.2"/>
+              <path d="M39.5 31 C45 29 50 32 52 36" stroke-width="2.2"/>
+              <path d="M25 54 Q39 48 53 54" stroke-width="3" fill="#0b1120"/>
+            </g>
+
+            <!-- Simbol Kanan Atas: Buku Ilmu Terbuka + Bintang -->
+            <g>
+              <path d="M67 34 Q75 29 82 34 Q89 29 97 34 V48 Q89 43 82 48 Q75 43 67 48 Z"
+                    fill="url(#${prefix}-goldGrad)"/>
+              <line x1="82" y1="34" x2="82" y2="48" stroke="#0b1120" stroke-width="1.8"/>
+              <path d="M82 18 L83.8 22.8 L89 23.2 L85 26.5 L86.2 31.5 L82 28.7 L77.8 31.5 L79 26.5 L75 23.2 L80.2 22.8 Z"
+                    fill="url(#${prefix}-goldGrad)" transform="scale(0.68) translate(38.5, 11)"/>
+            </g>
+
+            <!-- Simbol Kiri Bawah: Ombak Selat Melaka -->
+            <g fill="none" stroke="url(#${prefix}-goldGrad)" stroke-width="3" stroke-linecap="round">
+              <path d="M21 76 Q29 70 38 76 T55 76"/>
+              <path d="M23 86 Q31 80 40 86 T55 86"/>
+              <path d="M28 96 Q36 90 45 96 T54 96"/>
+              <path d="M35 106 Q42 102 50 106"/>
+            </g>
+
+            <!-- Simbol Kanan Bawah: Obor Semangat & Ilmu -->
+            <g fill="#0b1120">
+              <path d="M81 71 C75 78 76 84 81 86 C86 84 87 78 81 71 Z"/>
+              <path d="M81 76 C79 79 79.5 82 81 83 C82.5 82 83 79 81 76 Z" fill="#fde047"/>
+              <path d="M72 88 H90 L88 92 H74 Z"/>
+              <path d="M76.5 92 H85.5 L83.5 110 H78.5 Z"/>
+              <rect x="75" y="109" width="12" height="3.5" rx="1.5"/>
+            </g>
+
+            <!-- Garis Pembahagi Salib Emas & Bulatan Tengah -->
+            <line x1="60" y1="10" x2="60" y2="124" stroke="#0b1120" stroke-width="2.6"/>
+            <line x1="14" y1="62" x2="106" y2="62" stroke="#0b1120" stroke-width="2.6"/>
+            <line x1="60" y1="10" x2="60" y2="124" stroke="url(#${prefix}-goldGrad)" stroke-width="1"/>
+            <line x1="14" y1="62" x2="106" y2="62" stroke="url(#${prefix}-goldGrad)" stroke-width="1"/>
+            <circle cx="60" cy="62" r="5.5" fill="url(#${prefix}-obsidianGrad)" stroke="url(#${prefix}-goldGrad)" stroke-width="2"/>
+            <circle cx="60" cy="62" r="2" fill="#fde047"/>
+          </g>
+
+          <!-- Reben Moto Bawah: UNA MENTE -->
+          <g>
+            <path d="M8 106 L18 111 L15 127 L6 121 Z" fill="#a16207"/>
+            <path d="M112 106 L102 111 L105 127 L114 121 Z" fill="#a16207"/>
+            <path d="M11 113 Q60 128 109 113 L105 131 Q60 146 15 131 Z"
+                  fill="url(#${prefix}-goldGrad)" stroke="#0b1120" stroke-width="2.2" stroke-linejoin="round"/>
+            <text x="60" y="129.5" text-anchor="middle" font-size="11.2" font-weight="900"
+                  letter-spacing="0.9" fill="#0b1120" font-family="Plus Jakarta Sans, Inter, sans-serif">UNA MENTE</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function applySchoolLogo() {
+      const navBox = document.getElementById('navLogoContainer');
+      const heroBox = document.getElementById('heroLogoContainer');
+
+      // Kunci imej logo sekolah secara kekal (tiada pilihan suntingan)
+      if (navBox) {
+        navBox.innerHTML = `<img src="${SCHOOL_LOGO_URL}" alt="Logo Rasmi SMK Georgetown" class="w-full h-full object-contain" onerror="renderFallbackCrest(this, 'nav')" />`;
+      }
+      if (heroBox) {
+        heroBox.innerHTML = `<img src="${SCHOOL_LOGO_URL}" alt="Logo Rasmi SMK Georgetown" class="w-full h-full object-contain drop-shadow-lg" onerror="renderFallbackCrest(this, 'hero')" />`;
+      }
+    }
+
+    // Sandaran paparan sahaja jika URL logo gagal dimuat (bukan untuk suntingan)
+    function renderFallbackCrest(imgEl, prefix) {
+      if (imgEl && imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = getSmkgCrestSvg(prefix, 'w-full h-full drop-shadow-xl');
+      }
+    }
+
+    // =========================================================================
+    // 3. JAM & TARIKH MALAYSIA MASA NYATA
+    // =========================================================================
+    function updateClock() {
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const dayName = MALAY_DAYS[now.getDay()];
+        const dateNum = now.getDate();
+        const monthName = MALAY_MONTHS[now.getMonth() + 1];
+        const year = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        el.textContent = `${dayName}, ${dateNum} ${monthName} ${year} • ${hh}:${mm}`;
+      } catch (e) {
+        el.textContent = 'SMK Georgetown, Pulau Pinang';
+      }
+    }
+
+    // =========================================================================
+    // 4. PENGURAI CSV PINTAR (RFC-4180 + Pengesanan Format Melayu)
+    // =========================================================================
+    function parseCSV(csvText) {
+      const clean = (csvText || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let currentRow = [];
+      let currentVal = '';
+      let insideQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (ch === '"') {
+          if (insideQuotes && next === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            insideQuotes = !insideQuotes;
+          }
+        } else if (ch === ',' && !insideQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = '';
+        } else if ((ch === '\n' || ch === '\r') && !insideQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          currentRow.push(currentVal.trim());
+          if (currentRow.some(cell => cell !== '')) {
+            rows.push(currentRow);
+          }
+          currentRow = [];
+          currentVal = '';
+        } else {
+          currentVal += ch;
+        }
+      }
+
+      if (currentVal !== '' || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(cell => cell !== '')) {
+          rows.push(currentRow);
+        }
+      }
+      return rows;
+    }
+
+    function parseMalayDate(rawStr) {
+      if (!rawStr) return null;
+      const str = String(rawStr).trim();
+
+      // 1) Format ISO: YYYY-MM-DD atau YYYY/MM/DD
+      let m = str.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+      if (m) {
+        const y = parseInt(m[1], 10);
+        const mo = parseInt(m[2], 10);
+        const d = parseInt(m[3], 10);
+        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+          return new Date(y, mo - 1, d);
+        }
+      }
+
+      // 2) Format Malaysia: DD/MM/YYYY atau DD-MM-YYYY atau DD/MM/YY
+      m = str.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
+      if (m) {
+        const d = parseInt(m[1], 10);
+        const mo = parseInt(m[2], 10);
+        let y = parseInt(m[3], 10);
+        if (y < 100) y += 2000;
+        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+          return new Date(y, mo - 1, d);
+        }
+      }
+
+      // 3) Format Teks: "14 Jan 2026", "5 Mei 2026", "12 Ogos"
+      const monthMap = {
+        jan: 1, januari: 1, january: 1,
+        feb: 2, februari: 2, february: 2,
+        mac: 3, mar: 3, march: 3,
+        apr: 4, april: 4,
+        mei: 5, may: 5,
+        jun: 6, june: 6,
+        jul: 7, julai: 7, july: 7,
+        ogo: 8, ogos: 8, aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9,
+        okt: 10, oct: 10, oktober: 10, october: 10,
+        nov: 11, november: 11,
+        dis: 12, dec: 12, disember: 12, december: 12
+      };
+
+      const monthRegex = new RegExp(`(\\d{1,2})\\s*(${Object.keys(monthMap).join('|')})[a-z]*\\s*(\\d{4})?`, 'i');
+      m = str.match(monthRegex);
+      if (m) {
+        const d = parseInt(m[1], 10);
+        const mo = monthMap[m[2].toLowerCase()];
+        const y = m[3] ? parseInt(m[3], 10) : new Date().getFullYear();
+        if (mo) return new Date(y, mo - 1, d);
+      }
+
+      // 4) Nama bulan sahaja (cth: "Februari")
+      const onlyMonthRegex = new RegExp(`\\b(${Object.keys(monthMap).join('|')})\\b`, 'i');
+      m = str.match(onlyMonthRegex);
+      if (m) {
+        const mo = monthMap[m[1].toLowerCase()];
+        if (mo) return { monthOnly: mo };
+      }
+
+      return null;
+    }
+
+    function findColIndex(headers, keywords) {
+      const normalized = headers.map(h => String(h || '').toLowerCase().trim());
+      for (const kw of keywords) {
+        const idx = normalized.findIndex(h => h.includes(kw));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function detectHeaderRowIndex(rows) {
+      const keywords = [
+        'tarikh', 'date', 'bulan', 'minggu', 'hari', 'masa',
+        'aktiviti', 'program', 'perjumpaan', 'tajuk', 'perkara',
+        'kategori', 'jenis', 'seksyen', 'peringkat', 'unit',
+        'anjuran', 'tempat', 'lokasi', 'catatan', 'status', 'nama'
+      ];
+      let bestIdx = 0;
+      let bestScore = -1;
+
+      const limit = Math.min(rows.length, 6);
+      for (let r = 0; r < limit; r++) {
+        const row = rows[r];
+        let score = 0;
+        const nonEmpty = row.filter(c => c && c.trim() !== '').length;
+        score += nonEmpty * 0.5;
+        row.forEach(cell => {
+          const low = String(cell || '').toLowerCase();
+          if (keywords.some(k => low.includes(k))) score += 3;
+        });
+        if (score > bestScore && nonEmpty >= 2) {
+          bestScore = score;
+          bestIdx = r;
+        }
+      }
+      return bestIdx;
+    }
+
+    // Klasifikasikan baris takwim ke dalam: perjumpaan | program
+    function classifyCategory(catText, fullText, sectionContext) {
+      const c = String(catText || '').toLowerCase();
+      const f = String(fullText || '').toLowerCase();
+
+      if (/(perjumpaan|mingguan|koko mingguan|latihan mingguan|meeting)/.test(c)) return 'perjumpaan';
+      if (/(program|aktiviti|kejohanan|perkhemahan|majlis|kursus|event|takwim program)/.test(c)) return 'program';
+      if (sectionContext === 'perjumpaan' || sectionContext === 'program') return sectionContext;
+      if (/(perjumpaan|minggu\s*\d|mingguan|badan beruniform|kelab\s*&\s*persatuan|sukan\s*&\s*permainan|1m1s|mesyuarat agung)/.test(f)) {
+        return 'perjumpaan';
+      }
+      return 'program';
+    }
+
+    // Tukar matriks CSV takwim kepada struktur aplikasi bersepadu
+    function processMatrix(matrix, isLive, label) {
+      if (!matrix || matrix.length === 0) {
+        return false;
+      }
+
+      const headerIdx = detectHeaderRowIndex(matrix);
+      const rawHeaders = matrix[headerIdx].map((h, i) => (h && h.trim() !== '' ? h.trim() : `Lajur ${i + 1}`));
+      const dataRows = matrix.slice(headerIdx + 1).filter(r => r.some(cell => String(cell || '').trim() !== ''));
+
+      const colCat = findColIndex(rawHeaders, ['kategori', 'jenis', 'seksyen', 'bahagian', 'category', 'type', 'kumpulan']);
+      const colDate = findColIndex(rawHeaders, ['tarikh', 'date', 'hari / tarikh', 'bulan', 'minggu']);
+      const colTitle = findColIndex(rawHeaders, ['aktiviti', 'program', 'perjumpaan', 'tajuk', 'perkara', 'nama aktiviti', 'nama program', 'pertandingan', 'title', 'event']);
+      const colUnit = findColIndex(rawHeaders, ['unit', 'anjuran', 'penyelaras', 'kelab', 'persatuan', 'pasukan', 'sasaran', 'guru', 'murid', 'peserta']);
+      const colPlace = findColIndex(rawHeaders, ['tempat', 'lokasi', 'venue', 'masa']);
+      const colStatus = findColIndex(rawHeaders, ['peringkat', 'status', 'keputusan', 'result', 'level']);
+      const colExtraLevel = findColIndex(rawHeaders, ['peringkat', 'level']);
+      const colNotes = findColIndex(rawHeaders, ['catatan', 'keterangan', 'rujukan', 'nota', 'tindakan', 'remarks', 'notes']);
+
+      let sectionContext = null;
+      const items = [];
+
+      dataRows.forEach((row, idx) => {
+        const nonEmptyCells = row.filter(c => String(c || '').trim() !== '');
+        const joined = nonEmptyCells.join(' ').trim();
+
+        // Kesan baris pemisah seksyen (contoh: hanya 1 sel berisi tajuk seksyen)
+        if (nonEmptyCells.length === 1 && joined.length <= 65) {
+          const low = joined.toLowerCase();
+          if (low.includes('perjumpaan')) {
+            sectionContext = 'perjumpaan';
+            return;
+          }
+          if (low.includes('program') || low.includes('aktiviti')) {
+            sectionContext = 'program';
+            return;
+          }
+        }
+
+        const catRaw = colCat !== -1 ? (row[colCat] || '') : '';
+        const dateRaw = colDate !== -1 ? (row[colDate] || '') : '';
+        let titleRaw = colTitle !== -1 ? (row[colTitle] || '') : '';
+        if (!titleRaw) {
+          titleRaw = nonEmptyCells.find(c => c !== dateRaw && c !== catRaw) || nonEmptyCells[0] || `Rekod #${idx + 1}`;
+        }
+
+        const unitRaw = colUnit !== -1 ? (row[colUnit] || '') : '';
+        const placeRaw = colPlace !== -1 ? (row[colPlace] || '') : '';
+        const statusRaw = colStatus !== -1 ? (row[colStatus] || '') : '';
+        const levelRaw = (colExtraLevel !== -1 && colExtraLevel !== colStatus) ? (row[colExtraLevel] || '') : '';
+        const notesRaw = colNotes !== -1 ? (row[colNotes] || '') : '';
+
+        const category = classifyCategory(catRaw, `${titleRaw} ${statusRaw} ${unitRaw} ${notesRaw}`, sectionContext);
+
+        const parsedDate = parseMalayDate(dateRaw);
+        let dateObj = null;
+        let monthNum = 0;
+
+        if (parsedDate instanceof Date && !isNaN(parsedDate.getTime())) {
+          dateObj = parsedDate;
+          monthNum = parsedDate.getMonth() + 1;
+        } else if (parsedDate && parsedDate.monthOnly) {
+          monthNum = parsedDate.monthOnly;
+        } else {
+          const fallbackDate = parseMalayDate(joined);
+          if (fallbackDate instanceof Date && !isNaN(fallbackDate.getTime())) {
+            dateObj = fallbackDate;
+            monthNum = fallbackDate.getMonth() + 1;
+          } else if (fallbackDate && fallbackDate.monthOnly) {
+            monthNum = fallbackDate.monthOnly;
+          }
+        }
+
+        const originalPairs = rawHeaders.map((h, i) => ({
+          label: h,
+          value: row[i] || '-'
+        }));
+
+        items.push({
+          id: `item-${idx}`,
+          category,
+          categoryLabel: catRaw || (category === 'perjumpaan' ? 'Perjumpaan' : 'Program'),
+          title: titleRaw,
+          dateText: dateRaw || (monthNum ? MALAY_MONTHS[monthNum] : 'Belum Ditetapkan'),
+          dateObj,
+          monthNum,
+          unit: unitRaw,
+          place: placeRaw,
+          status: statusRaw,
+          level: levelRaw,
+          notes: notesRaw,
+          originalPairs,
+          searchBlob: `${catRaw} ${dateRaw} ${titleRaw} ${unitRaw} ${placeRaw} ${statusRaw} ${levelRaw} ${notesRaw}`.toLowerCase()
+        });
+      });
+
+      appState.rawHeaders = rawHeaders;
+      appState.rawRows = dataRows;
+      appState.items = items;
+      appState.isLiveData = isLive;
+      appState.sourceLabel = label;
+      appState.lastSyncedAt = new Date();
+
+      updateSyncUI();
+      updateDetectedHeadersUI();
+      renderRawTable();
+      applyFilters();
+      return true;
+    }
+
+    // =========================================================================
+    // 5. PENGAMBILAN DATA GOOGLE SHEET (TAKWIM & PENCAPAIAN MURID)
+    // =========================================================================
+    function refreshAllData() {
+      fetchSheetData(true);
+      fetchPencapaianData(false);
+    }
+
+    async function fetchSheetData(showToastFeedback = false) {
+      const syncDot = document.getElementById('syncDot');
+      const syncLabel = document.getElementById('syncLabel');
+      const heroIcon = document.getElementById('heroRefreshIcon');
+
+      if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-400 pulse-dot';
+      if (syncLabel) syncLabel.textContent = 'Menyegerak...';
+      if (heroIcon) heroIcon.classList.add('animate-spin');
+
+      try {
+        const sep = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
+        const response = await fetch(`${GOOGLE_SHEET_CSV_URL}${sep}t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const csvText = await response.text();
+        const matrix = parseCSV(csvText);
+
+        if (!matrix || matrix.length < 2) {
+          throw new Error('Data CSV kosong atau format tidak lengkap.');
+        }
+
+        processMatrix(matrix, true, 'Data Langsung Google Sheet');
+        if (showToastFeedback) {
+          showToast(`Berjaya segerak ${appState.items.length} rekod terus dari Google Sheet!`, 'success');
+        }
+      } catch (err) {
+        console.warn('Gagal menyambung terus ke Google Sheet CSV:', err);
+        processMatrix(SAMPLE_RAW_ROWS, false, 'Mod Pratonton (Data Contoh)');
+        if (showToastFeedback) {
+          showToast('Tidak dapat mencapai Google Sheet buat masa ini. Memaparkan data contoh.', 'warning');
+        }
+      } finally {
+        if (heroIcon) heroIcon.classList.remove('animate-spin');
+      }
+    }
+
+    function updateSyncUI() {
+      const syncDot = document.getElementById('syncDot');
+      const syncLabel = document.getElementById('syncLabel');
+      const metaText = document.getElementById('sheetMetaText');
+      const banner = document.getElementById('fallbackBanner');
+
+      const timeStr = appState.lastSyncedAt
+        ? `${String(appState.lastSyncedAt.getHours()).padStart(2, '0')}:${String(appState.lastSyncedAt.getMinutes()).padStart(2, '0')}`
+        : '-';
+
+      if (appState.isLiveData) {
+        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (syncLabel) syncLabel.textContent = `Langsung • ${appState.items.length} rekod`;
+        if (metaText) metaText.textContent = `Disambung ke Google Sheets (${appState.items.length} rekod takwim dikesan • Kemas kini ${timeStr})`;
+        if (banner) banner.classList.add('hidden');
+      } else {
+        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (syncLabel) syncLabel.textContent = 'Mod Contoh';
+        if (metaText) metaText.textContent = `Memaparkan ${appState.items.length} rekod takwim contoh (pratonton). Sambungkan ke rangkaian / muat naik CSV untuk data rasmi.`;
+        if (banner) banner.classList.remove('hidden');
+      }
+    }
+
+    function updateDetectedHeadersUI() {
+      const container = document.getElementById('detectedHeadersList');
+      if (container) {
+        if (!appState.rawHeaders.length) {
+          container.textContent = 'Tiada lajur dikesan.';
+        } else {
+          container.innerHTML = appState.rawHeaders
+            .map(h => `<span class="inline-block px-2 py-0.5 mr-1.5 mb-1.5 rounded-lg bg-sky-500/15 text-sky-300 font-semibold">${escapeHtml(h)}</span>`)
+            .join('');
+        }
+      }
+      const penEl = document.getElementById('detectedPencapaianHeader');
+      if (penEl) {
+        penEl.innerHTML = appState.pencapaian.totalValid > 0
+          ? `Lajur aktif: <span class="px-2 py-0.5 rounded-lg bg-amber-400/20 text-amber-300 font-bold">${escapeHtml(appState.pencapaian.columnHeader)}</span> (${appState.pencapaian.totalValid} rekod sah, ${appState.pencapaian.counts.length} kategori)`
+          : 'Lajur PENCAPAIAN belum mempunyai rekod sah.';
+      }
+    }
+
+    // Ambil data khas Analitik Pencapaian Murid (HANYA lajur PENCAPAIAN)
+    async function fetchPencapaianData(showToastFeedback = false) {
+      const icon = document.getElementById('pencapaianRefreshIcon');
+      const pill = document.getElementById('pencapaianSourcePill');
+      if (icon) icon.classList.add('animate-spin');
+      if (pill) pill.textContent = 'Menyegerak...';
+
+      try {
+        const sep = PENCAPAIAN_SHEET_CSV_URL.includes('?') ? '&' : '?';
+        const response = await fetch(`${PENCAPAIAN_SHEET_CSV_URL}${sep}t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const csvText = await response.text();
+        const matrix = parseCSV(csvText);
+        const ok = processPencapaianMatrix(matrix, true);
+        if (!ok) throw new Error('Lajur PENCAPAIAN tidak ditemui.');
+
+        if (showToastFeedback) {
+          showToast(`Berjaya segerak ${appState.pencapaian.totalValid} rekod lajur PENCAPAIAN!`, 'success');
+        }
+      } catch (err) {
+        console.warn('Gagal menyambung terus ke Google Sheet Pencapaian:', err);
+        processPencapaianMatrix(SAMPLE_PENCAPAIAN_ROWS, false);
+        if (showToastFeedback) {
+          showToast('Tidak dapat mencapai Google Sheet Pencapaian buat masa ini. Memaparkan data contoh.', 'warning');
+        }
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    // Cari & proses HANYA lajur bernama PENCAPAIAN
+    function processPencapaianMatrix(matrix, isLive) {
+      if (!matrix || matrix.length < 2) return false;
+
+      let headerRowIdx = -1;
+      let colIdx = -1;
+      const scanLimit = Math.min(matrix.length, 15);
+
+      // Keutamaan 1: padanan tepat "pencapaian"
+      for (let r = 0; r < scanLimit; r++) {
+        const idx = matrix[r].findIndex(c => String(c || '').trim().toLowerCase() === 'pencapaian');
+        if (idx !== -1) {
+          headerRowIdx = r;
+          colIdx = idx;
+          break;
+        }
+      }
+
+      // Keutamaan 2: lajur yang mengandungi perkataan "pencapaian"
+      if (colIdx === -1) {
+        for (let r = 0; r < scanLimit; r++) {
+          const idx = matrix[r].findIndex(c => String(c || '').trim().toLowerCase().includes('pencapaian'));
+          if (idx !== -1) {
+            headerRowIdx = r;
+            colIdx = idx;
+            break;
+          }
+        }
+      }
+
+      if (colIdx === -1) return false;
+
+      const columnHeader = String(matrix[headerRowIdx][colIdx] || 'PENCAPAIAN').trim();
+      const freqMap = new Map();
+      let totalValid = 0;
+      let totalBlank = 0;
+
+      for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+        const rawCell = matrix[r][colIdx];
+        const cleaned = String(rawCell ?? '').replace(/\s+/g, ' ').trim();
+        const low = cleaned.toLowerCase();
+
+        if (!cleaned || cleaned === '-' || cleaned === '–' || low === 'n/a' || low === 'nil' || low === 'kosong') {
+          totalBlank++;
+          continue;
+        }
+
+        const key = cleaned.toUpperCase();
+        if (freqMap.has(key)) {
+          freqMap.get(key).count += 1;
+        } else {
+          freqMap.set(key, {
+            label: formatLabelCase(cleaned),
+            count: 1
+          });
+        }
+        totalValid++;
+      }
+
+      const counts = Array.from(freqMap.values())
+        .sort((a, b) => (b.count - a.count) || a.label.localeCompare(b.label, 'ms'))
+        .map(d => ({
+          ...d,
+          pct: totalValid > 0 ? (d.count / totalValid) * 100 : 0
+        }));
+
+      appState.pencapaian = {
+        isLiveData: isLive,
+        columnHeader,
+        counts,
+        totalValid,
+        totalBlank,
+        lastSyncedAt: new Date()
+      };
+
+      updatePencapaianUI();
+      updateDetectedHeadersUI();
+      renderPencapaianCharts();
+      return true;
+    }
+
+    function formatLabelCase(str) {
+      if (str === str.toUpperCase() && str.length > 3) {
+        return str
+          .toLowerCase()
+          .replace(/(^|[\s\-/])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+      }
+      return str;
+    }
+
+    function updatePencapaianUI() {
+      const p = appState.pencapaian;
+      const meta = document.getElementById('pencapaianMetaText');
+      const banner = document.getElementById('pencapaianFallbackBanner');
+      const pill = document.getElementById('pencapaianSourcePill');
+
+      setText('statTotalPencapaian', p.totalValid);
+      setText('statUniquePencapaian', p.counts.length);
+      setText('statTopPencapaian', p.counts[0] ? `${p.counts[0].label} (${p.counts[0].count})` : '-');
+
+      const timeStr = p.lastSyncedAt
+        ? `${String(p.lastSyncedAt.getHours()).padStart(2, '0')}:${String(p.lastSyncedAt.getMinutes()).padStart(2, '0')}`
+        : '-';
+
+      if (p.isLiveData) {
+        if (banner) banner.classList.add('hidden');
+        if (pill) {
+          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 shrink-0';
+          pill.textContent = 'Langsung';
+        }
+        if (meta) {
+          meta.innerHTML = `Sumber aktif: lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> sahaja (${p.totalValid} rekod sah${p.totalBlank ? `, ${p.totalBlank} sel kosong dikecualikan` : ''} • Kemas kini ${timeStr})`;
+        }
+      } else {
+        if (banner) banner.classList.remove('hidden');
+        if (pill) {
+          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-300 shrink-0';
+          pill.textContent = 'Mod Contoh';
+        }
+        if (meta) {
+          meta.innerHTML = `Memaparkan data contoh lajur <span class="font-semibold text-amber-300">PENCAPAIAN</span> (${p.totalValid} rekod pratonton).`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. PENAPISAN, CARIAN & PAPARAN TAKWIM SAHAJA
+    // =========================================================================
+    function applyFilters() {
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const monthVal = document.getElementById('monthFilter')?.value || 'all';
+
+      const filtered = appState.items.filter(item => {
+        const matchQuery = !query || item.searchBlob.includes(query);
+        const matchMonth = monthVal === 'all' || String(item.monthNum) === monthVal;
+        return matchQuery && matchMonth;
+      });
+
+      appState.filteredItems = filtered;
+
+      const perjumpaan = filtered.filter(i => i.category === 'perjumpaan');
+      const program = filtered.filter(i => i.category === 'program');
+
+      setText('kpiPerjumpaan', perjumpaan.length);
+      setText('kpiProgram', program.length);
+
+      renderPerjumpaanList('frontPerjumpaanList', perjumpaan.slice(0, 6), perjumpaan.length === 0);
+      renderProgramList('frontProgramList', program.slice(0, 6), program.length === 0, false);
+
+      renderPerjumpaanList('fullPerjumpaanList', perjumpaan, perjumpaan.length === 0);
+      renderProgramList('fullProgramList', program, program.length === 0, true);
+    }
+
+    function getStatusBadge(item) {
+      if (item.dateObj) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const d = new Date(item.dateObj);
+        d.setHours(0, 0, 0, 0);
+        const diffDays = Math.round((d - today) / 86400000);
+        if (diffDays === 0) return { text: 'Hari Ini', cls: 'bg-rose-500/20 text-rose-300' };
+        if (diffDays > 0 && diffDays <= 14) return { text: `Lagi ${diffDays} hari`, cls: 'bg-amber-400/20 text-amber-300' };
+        if (diffDays > 14) return { text: 'Akan Datang', cls: 'bg-sky-500/20 text-sky-300' };
+        return { text: 'Selesai', cls: 'bg-emerald-500/20 text-emerald-300' };
+      }
+      if (item.status) {
+        return { text: item.status, cls: 'pill-brand' };
+      }
+      return null;
+    }
+
+    function buildDateChip(item, colorClass) {
+      if (item.dateObj) {
+        const day = String(item.dateObj.getDate()).padStart(2, '0');
+        const mon = MALAY_MONTHS_SHORT[item.dateObj.getMonth() + 1];
+        return `
+          <div class="w-14 h-14 rounded-2xl ${colorClass} flex flex-col items-center justify-center shrink-0 leading-tight">
+            <span class="text-lg font-extrabold font-display">${day}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider">${mon}</span>
+          </div>
+        `;
+      }
+      const shortTxt = item.monthNum ? MALAY_MONTHS_SHORT[item.monthNum] : 'Koko';
+      return `
+        <div class="w-14 h-14 rounded-2xl ${colorClass} flex flex-col items-center justify-center shrink-0 px-1 text-center">
+          <span class="text-[11px] font-extrabold uppercase leading-tight">${escapeHtml(shortTxt)}</span>
+        </div>
+      `;
+    }
+
+    function renderPerjumpaanList(containerId, list, isEmpty) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (isEmpty) {
+        el.innerHTML = emptyStateHtml('Tiada rekod takwim perjumpaan ditemui bagi tapisan ini.');
+        return;
+      }
+      el.innerHTML = list.map(item => {
+        const badge = getStatusBadge(item);
+        return `
+          <button type="button" onclick="openDetailModal('${item.id}')"
+            class="w-full text-left p-3 rounded-2xl theme-soft border theme-border hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group">
+            ${buildDateChip(item, 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/20')}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                ${badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
+                ${item.unit ? `<span class="text-[11px] theme-text-subtle font-medium truncate">• ${escapeHtml(item.unit)}</span>` : ''}
+              </div>
+              <div class="font-bold text-sm text-white leading-snug group-hover:text-emerald-300 transition line-clamp-2">
+                ${escapeHtml(item.title)}
+              </div>
+              <div class="text-[11px] theme-text-subtle mt-0.5 flex flex-wrap items-center gap-2">
+                <span>${escapeHtml(item.dateText)}</span>
+                ${item.place ? `<span>• ${escapeHtml(item.place)}</span>` : ''}
+              </div>
+            </div>
+            <svg class="w-4 h-4 theme-text-subtle shrink-0 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderProgramList(containerId, list, isEmpty, isGrid) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (isEmpty) {
+        el.innerHTML = `<div class="${isGrid ? 'md:col-span-2' : ''}">${emptyStateHtml('Tiada rekod takwim program ditemui bagi tapisan ini.')}</div>`;
+        return;
+      }
+      el.innerHTML = list.map(item => {
+        const badge = getStatusBadge(item);
+        return `
+          <button type="button" onclick="openDetailModal('${item.id}')"
+            class="w-full text-left p-3.5 rounded-2xl theme-soft border theme-border hover:border-sky-400 hover:shadow-md transition flex items-start gap-3.5 group">
+            ${buildDateChip(item, 'bg-sky-500/15 text-sky-300 border border-sky-400/20')}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                ${badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
+                ${item.level ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold pill-brand">${escapeHtml(item.level)}</span>` : ''}
+              </div>
+              <div class="font-bold text-sm text-white leading-snug group-hover:text-sky-300 transition line-clamp-2">
+                ${escapeHtml(item.title)}
+              </div>
+              <div class="text-[11px] theme-text-subtle mt-1 space-y-0.5">
+                ${item.unit ? `<div class="truncate">Anjuran/Unit: <span class="font-medium text-slate-300">${escapeHtml(item.unit)}</span></div>` : ''}
+                <div class="truncate">${escapeHtml(item.dateText)}${item.place ? ` • ${escapeHtml(item.place)}` : ''}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRawTable() {
+      const thead = document.getElementById('rawTableHead');
+      const tbody = document.getElementById('rawTableBody');
+      const countBadge = document.getElementById('rawRowCount');
+      if (!thead || !tbody) return;
+
+      if (countBadge) countBadge.textContent = `${appState.rawRows.length} Rekod`;
+
+      thead.innerHTML = `<tr>${
+        appState.rawHeaders.map(h =>
+          `<th class="px-4 py-3 font-bold whitespace-nowrap text-xs uppercase tracking-wider">${escapeHtml(h)}</th>`
+        ).join('')
+      }</tr>`;
+
+      tbody.innerHTML = appState.rawRows.map(row =>
+        `<tr class="hover:bg-white/[0.03] transition">${
+          appState.rawHeaders.map((_, i) =>
+            `<td class="px-4 py-2.5 align-top whitespace-normal min-w-[120px] max-w-[300px] theme-text-muted">${escapeHtml(row[i] || '-')}</td>`
+          ).join('')
+        }</tr>`
+      ).join('');
+    }
+
+    function emptyStateHtml(msg) {
+      return `
+        <div class="py-10 px-4 text-center rounded-2xl border border-dashed theme-border theme-text-subtle">
+          <svg class="w-8 h-8 mx-auto mb-2 opacity-60" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+          </svg>
+          <p class="text-xs sm:text-sm font-medium">${escapeHtml(msg)}</p>
+        </div>
+      `;
+    }
+
+    function switchViewTab(tabKey) {
+      appState.activeTab = tabKey;
+      const tabs = ['semua', 'perjumpaan', 'program', 'organisasi', 'mentah'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabKey);
+      });
+      document.querySelectorAll('#takwim .tab-btn[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
+      });
+
+      // Sembunyikan penapis takwim apabila membuka tab Carta Organisasi Unit
+      const filterControls = document.getElementById('takwimFilterControls');
+      if (filterControls) {
+        filterControls.classList.toggle('hidden', tabKey === 'organisasi');
+      }
+    }
+
+    function goToOrganisasiTab(event) {
+      if (event) event.preventDefault();
+      switchViewTab('organisasi');
+      const target = document.getElementById('tab-organisasi');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // 7. VISUALISASI CARTA D3.JS: PENCAPAIAN MURID (LAJUR 'PENCAPAIAN' SAHAJA)
+    // =========================================================================
+    function getChartPalette() {
+      const styles = getComputedStyle(document.documentElement);
+      return [
+        styles.getPropertyValue('--chart-1').trim() || '#fbbf24',
+        styles.getPropertyValue('--chart-2').trim() || '#60a5fa',
+        styles.getPropertyValue('--chart-3').trim() || '#34d399',
+        styles.getPropertyValue('--chart-4').trim() || '#a78bfa',
+        styles.getPropertyValue('--chart-5').trim() || '#fb7185',
+        styles.getPropertyValue('--chart-6').trim() || '#38bdf8',
+        styles.getPropertyValue('--chart-7').trim() || '#f97316',
+        styles.getPropertyValue('--chart-8').trim() || '#2dd4bf'
+      ];
+    }
+
+    function showTooltip(event, htmlContent) {
+      const tip = document.getElementById('chartTooltip');
+      if (!tip) return;
+      tip.innerHTML = htmlContent;
+      tip.style.opacity = '1';
+      const x = Math.min(window.innerWidth - 190, Math.max(12, event.clientX + 14));
+      const y = Math.min(window.innerHeight - 90, Math.max(12, event.clientY - 12));
+      tip.style.left = `${x}px`;
+      tip.style.top = `${y}px`;
+    }
+
+    function hideTooltip() {
+      const tip = document.getElementById('chartTooltip');
+      if (tip) tip.style.opacity = '0';
+    }
+
+    function renderPencapaianCharts() {
+      if (typeof d3 === 'undefined') return;
+      try {
+        const p = appState.pencapaian;
+        const data = p.counts || [];
+        const palette = getChartPalette();
+        const textMain = '#f8fafc';
+        const textSub = '#94a3b8';
+        const borderCol = 'rgba(148, 163, 184, 0.16)';
+
+        // --- A. CARTA DONUT (Peratusan Pecahan Lajur PENCAPAIAN) ---
+        const donutWrap = document.getElementById('donutChartContainer');
+        if (donutWrap) {
+          donutWrap.innerHTML = '';
+          if (data.length === 0 || p.totalValid === 0) {
+            donutWrap.innerHTML = emptyStateHtml('Tiada rekod sah ditemui dalam lajur PENCAPAIAN.');
+          } else {
+            const slices = data.slice(0, 7).map((d, i) => ({ ...d, color: palette[i % palette.length] }));
+            if (data.length > 7) {
+              const restCount = d3.sum(data.slice(7), d => d.count);
+              slices.push({
+                label: 'Lain-lain',
+                count: restCount,
+                pct: (restCount / p.totalValid) * 100,
+                color: '#64748b'
+              });
+            }
+
+            const size = 196;
+            const radius = size / 2;
+            const svg = d3.select(donutWrap)
+              .append('svg')
+              .attr('width', size)
+              .attr('height', size)
+              .attr('viewBox', `0 0 ${size} ${size}`)
+              .append('g')
+              .attr('transform', `translate(${radius}, ${radius})`);
+
+            const pie = d3.pie().value(d => d.count).sort(null).padAngle(0.025);
+            const arc = d3.arc().innerRadius(radius * 0.58).outerRadius(radius * 0.90).cornerRadius(6);
+            const arcHover = d3.arc().innerRadius(radius * 0.58).outerRadius(radius * 0.96).cornerRadius(6);
+
+            svg.selectAll('path')
+              .data(pie(slices))
+              .join('path')
+              .attr('d', arc)
+              .attr('fill', d => d.data.color)
+              .style('cursor', 'pointer')
+              .on('mouseenter', function(event, d) {
+                d3.select(this).transition().duration(150).attr('d', arcHover);
+                showTooltip(
+                  event,
+                  `<div class="font-bold text-amber-300">${escapeHtml(d.data.label)}</div>
+                   <div>Bilangan: <span class="font-bold">${d.data.count}</span> (${d.data.pct.toFixed(1)}%)</div>`
+                );
+              })
+              .on('mousemove', (event, d) => {
+                showTooltip(
+                  event,
+                  `<div class="font-bold text-amber-300">${escapeHtml(d.data.label)}</div>
+                   <div>Bilangan: <span class="font-bold">${d.data.count}</span> (${d.data.pct.toFixed(1)}%)</div>`
+                );
+              })
+              .on('mouseleave', function() {
+                d3.select(this).transition().duration(150).attr('d', arc);
+                hideTooltip();
+              });
+
+            svg.append('text')
+              .attr('text-anchor', 'middle')
+              .attr('dy', '-0.08em')
+              .attr('fill', textMain)
+              .style('font-size', '30px')
+              .style('font-weight', '800')
+              .text(p.totalValid);
+
+            svg.append('text')
+              .attr('text-anchor', 'middle')
+              .attr('dy', '1.4em')
+              .attr('fill', textSub)
+              .style('font-size', '11px')
+              .style('font-weight', '600')
+              .text('Jumlah Rekod');
+
+            // Legenda Carta Donut
+            const legend = document.createElement('div');
+            legend.className = 'w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs';
+            legend.innerHTML = slices.map(s => `
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                  <span class="truncate text-slate-200 font-medium">${escapeHtml(s.label)}</span>
+                </div>
+                <span class="shrink-0 text-slate-300 font-bold">${s.count} <span class="text-slate-400 font-normal">(${s.pct.toFixed(0)}%)</span></span>
+              </div>
+            `).join('');
+            donutWrap.appendChild(legend);
+          }
+        }
+
+        // --- B. CARTA BAR MENDATAR (Kekerapan Lajur PENCAPAIAN) ---
+        const barWrap = document.getElementById('barChartContainer');
+        if (barWrap) {
+          barWrap.innerHTML = '';
+          if (data.length === 0 || p.totalValid === 0) {
+            barWrap.innerHTML = emptyStateHtml('Tiada rekod sah ditemui dalam lajur PENCAPAIAN.');
+          } else {
+            const containerWidth = Math.max(280, barWrap.clientWidth || 480);
+            const padX = 8;
+            const rowHeight = 46;
+            const height = Math.max(220, data.length * rowHeight + 16);
+            const innerWidth = containerWidth - padX * 2;
+            const maxVal = d3.max(data, d => d.count) || 1;
+
+            const xScale = d3.scaleLinear()
+              .domain([0, maxVal])
+              .range([0, innerWidth]);
+
+            const barSvg = d3.select(barWrap)
+              .append('svg')
+              .attr('width', '100%')
+              .attr('height', height)
+              .attr('viewBox', `0 0 ${containerWidth} ${height}`);
+
+            const rows = barSvg.selectAll('g.bar-row')
+              .data(data)
+              .join('g')
+              .attr('class', 'bar-row')
+              .attr('transform', (_, i) => `translate(${padX}, ${i * rowHeight + 8})`)
+              .style('cursor', 'pointer')
+              .on('mouseenter', function(event, d) {
+                d3.select(this).select('rect.bar-fill').attr('opacity', 1).attr('filter', 'brightness(1.12)');
+                showTooltip(
+                  event,
+                  `<div class="font-bold text-amber-300">${escapeHtml(d.label)}</div>
+                   <div>Bilangan: <span class="font-bold">${d.count}</span> rekod (${d.pct.toFixed(1)}%)</div>`
+                );
+              })
+              .on('mousemove', (event, d) => {
+                showTooltip(
+                  event,
+                  `<div class="font-bold text-amber-300">${escapeHtml(d.label)}</div>
+                   <div>Bilangan: <span class="font-bold">${d.count}</span> rekod (${d.pct.toFixed(1)}%)</div>`
+                );
+              })
+              .on('mouseleave', function() {
+                d3.select(this).select('rect.bar-fill').attr('opacity', 0.92).attr('filter', null);
+                hideTooltip();
+              });
+
+            // Label kategori di bahagian kiri atas bar
+            rows.append('text')
+              .attr('x', 0)
+              .attr('y', 14)
+              .attr('fill', textMain)
+              .style('font-size', '12px')
+              .style('font-weight', '600')
+              .text(d => d.label.length > 38 ? `${d.label.slice(0, 36)}…` : d.label);
+
+            // Bilangan & peratusan di bahagian kanan atas bar
+            rows.append('text')
+              .attr('x', innerWidth)
+              .attr('y', 14)
+              .attr('text-anchor', 'end')
+              .attr('fill', textSub)
+              .style('font-size', '11.5px')
+              .style('font-weight', '700')
+              .text(d => `${d.count} (${d.pct.toFixed(1)}%)`);
+
+            // Landasan latar belakang bar
+            rows.append('rect')
+              .attr('x', 0)
+              .attr('y', 22)
+              .attr('width', innerWidth)
+              .attr('height', 12)
+              .attr('rx', 6)
+              .attr('fill', borderCol);
+
+            // Bar nilai dengan animasi halus
+            rows.append('rect')
+              .attr('class', 'bar-fill')
+              .attr('x', 0)
+              .attr('y', 22)
+              .attr('height', 12)
+              .attr('rx', 6)
+              .attr('fill', (_, i) => palette[i % palette.length])
+              .attr('opacity', 0.92)
+              .attr('width', 0)
+              .transition()
+              .duration(550)
+              .ease(d3.easeCubicOut)
+              .attr('width', d => Math.max(6, xScale(d.count)));
+          }
+        }
+      } catch (err) {
+        console.error('Ralat menjana carta pencapaian:', err);
+      }
+    }
+
+    // =========================================================================
+    // 8. MODAL BUTIRAN, SISTEM, GAMBAR & PANDUAN
+    // =========================================================================
+    function openDetailModal(itemId) {
+      const item = appState.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const header = document.getElementById('detailModalHeader');
+      const isPerjumpaan = item.category === 'perjumpaan';
+      if (header) {
+        header.className = `px-6 py-4 flex items-start justify-between gap-3 text-white ${isPerjumpaan ? 'bg-emerald-700' : 'bg-sky-700'}`;
+      }
+
+      setText('detailBadge', item.categoryLabel || (isPerjumpaan ? 'Perjumpaan' : 'Program'));
+      setText('detailTitle', item.title);
+
+      const body = document.getElementById('detailModalBody');
+      if (body) {
+        body.innerHTML = item.originalPairs.map(pair => `
+          <div class="p-3 rounded-xl theme-soft border theme-border">
+            <div class="text-[11px] font-bold uppercase tracking-wider theme-text-subtle mb-0.5">${escapeHtml(pair.label)}</div>
+            <div class="text-slate-100 font-medium break-words">${escapeHtml(pair.value)}</div>
+          </div>
+        `).join('');
+      }
+
+      const copyBtn = document.getElementById('copyWaBtn');
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          const waLines = [
+            `*${item.categoryLabel.toUpperCase()} — KOKO SMKG*`,
+            `📌 *Aktiviti:* ${item.title}`,
+            `📅 *Tarikh:* ${item.dateText}`,
+            item.unit ? `👥 *Unit / Anjuran:* ${item.unit}` : '',
+            item.place ? `📍 *Tempat / Masa:* ${item.place}` : '',
+            item.notes ? `📝 *Catatan:* ${item.notes}` : ''
+          ].filter(Boolean).join('\n');
+          copyText(waLines, 'Info aktiviti berformat WhatsApp disalin!');
+        };
+      }
+
+      openModal('detailModal');
+    }
+
+    function openSystemModal(systemKey) {
+      const info = SYSTEMS_INFO[systemKey];
+      if (!info) return;
+
+      setText('systemModalTitle', info.title);
+
+      const body = document.getElementById('systemModalBody');
+      if (body) {
+        body.innerHTML = `
+          <p class="theme-text-muted">${escapeHtml(info.desc)}</p>
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Ciri Utama Modul</div>
+            <ul class="space-y-1.5 text-slate-200 text-xs sm:text-sm">
+              ${info.features.map(f => `
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span>${escapeHtml(f)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200 leading-relaxed">
+            <strong>Tip Akses:</strong> ${escapeHtml(info.tip)}
+          </div>
+        `;
+      }
+
+      const link = document.getElementById('systemModalLink');
+      if (link) link.href = info.url;
+
+      const copyBtn = document.getElementById('systemModalCopyBtn');
+      if (copyBtn) {
+        copyBtn.onclick = () => copyText(info.url, `Pautan ${info.title} disalin!`);
+      }
+
+      openModal('systemModal');
+    }
+
+    function openImageModal() {
+      const img = document.getElementById('imageModalImg');
+      if (img) img.src = SCHOOL_LOGO_URL;
+      openModal('imageModal');
+    }
+
+    function openGuideModal() {
+      openModal('guideModal');
+    }
+
+    // =========================================================================
+    // FUNGSI CETAK & MUAT TURUN PDF (.print-content) BERSAIZ A4
+    // Membuka tetingkap popup baharu dan memformat susun atur laporan A4 kemas.
+    // =========================================================================
+    function printReport() {
+      const printEl = document.querySelector('.print-content');
+      if (!printEl) {
+        showToast('Kandungan cetakan tidak ditemui. Sila buka tab Carta Organisasi Unit.', 'warning');
+        return;
+      }
+
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        showToast('Tetingkap cetakan disekat oleh pelayar. Sila benarkan popup untuk mencetak.', 'warning');
+        return;
+      }
+
+      const printHtml = `<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta Organisasi Kokurikulum Tahun 2027 - SMK Georgetown</title>
+  <style>
+    /* Utiliti Asas & Tetapan Kertas A4 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      font-family: 'Times New Roman', Georgia, serif;
+      background: #e5e7eb;
+      color: #111827;
+      line-height: 1.3;
+    }
+    .mb-4 { margin-bottom: 1rem; }
+    .text-center { text-align: center; }
+    .grid-cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* Kawasan Laporan Bersaiz A4 */
+    .print-page {
+      width:210mm; min-height:297mm;
+      margin: 12px auto;
+      padding: 12mm 10mm;
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Header Laporan & Logo */
+    .org-header-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #111827;
+      margin-bottom: 14px;
+    }
+    .org-print-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      margin-bottom: 2px;
+    }
+    .org-school-sub {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #374151;
+    }
+    .org-main-title {
+      font-size: 16pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #000000;
+      text-transform: uppercase;
+    }
+
+    /* Kotak Hierarki Carta Organisasi */
+    .org-chart-wrapper {
+      width: 100%;
+    }
+    .org-tier-1 {
+      display: flex;
+      justify-content: center;
+    }
+    .org-tier-1 .org-box {
+      width: 72mm;
+      border-width: 1.8px;
+    }
+    .org-box {
+      border: 1.2px solid #111827;
+      background: #ffffff;
+      padding: 7px 6px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .org-box-primary {
+      background: #f9fafb;
+    }
+    .org-box-secondary {
+      background: #f3f4f6;
+      border-width: 1.5px;
+    }
+    .org-role {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 2px;
+    }
+    .org-name {
+      font-size: 8pt;
+      font-weight: 400;
+      color: #111827;
+      line-height: 1.25;
+    }
+    .org-pos {
+      font-size: 7.5pt;
+      color: #1f2937;
+      margin-top: 2px;
+    }
+
+    /* Garisan Penghubung Hierarki */
+    .org-connector {
+      position: relative;
+      height: 22px;
+      width: 100%;
+      display: block;
+    }
+    .org-stem-top {
+      position: absolute;
+      top: 0;
+      width: 1.4px;
+      height: 11px;
+      background: #111827;
+      transform: translateX(-50%);
+    }
+    .org-stem-top.center { left: 50%; }
+    .org-stem-top.col-3 { left: 62.5%; }
+    .org-stem-top.left-su { left: 37.5%; }
+    .org-stem-top.right-su { left: 62.5%; }
+    .org-hbar {
+      position: absolute;
+      top: 11px;
+      height: 1.4px;
+      background: #111827;
+    }
+    .org-hbar.span-4 { left: 12.5%; right: 12.5%; }
+    .org-hbar.span-su { left: 37.5%; right: 37.5%; }
+
+    /* Baris 4 Lajur & Baris Setiausaha */
+    .org-tier-2,
+    .org-tier-4 {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+      align-items: stretch;
+    }
+    .org-tier-3 {
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      width: 100%;
+      align-items: stretch;
+    }
+    .org-node-4,
+    .org-node-su {
+      width: 25%;
+      padding: 0 3px;
+      position: relative;
+    }
+    .org-node-4::before,
+    .org-node-su::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 1.4px;
+      height: 11px;
+      background: #111827;
+      transform: translateX(-50%);
+    }
+
+    /* Kad Lajur Unit Kokurikulum */
+    .org-col-card {
+      border: 1.2px solid #111827;
+      padding: 7px 6px;
+      height: 100%;
+      background: #ffffff;
+    }
+    .org-col-title {
+      font-size: 8.6pt;
+      font-weight: 700;
+      text-align: center;
+      color: #000000;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #9ca3af;
+    }
+    .org-unit-item {
+      margin-bottom: 7px;
+      padding-bottom: 4px;
+      border-bottom: 0.5px dotted #e5e7eb;
+    }
+    .org-unit-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .org-unit-name {
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.25;
+    }
+    .org-teacher {
+      font-size: 7.2pt;
+      color: #1f2937;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    /* Nota Kaki Laporan */
+    .report-meta {
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 0.8px solid #d1d5db;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #6b7280;
+    }
+
+    /* Susun atur responsif jika dibuka di skrin kecil sebelum dicetak */
+    @media screen and (max-width: 780px) {
+      .print-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 12px;
+      }
+    }
+
+    /* Tetapan Khusus Cetakan A4 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        width: 210mm;
+        min-height: 297mm;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 11mm 9mm;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-page">
+    ${printEl.innerHTML}
+    <div class="report-meta grid-cols-2">
+      <div>Dijana melalui Dashboard Koko SMKG</div>
+      <div style="text-align:right;">SMK Georgetown, Pulau Pinang • Sesi 2027</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      printWindow.document.open();
+      printWindow.document.write(printHtml);
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleCoverError(img) {
+      img.classList.add('hidden');
+      const fb = document.getElementById('coverFallbackBg');
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    // Salin teks menggunakan execCommand (selamat dalam iframe)
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'Berjaya disalin!', 'success');
+      } catch (e) {
+        showToast('Tidak dapat menyalin secara automatik.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const palette = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'warning'
+          ? 'bg-amber-400 text-slate-950'
+          : 'bg-rose-600 text-white';
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-in ${palette}`;
+      toast.innerHTML = `
+        <span>${type === 'success' ? '✓' : type === 'warning' ? '!' : '✕'}</span>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    // Tutup modal apabila tekan ESC atau klik latar belakang gelap
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['detailModal', 'systemModal', 'imageModal', 'guideModal'].forEach(closeModal);
+      }
+    });
+
+    ['detailModal', 'systemModal', 'imageModal', 'guideModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    // Lukis semula carta D3 secara responsif apabila saiz skrin berubah
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderPencapaianCharts, 180);
+    });
+
+    // =========================================================================
+    // 9. PERMULAAN APLIKASI
+    // =========================================================================
+    window.addEventListener('load', () => {
+      applySchoolLogo();
+      updateClock();
+      setInterval(updateClock, 30000);
+      fetchSheetData(false);
+      fetchPencapaianData(false);
+    });
+  </script>
+</body>
+</html>
