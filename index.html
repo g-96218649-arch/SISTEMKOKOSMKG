@@ -4,20 +4,20 @@
   <!-- Tetapan Asas Dokumen & Responsif -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Koko SMKG | Portal Pengurusan Kokurikulum Bersepadu</title>
+  <title>Dashboard Kokurikulum SMKG | Portal Pengurusan Kokurikulum Bersepadu</title>
 
-  <!-- Tetapan PWA (Progressive Web App) & Ikon Lencana Rasmi SMKG -->
+  <!-- Tetapan PWA (Progressive Web App) & Ikon Rasmi SMKG -->
   <meta name="description" content="Sistem Pengurusan Kokurikulum SMK Georgetown menggabungkan pangkalan data murid, rekod kehadiran mingguan, pentaksiran PAJSK, takwim serta analitik pencapaian murid." />
   <meta name="theme-color" content="#070d1a" />
-  <meta name="application-name" content="KOKO SMKG" />
+  <meta name="application-name" content="KOKURIKULUM SMKG" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="KOKO SMKG" />
+  <meta name="apple-mobile-web-app-title" content="KOKURIKULUM SMKG" />
   <meta name="msapplication-TileColor" content="#070d1a" />
-  <meta name="msapplication-TileImage" content="https://iili.io/DkRzuBzh.png" />
-  <link id="pwaFavicon" rel="icon" type="image/png" href="https://iili.io/DkRzuBzh.png" />
-  <link id="pwaAppleIcon" rel="apple-touch-icon" sizes="192x192" href="https://iili.io/DkRzuBzh.png" />
+  <meta name="msapplication-TileImage" content="https://iili.io/bB6TZmkY.jpg" />
+  <link id="pwaFavicon" rel="icon" type="image/jpeg" href="https://iili.io/bB6TZmkY.jpg" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" sizes="192x192" href="https://iili.io/bB6TZmkY.jpg" />
   <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
 
   <!-- Fon Moden Inter & Plus Jakarta Sans -->
@@ -233,14 +233,12 @@
       box-shadow: 0 0 0 3px var(--badge-ring);
     }
 
-    /* Butang Tab & Sasaran CSV Aktif */
-    .tab-btn,
-    .csv-target-btn {
+    /* Butang Tab Aktif */
+    .tab-btn {
       color: var(--text-muted);
       transition: all 0.2s ease;
     }
-    .tab-btn.active,
-    .csv-target-btn.active {
+    .tab-btn.active {
       background-color: var(--brand-primary);
       color: #ffffff;
       box-shadow: 0 4px 14px -2px rgba(59, 130, 246, 0.45);
@@ -397,11 +395,7 @@
 
     /* Susun atur grid responsif pada telefon & tablet */
     .org-tier-2,
-    .org-tier-4 {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .org-tier-4,
     .org-tier-3 {
       display: grid;
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -510,7 +504,7 @@
         <a href="#utama" class="flex items-center gap-2.5 min-w-0 group">
           <div id="navLogoContainer"
             class="w-10 h-10 rounded-xl bg-slate-900/90 p-1 shadow-md flex items-center justify-center shrink-0 ring-1 ring-amber-400/50 overflow-hidden">
-            <!-- Diisi oleh JS (Lencana Vektor SMKG / Logo PNG Rasmi) -->
+            <!-- Diisi oleh JS (Imej Logo Rasmi SMKG) -->
           </div>
           <div class="truncate">
             <div class="font-display font-extrabold text-sm sm:text-base leading-tight tracking-tight truncate text-white">UNIT KOKURIKULUM SMKG</div>
@@ -521,8 +515,8 @@
         <!-- Tengah: Pautan Desktop -->
         <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
           <a href="#utama" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Utama</a>
-          <a href="#sistem" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">3 Sistem Koko</a>
-          <a href="#takwim" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Takwim Koko</a>
+          <a href="#sistem" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">3 Sistem Kokurikulum</a>
+          <a href="#takwim" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Takwim Kokurikulum</a>
           <a href="#organisasi" onclick="goToOrganisasiTab(event)" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Carta Organisasi</a>
           <a href="#analitik" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Analitik Pencapaian</a>
         </nav>
@@ -628,7 +622,7 @@
               SMK Georgetown, Pulau Pinang
             </div>
             <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight drop-shadow-md">
-              DASHBOARD KOKO <span class="text-amber-400">SMKG</span>
+              DASHBOARD KOKURIKULUM <span class="text-amber-400">SMKG</span>
             </h1>
             <p class="text-sm sm:text-base text-slate-200 font-medium max-w-xl leading-relaxed drop-shadow">
               Sistem Pengurusan Kokurikulum menggabungkan pangkalan data murid, rekod kehadiran mingguan, pentaksiran PAJSK, takwim serta analitik pencapaian murid dalam satu paparan.
@@ -681,7 +675,7 @@
         </div>
         <div class="min-w-0">
           <div id="kpiPerjumpaan" class="text-2xl sm:text-3xl font-extrabold font-display leading-none text-white">-</div>
-          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Perjumpaan Koko</div>
+          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Perjumpaan Kokurikulum</div>
         </div>
       </div>
 
@@ -694,7 +688,7 @@
         </div>
         <div class="min-w-0">
           <div id="kpiProgram" class="text-2xl sm:text-3xl font-extrabold font-display leading-none text-white">-</div>
-          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Program Koko</div>
+          <div class="text-xs sm:text-sm font-medium theme-text-muted mt-1 truncate">Program Kokurikulum</div>
         </div>
       </div>
     </section>
@@ -798,7 +792,7 @@
               </p>
             </div>
             <ul class="text-xs theme-text-subtle space-y-1.5 pt-1">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Rekod mingguan mengikut unit koko</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Rekod mingguan mengikut unit kokurikulum</li>
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Rumusan peratus kehadiran pantas</li>
             </ul>
           </div>
@@ -990,7 +984,7 @@
                 </div>
                 <div>
                   <h3 class="font-display font-bold text-base leading-tight text-white">Takwim Perjumpaan Kokurikulum</h3>
-                  <p class="text-[11px] theme-text-subtle">Jadual perjumpaan mingguan unit koko</p>
+                  <p class="text-[11px] theme-text-subtle">Jadual perjumpaan mingguan unit kokurikulum</p>
                 </div>
               </div>
               <button type="button" onclick="switchViewTab('perjumpaan')"
@@ -1452,7 +1446,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: INFO MODUL 3 SISTEM KOKO
+       MODAL 2: INFO MODUL 3 SISTEM KOKURIKULUM
        ===================================================================== -->
   <div id="systemModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="theme-card rounded-3xl max-w-lg w-full overflow-hidden max-h-[90vh] flex flex-col animate-in">
@@ -1553,11 +1547,11 @@
             <span id="pwaModeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-400/25">Pelayar Web</span>
           </div>
           <p class="theme-text-muted text-xs leading-relaxed">
-            Sistem ini dilengkapi konfigurasi <strong>PWA</strong> menggunakan lencana rasmi SMK Georgetown, pintasan menu pantas dan simpanan cache data Google Sheet untuk capaian luar talian.
+            Sistem ini dilengkapi konfigurasi <strong>PWA</strong> menggunakan ikon rasmi SMK Georgetown, pintasan menu pantas dan simpanan cache data Google Sheet untuk capaian luar talian.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
             <div class="px-3 py-2 rounded-xl bg-slate-900/50 border theme-border">
-              <div class="theme-text-subtle uppercase font-bold tracking-wider text-[10px]">Manifest &amp; Lencana</div>
+              <div class="theme-text-subtle uppercase font-bold tracking-wider text-[10px]">Manifest &amp; Ikon</div>
               <div id="pwaManifestStatus" class="text-slate-100 font-semibold mt-0.5">Menyediakan...</div>
             </div>
             <div class="px-3 py-2 rounded-xl bg-slate-900/50 border theme-border">
@@ -1601,7 +1595,7 @@
   <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[60] flex flex-col gap-2 w-[92vw] sm:w-auto max-w-sm pointer-events-none"></div>
 
   <!-- =====================================================================
-       SKRIP UTAMA APLIKASI (Logo, Jam, CSV Parser, Penapisan & D3.js)
+       SKRIP UTAMA APLIKASI (Logo, Jam, CSV Parser, Penapisan, Cetak, PWA & D3.js)
        ===================================================================== -->
   <script>
     // =========================================================================
@@ -1616,28 +1610,36 @@
     // Pautan Logo Sekolah Rasmi (Kekal & Tidak Boleh Diubah)
     const SCHOOL_LOGO_URL = 'https://iili.io/DkRzuBzh.png';
 
+    // Pautan Ikon PWA Rasmi
+    const PWA_ICON_URL = 'https://iili.io/bB6TZmkY.jpg';
+
+    // Kunci simpanan cache luar talian (localStorage)
+    const CACHE_KEY_TAKWIM = 'smkg_takwim_csv_v1';
+    const CACHE_KEY_PENCAPAIAN = 'smkg_pencapaian_csv_v1';
+
+    // Nama hari & bulan Bahasa Melayu
+    const MALAY_DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
     const MALAY_MONTHS = [
       '', 'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
       'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
     ];
     const MALAY_MONTHS_SHORT = [
-      '', 'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
-      'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'
+      '', 'JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN',
+      'JUL', 'OGO', 'SEP', 'OKT', 'NOV', 'DIS'
     ];
-    const MALAY_DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 
-    // Maklumat terperinci bagi 3 sistem pengurusan koko
-    const SYSTEMS_INFO = {
+    // Maklumat terperinci untuk modal 3 sistem utama MOE-DL
+    const SYSTEM_INFO = {
       maklumat: {
         title: 'SISTEM MAKLUMAT KOKURIKULUM MURID',
         url: 'https://sites.google.com/moe-dl.edu.my/sistemmaklumatkoko/database-murid',
-        desc: 'Portal pangkalan data keahlian murid SMK Georgetown bagi pengurusan penempatan unit kokurikulum.',
+        desc: 'Pangkalan data berpusat keahlian kokurikulum murid SMK Georgetown bagi rujukan pantas guru penasihat, guru kelas dan pentadbir sekolah.',
         features: [
-          'Pangkalan data keahlian Badan Beruniform, Kelab/Persatuan & Sukan/Permainan.',
-          'Semakan cepat maklumat kelas, rumah sukan & jawatan murid.',
-          'Membantu guru penasihat mengemaskini senarai nama ahli terkini setiap awal sesi.'
+          'Carian pantas mengikut nama murid, kelas serta unit Badan Beruniform, Kelab & Persatuan dan Sukan & Permainan.',
+          'Semakan keselarasan pendaftaran ahli baharu dan perpindahan unit kokurikulum.',
+          'Menjadi rujukan utama sebelum pengisian kehadiran dan pentaksiran PAJSK.'
         ],
-        tip: 'Pastikan anda log masuk menggunakan e-mel DELIMa (@moe-dl.edu.my) sebelum membuka pautan.'
+        tip: 'Pastikan anda log masuk menggunakan akaun rasmi DELIMa (@moe-dl.edu.my) untuk akses penuh.'
       },
       kehadiran: {
         title: 'SISTEM KEHADIRAN PERJUMPAAN MINGGUAN',
@@ -1645,25 +1647,25 @@
         desc: 'Sistem perekodan digital kehadiran perjumpaan kokurikulum mingguan guru penasihat & ahli unit.',
         features: [
           'Pengisian kehadiran secara pantas selepas setiap perjumpaan hari Rabu / latihan sukan.',
-          'Pemantauan peratus kehadiran keseluruhan sekolah oleh pentadbir & SU Koko.',
+          'Pemantauan peratus kehadiran keseluruhan sekolah oleh pentadbir & SU Kokurikulum.',
           'Rujukan rasmi sebelum pengiraan markah kehadiran dalam PAJSK.'
         ],
-        tip: 'Simpan penanda buku (bookmark) atau akses terus melalui Dashboard Koko SMKG ini selepas sesi perjumpaan.'
+        tip: 'Simpan penanda buku (bookmark) atau akses terus melalui Dashboard Kokurikulum SMKG ini selepas sesi perjumpaan.'
       },
       pajsk: {
         title: 'SISTEM PENGURUSAN PAJSK',
         url: 'https://sites.google.com/moe-dl.edu.my/sistempajsksmkg/sistempajsk1',
-        desc: 'Pusat penyelarasan Pentaksiran Aktiviti Jasmani, Sukan & Kokurikulum (PAJSK) SMKG.',
+        desc: 'Hab pengurusan Pentaksiran Aktiviti Jasmani, Sukan & Kokurikulum (PAJSK) untuk memudahkan penyelarasan markah, jawatan dan evidens pencapaian murid.',
         features: [
-          'Penyelarasan skor penglibatan, jawatan, komitmen & pencapaian murid.',
-          'Semakan pengumpulan evidens sijil & pelaporan markah akhir tahun.',
-          'Memudahkan guru tingkatan & guru penasihat membuat semakan silang.'
+          'Rekod skor penglibatan, pencapaian, komitmen, khidmat sumbangan dan jawatan murid.',
+          'Penyelarasan gred kokurikulum tahunan antara guru penasihat dan guru tingkatan.',
+          'Rujukan evidens sijil & pengiktirafan peringkat sekolah, daerah, negeri dan kebangsaan.'
         ],
-        tip: 'Rujuk carta Analitik Pencapaian Murid di halaman ini untuk gambaran keseluruhan agihan pencapaian semasa.'
+        tip: 'Lengkapkan kehadiran dan maklumat unit terlebih dahulu bagi memastikan markah PAJSK tepat.'
       }
     };
 
-    // Data Contoh Takwim (Hanya digunakan sekiranya sambungan CSV disekat/gagal)
+    // Data contoh sandaran HANYA untuk Takwim apabila Google Sheet disekat & tiada cache
     const SAMPLE_RAW_ROWS = [
       ['Kategori', 'Tarikh', 'Aktiviti', 'Unit / Anjuran', 'Tempat / Masa', 'Status', 'Catatan'],
       ['Perjumpaan', '14/01/2026', 'Perjumpaan Mingguan 1 (Mesyuarat Agung) — Contoh', 'Semua Unit Kokurikulum', 'Dewan SMKG (2:00 ptg)', 'Selesai', 'Pelantikan AJK & taklimat tahunan (data contoh)'],
@@ -1672,862 +1674,842 @@
       ['Perjumpaan', '06/01/2027', 'Perjumpaan Mingguan 1 Sesi 2027 — Contoh', 'Semua Unit Kokurikulum', 'Dewan SMKG (2:00 ptg)', 'Akan Datang', 'Sesi orientasi ahli baharu & pendaftaran (data contoh)'],
       ['Program', '21/02/2026', 'Kejohanan Merentas Desa SMKG — Contoh', 'Unit Sukan & Rumah Sukan', 'Padang & Sekitar SMKG (7:30 pg)', 'Sekolah', 'Program sukan tahunan melibatkan semua tingkatan (data contoh)'],
       ['Program', '16/05/2026', 'Perkhemahan Perdana Unit Beruniform — Contoh', 'Semua Badan Beruniform', 'Kem Aktiviti Negeri (2 Hari)', 'Sekolah', 'Aktiviti kepimpinan & ikhtiar hidup (data contoh)'],
-      ['Program', '19/08/2026', 'Bulan Kemerdekaan & Karnival Koko — Contoh', 'Unit Kokurikulum SMKG', 'Dewan SMKG (8:00 pg)', 'Sekolah', 'Pameran kelab, persembahan & pertandingan (data contoh)'],
-      ['Program', '20/02/2027', 'Kursus Kepimpinan AJK Tertinggi Koko — Contoh', 'Pentadbir & SU Koko', 'Bilik Seminar SMKG (8:00 pg)', 'Sekolah', 'Bengkel pengurusan fail & kepimpinan (data contoh)']
+      ['Program', '19/08/2026', 'Bulan Kemerdekaan & Karnival Kokurikulum — Contoh', 'Unit Kokurikulum SMKG', 'Dewan SMKG (8:00 pg)', 'Sekolah', 'Pameran kelab, persembahan & pertandingan (data contoh)'],
+      ['Program', '20/02/2027', 'Kursus Kepimpinan AJK Tertinggi Kokurikulum — Contoh', 'Pentadbir & SU Kokurikulum', 'Bilik Seminar SMKG (8:00 pg)', 'Sekolah', 'Bengkel pengurusan fail & kepimpinan (data contoh)']
     ];
 
-    // Keadaan Aplikasi (Application State) — Data contoh pencapaian dibuang
+    // =========================================================================
+    // 2. KEADAAN APLIKASI (STATE)
+    // =========================================================================
     const appState = {
-      isLiveData: false,
-      isCachedOffline: false,
-      sourceLabel: 'Menyambung...',
       rawHeaders: [],
       rawRows: [],
-      items: [],
-      filteredItems: [],
+      allItems: [],
+      perjumpaan: [],
+      program: [],
       activeTab: 'semua',
-      lastSyncedAt: null,
-      pencapaian: {
-        isLiveData: false,
-        isCachedOffline: false,
-        isConnectionError: false,
-        lastCsvText: '',
-        columnHeader: 'PENCAPAIAN',
-        counts: [],       // [{ label, count, pct }]
-        totalValid: 0,
-        totalBlank: 0,
-        lastSyncedAt: null
-      }
+      isFallback: false,
+      isCache: false,
+      lastSynced: null,
+      isFetching: false
     };
 
-    // Kekunci simpanan cache luar talian (PWA Offline Fallback)
-    const CACHE_KEY_TAKWIM = 'smkg_takwim_csv_cache_v1';
-    const CACHE_KEY_PENCAPAIAN = 'smkg_pencapaian_csv_cache_v1';
+    const pencapaianState = {
+      detectedColName: '',
+      values: [],
+      counts: [],
+      total: 0,
+      isConnectionError: false,
+      isCache: false,
+      lastSynced: null,
+      lastCsvText: '',
+      isFetching: false
+    };
 
     // =========================================================================
-    // 2. LENCANA RASMI SMKG (SANDARAN SVG) & KUNCI LOGO SEKOLAH
+    // 3. UTILITI ASAS, LOGO, JAM & NOTIFIKASI TOAST
     // =========================================================================
-    function getSmkgCrestSvg(prefix, className) {
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const palette = {
+        success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-100',
+        warning: 'bg-amber-950/95 border-amber-400/50 text-amber-100',
+        error: 'bg-rose-950/95 border-rose-400/50 text-rose-100'
+      };
+      const dotColor = {
+        success: 'bg-emerald-400',
+        warning: 'bg-amber-400',
+        error: 'bg-rose-400'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium animate-in ${palette[type] || palette.success}`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${dotColor[type] || dotColor.success}"></span><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    // Salin teks ke papan keratan menggunakan execCommand (serasi iframe)
+    function copyText(text, successMsg = 'Disalin ke papan keratan!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg, 'success');
+          return;
+        }
+      } catch (err) {
+        // Cuba fallback di bawah
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg, 'success'))
+          .catch(() => showToast('Gagal menyalin teks.', 'error'));
+      } else {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+    }
+
+    function handleCoverError(img) {
+      if (img) img.classList.add('hidden');
+      const fallback = document.getElementById('coverFallbackBg');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    // SVG lencana sandaran jika imej luar gagal dimuat
+    function getFallbackCrestSvg() {
       return `
-        <svg viewBox="0 0 120 144" class="${className}" role="img" aria-label="Lencana Rasmi SMK Georgetown (Una Mente)">
-          <defs>
-            <linearGradient id="${prefix}-goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde047"/>
-              <stop offset="50%" stop-color="#eab308"/>
-              <stop offset="100%" stop-color="#ca8a04"/>
-            </linearGradient>
-            <linearGradient id="${prefix}-obsidianGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#1e293b"/>
-              <stop offset="100%" stop-color="#090d16"/>
-            </linearGradient>
-            <clipPath id="${prefix}-shieldClip">
-              <path d="M16 12 H104 V68 C104 95 82 112 60 122 C38 112 16 95 16 68 Z"/>
-            </clipPath>
-          </defs>
-
-          <!-- Bayang Belakang Perisai -->
-          <path d="M14 10 H106 V69 C106 98 83 116 60 126 C37 116 14 98 14 69 Z"
-                fill="rgba(0,0,0,0.45)" transform="translate(0, 3)"/>
-
-          <!-- Bingkai Luar Emas -->
-          <path d="M14 10 H106 V69 C106 98 83 116 60 126 C37 116 14 98 14 69 Z"
-                fill="url(#${prefix}-obsidianGrad)" stroke="url(#${prefix}-goldGrad)" stroke-width="4.5" stroke-linejoin="round"/>
-
-          <!-- 4 Suku Dalam Perisai -->
-          <g clip-path="url(#${prefix}-shieldClip)">
-            <rect x="14" y="10" width="46" height="52" fill="url(#${prefix}-goldGrad)"/>
-            <rect x="60" y="10" width="48" height="52" fill="url(#${prefix}-obsidianGrad)"/>
-            <rect x="14" y="62" width="46" height="66" fill="url(#${prefix}-obsidianGrad)"/>
-            <rect x="60" y="62" width="48" height="66" fill="url(#${prefix}-goldGrad)"/>
-
-            <!-- Simbol Kiri Atas: Pokok Pinang (Pulau Pinang) -->
-            <g fill="none" stroke="#0b1120" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M39 54 C38 45 38.5 34 39.5 26" stroke-width="3.6"/>
-              <path d="M39.5 27 C33 21 26 23 23 27" stroke-width="2.6"/>
-              <path d="M39.5 27 C46 21 53 23 55 27" stroke-width="2.6"/>
-              <path d="M39.5 26 C34 17 30 16 26 18" stroke-width="2.4"/>
-              <path d="M39.5 26 C45 17 49 16 53 18" stroke-width="2.4"/>
-              <path d="M39.5 25 C37.5 18 39.5 15 41.5 15" stroke-width="2.2"/>
-              <path d="M39.5 31 C33 29 28 32 25 36" stroke-width="2.2"/>
-              <path d="M39.5 31 C45 29 50 32 52 36" stroke-width="2.2"/>
-              <path d="M25 54 Q39 48 53 54" stroke-width="3" fill="#0b1120"/>
-            </g>
-
-            <!-- Simbol Kanan Atas: Buku Ilmu Terbuka + Bintang -->
-            <g>
-              <path d="M67 34 Q75 29 82 34 Q89 29 97 34 V48 Q89 43 82 48 Q75 43 67 48 Z"
-                    fill="url(#${prefix}-goldGrad)"/>
-              <line x1="82" y1="34" x2="82" y2="48" stroke="#0b1120" stroke-width="1.8"/>
-              <path d="M82 18 L83.8 22.8 L89 23.2 L85 26.5 L86.2 31.5 L82 28.7 L77.8 31.5 L79 26.5 L75 23.2 L80.2 22.8 Z"
-                    fill="url(#${prefix}-goldGrad)" transform="scale(0.68) translate(38.5, 11)"/>
-            </g>
-
-            <!-- Simbol Kiri Bawah: Ombak Selat Melaka -->
-            <g fill="none" stroke="url(#${prefix}-goldGrad)" stroke-width="3" stroke-linecap="round">
-              <path d="M21 76 Q29 70 38 76 T55 76"/>
-              <path d="M23 86 Q31 80 40 86 T55 86"/>
-              <path d="M28 96 Q36 90 45 96 T54 96"/>
-              <path d="M35 106 Q42 102 50 106"/>
-            </g>
-
-            <!-- Simbol Kanan Bawah: Obor Semangat & Ilmu -->
-            <g fill="#0b1120">
-              <path d="M81 71 C75 78 76 84 81 86 C86 84 87 78 81 71 Z"/>
-              <path d="M81 76 C79 79 79.5 82 81 83 C82.5 82 83 79 81 76 Z" fill="#fde047"/>
-              <path d="M72 88 H90 L88 92 H74 Z"/>
-              <path d="M76.5 92 H85.5 L83.5 110 H78.5 Z"/>
-              <rect x="75" y="109" width="12" height="3.5" rx="1.5"/>
-            </g>
-
-            <!-- Garis Pembahagi Salib Emas & Bulatan Tengah -->
-            <line x1="60" y1="10" x2="60" y2="124" stroke="#0b1120" stroke-width="2.6"/>
-            <line x1="14" y1="62" x2="106" y2="62" stroke="#0b1120" stroke-width="2.6"/>
-            <line x1="60" y1="10" x2="60" y2="124" stroke="url(#${prefix}-goldGrad)" stroke-width="1"/>
-            <line x1="14" y1="62" x2="106" y2="62" stroke="url(#${prefix}-goldGrad)" stroke-width="1"/>
-            <circle cx="60" cy="62" r="5.5" fill="url(#${prefix}-obsidianGrad)" stroke="url(#${prefix}-goldGrad)" stroke-width="2"/>
-            <circle cx="60" cy="62" r="2" fill="#fde047"/>
-          </g>
-
-          <!-- Reben Moto Bawah: UNA MENTE -->
-          <g>
-            <path d="M8 106 L18 111 L15 127 L6 121 Z" fill="#a16207"/>
-            <path d="M112 106 L102 111 L105 127 L114 121 Z" fill="#a16207"/>
-            <path d="M11 113 Q60 128 109 113 L105 131 Q60 146 15 131 Z"
-                  fill="url(#${prefix}-goldGrad)" stroke="#0b1120" stroke-width="2.2" stroke-linejoin="round"/>
-            <text x="60" y="129.5" text-anchor="middle" font-size="11.2" font-weight="900"
-                  letter-spacing="0.9" fill="#0b1120" font-family="Plus Jakarta Sans, Inter, sans-serif">UNA MENTE</text>
-          </g>
+        <svg viewBox="0 0 100 116" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lencana SMK Georgetown">
+          <path d="M10 10 H90 V58 C90 84 68 100 50 110 C32 100 10 84 10 58 Z" fill="#0f172a" stroke="#fbbf24" stroke-width="5"/>
+          <path d="M16 16 H84 V56 C84 78 65 92 50 101 C35 92 16 78 16 56 Z" fill="#1e293b"/>
+          <text x="50" y="64" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">SMKG</text>
         </svg>
       `;
     }
 
+    function handleLogoImgError(imgEl) {
+      if (!imgEl || !imgEl.parentElement) return;
+      imgEl.parentElement.innerHTML = getFallbackCrestSvg();
+    }
+
+    // Pasang imej logo rasmi sekolah (dikunci & tidak boleh diubah)
     function applySchoolLogo() {
-      const navBox = document.getElementById('navLogoContainer');
-      const heroBox = document.getElementById('heroLogoContainer');
-
-      // Kunci imej logo sekolah secara kekal (tiada pilihan suntingan)
-      if (navBox) {
-        navBox.innerHTML = `<img src="${SCHOOL_LOGO_URL}" alt="Logo Rasmi SMK Georgetown" class="w-full h-full object-contain" onerror="renderFallbackCrest(this, 'nav')" />`;
+      const navLogo = document.getElementById('navLogoContainer');
+      const heroLogo = document.getElementById('heroLogoContainer');
+      if (navLogo) {
+        navLogo.innerHTML = `<img src="${SCHOOL_LOGO_URL}" alt="Logo SMK Georgetown" class="w-full h-full object-contain rounded-lg" onerror="handleLogoImgError(this)" />`;
       }
-      if (heroBox) {
-        heroBox.innerHTML = `<img src="${SCHOOL_LOGO_URL}" alt="Logo Rasmi SMK Georgetown" class="w-full h-full object-contain drop-shadow-lg" onerror="renderFallbackCrest(this, 'hero')" />`;
+      if (heroLogo) {
+        heroLogo.innerHTML = `<img src="${SCHOOL_LOGO_URL}" alt="Logo Rasmi SMK Georgetown" class="w-full h-full object-contain rounded-xl" onerror="handleLogoImgError(this)" />`;
       }
     }
 
-    // Sandaran paparan sahaja jika URL logo gagal dimuat (bukan untuk suntingan)
-    function renderFallbackCrest(imgEl, prefix) {
-      if (imgEl && imgEl.parentElement) {
-        imgEl.parentElement.innerHTML = getSmkgCrestSvg(prefix, 'w-full h-full drop-shadow-xl');
-      }
-    }
-
-    // =========================================================================
-    // 3. JAM & TARIKH MALAYSIA MASA NYATA
-    // =========================================================================
     function updateClock() {
-      const el = document.getElementById('liveClock');
+      const now = new Date();
+      const dayName = MALAY_DAYS[now.getDay()];
+      const day = String(now.getDate()).padStart(2, '0');
+      const monthName = MALAY_MONTHS[now.getMonth() + 1];
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      setText('liveClock', `${dayName}, ${day} ${monthName} ${year} • ${hours}:${mins}`);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function goToOrganisasiTab(event) {
+      if (event) event.preventDefault();
+      switchViewTab('organisasi');
+      const target = document.getElementById('takwim');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function switchViewTab(tabName) {
+      const validTabs = ['semua', 'perjumpaan', 'program', 'organisasi', 'mentah'];
+      const chosen = validTabs.includes(tabName) ? tabName : 'semua';
+      appState.activeTab = chosen;
+
+      validTabs.forEach((t) => {
+        const panel = document.getElementById(`tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== chosen);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === chosen);
+      });
+
+      // Sembunyikan penapis Takwim apabila berada pada tab Carta Organisasi
+      const filterBar = document.getElementById('takwimFilterControls');
+      if (filterBar) {
+        filterBar.classList.toggle('hidden', chosen === 'organisasi');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function formatShortTime(dateObj) {
+      if (!dateObj) return '-';
+      const h = String(dateObj.getHours()).padStart(2, '0');
+      const m = String(dateObj.getMinutes()).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function setIconSpin(id, spinning) {
+      const el = document.getElementById(id);
       if (!el) return;
-      try {
-        const now = new Date();
-        const dayName = MALAY_DAYS[now.getDay()];
-        const dateNum = now.getDate();
-        const monthName = MALAY_MONTHS[now.getMonth() + 1];
-        const year = now.getFullYear();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        el.textContent = `${dayName}, ${dateNum} ${monthName} ${year} • ${hh}:${mm}`;
-      } catch (e) {
-        el.textContent = 'SMK Georgetown, Pulau Pinang';
-      }
+      el.classList.toggle('animate-spin', Boolean(spinning));
+    }
+
+    function refreshAllData() {
+      fetchSheetData(true);
+      fetchPencapaianData(true);
     }
 
     // =========================================================================
-    // 4. PENGURAI CSV PINTAR (RFC-4180 + Pengesanan Format Melayu)
+    // 4. PENGURAI CSV (RFC 4180), TARIKH & PEMETAAN LAJUR PINTAR
     // =========================================================================
-    function parseCSV(csvText) {
-      const clean = (csvText || '').replace(/^\uFEFF/, '');
+    function parseCsv(text) {
+      const cleaned = String(text || '').replace(/^\uFEFF/, '');
       const rows = [];
-      let currentRow = [];
-      let currentVal = '';
-      let insideQuotes = false;
+      let row = [];
+      let field = '';
+      let inQuotes = false;
 
-      for (let i = 0; i < clean.length; i++) {
-        const ch = clean[i];
-        const next = clean[i + 1];
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        const next = cleaned[i + 1];
 
-        if (ch === '"') {
-          if (insideQuotes && next === '"') {
-            currentVal += '"';
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
             i++;
+          } else if (ch === '"') {
+            inQuotes = false;
           } else {
-            insideQuotes = !insideQuotes;
+            field += ch;
           }
-        } else if (ch === ',' && !insideQuotes) {
-          currentRow.push(currentVal.trim());
-          currentVal = '';
-        } else if ((ch === '\n' || ch === '\r') && !insideQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          currentRow.push(currentVal.trim());
-          if (currentRow.some(cell => cell !== '')) {
-            rows.push(currentRow);
-          }
-          currentRow = [];
-          currentVal = '';
         } else {
-          currentVal += ch;
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
         }
       }
 
-      if (currentVal !== '' || currentRow.length > 0) {
-        currentRow.push(currentVal.trim());
-        if (currentRow.some(cell => cell !== '')) {
-          rows.push(currentRow);
-        }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
       }
-      return rows;
+
+      // Buang baris kosong sepenuhnya
+      return rows.filter((r) => r.some((cell) => String(cell || '').trim() !== ''));
     }
 
-    function parseMalayDate(rawStr) {
-      if (!rawStr) return null;
-      const str = String(rawStr).trim();
-
-      // 1) Format ISO: YYYY-MM-DD atau YYYY/MM/DD
-      let m = str.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
-      if (m) {
-        const y = parseInt(m[1], 10);
-        const mo = parseInt(m[2], 10);
-        const d = parseInt(m[3], 10);
-        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          return new Date(y, mo - 1, d);
+    function extractMonthNumber(str) {
+      const s = String(str || '').toLowerCase();
+      const map = [
+        { num: 1, keys: ['januari', 'january', 'jan'] },
+        { num: 2, keys: ['februari', 'february', 'feb'] },
+        { num: 3, keys: ['mac', 'march', 'mar'] },
+        { num: 4, keys: ['april', 'apr'] },
+        { num: 5, keys: ['mei', 'may'] },
+        { num: 6, keys: ['jun', 'june'] },
+        { num: 7, keys: ['julai', 'july', 'jul'] },
+        { num: 8, keys: ['ogos', 'august', 'aug', 'ogo'] },
+        { num: 9, keys: ['september', 'sept', 'sep'] },
+        { num: 10, keys: ['oktober', 'october', 'okt', 'oct'] },
+        { num: 11, keys: ['november', 'nov'] },
+        { num: 12, keys: ['disember', 'december', 'dis', 'dec'] }
+      ];
+      for (const m of map) {
+        for (const k of m.keys) {
+          const re = new RegExp(`(^|[^a-z])${k}([^a-z]|$)`, 'i');
+          if (re.test(s)) return m.num;
         }
       }
+      return 0;
+    }
 
-      // 2) Format Malaysia: DD/MM/YYYY atau DD-MM-YYYY atau DD/MM/YY
-      m = str.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
-      if (m) {
-        const d = parseInt(m[1], 10);
-        const mo = parseInt(m[2], 10);
-        let y = parseInt(m[3], 10);
+    function parseFlexibleDate(str) {
+      const raw = String(str || '').trim();
+      if (!raw) return { dateObj: null, monthNum: 0, display: '' };
+
+      // Format DD/MM/YYYY atau DD-MM-YYYY atau DD.MM.YYYY
+      let match = raw.match(/\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})\b/);
+      if (match) {
+        const d = parseInt(match[1], 10);
+        const mo = parseInt(match[2], 10);
+        let y = parseInt(match[3], 10);
         if (y < 100) y += 2000;
         if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          return new Date(y, mo - 1, d);
+          const dt = new Date(y, mo - 1, d);
+          if (!isNaN(dt.getTime())) {
+            return {
+              dateObj: dt,
+              monthNum: mo,
+              display: raw
+            };
+          }
         }
       }
 
-      // 3) Format Teks: "14 Jan 2026", "5 Mei 2026", "12 Ogos"
-      const monthMap = {
-        jan: 1, januari: 1, january: 1,
-        feb: 2, februari: 2, february: 2,
-        mac: 3, mar: 3, march: 3,
-        apr: 4, april: 4,
-        mei: 5, may: 5,
-        jun: 6, june: 6,
-        jul: 7, julai: 7, july: 7,
-        ogo: 8, ogos: 8, aug: 8, august: 8,
-        sep: 9, sept: 9, september: 9,
-        okt: 10, oct: 10, oktober: 10, october: 10,
-        nov: 11, november: 11,
-        dis: 12, dec: 12, disember: 12, december: 12
-      };
-
-      const monthRegex = new RegExp(`(\\d{1,2})\\s*(${Object.keys(monthMap).join('|')})[a-z]*\\s*(\\d{4})?`, 'i');
-      m = str.match(monthRegex);
-      if (m) {
-        const d = parseInt(m[1], 10);
-        const mo = monthMap[m[2].toLowerCase()];
-        const y = m[3] ? parseInt(m[3], 10) : new Date().getFullYear();
-        if (mo) return new Date(y, mo - 1, d);
+      // Format YYYY-MM-DD
+      match = raw.match(/\b(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\b/);
+      if (match) {
+        const y = parseInt(match[1], 10);
+        const mo = parseInt(match[2], 10);
+        const d = parseInt(match[3], 10);
+        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+          const dt = new Date(y, mo - 1, d);
+          if (!isNaN(dt.getTime())) {
+            return {
+              dateObj: dt,
+              monthNum: mo,
+              display: `${String(d).padStart(2, '0')}/${String(mo).padStart(2, '0')}/${y}`
+            };
+          }
+        }
       }
 
-      // 4) Nama bulan sahaja (cth: "Februari")
-      const onlyMonthRegex = new RegExp(`\\b(${Object.keys(monthMap).join('|')})\\b`, 'i');
-      m = str.match(onlyMonthRegex);
-      if (m) {
-        const mo = monthMap[m[1].toLowerCase()];
-        if (mo) return { monthOnly: mo };
+      // Format teks seperti "21 Februari 2026"
+      const mNum = extractMonthNumber(raw);
+      if (mNum) {
+        const dayMatch = raw.match(/\b(\d{1,2})\b/);
+        const yearMatch = raw.match(/\b(20\d{2})\b/);
+        if (dayMatch && yearMatch) {
+          const d = parseInt(dayMatch[1], 10);
+          const y = parseInt(yearMatch[1], 10);
+          if (d >= 1 && d <= 31) {
+            const dt = new Date(y, mNum - 1, d);
+            if (!isNaN(dt.getTime())) {
+              return { dateObj: dt, monthNum: mNum, display: raw };
+            }
+          }
+        }
+        return { dateObj: null, monthNum: mNum, display: raw };
       }
 
-      return null;
+      return { dateObj: null, monthNum: 0, display: raw };
     }
 
     function findColIndex(headers, keywords) {
-      const normalized = headers.map(h => String(h || '').toLowerCase().trim());
+      const normalized = headers.map((h) => String(h || '').toLowerCase().trim());
+      // Padanan tepat dahulu
       for (const kw of keywords) {
-        const idx = normalized.findIndex(h => h.includes(kw));
-        if (idx !== -1) return idx;
+        const exact = normalized.findIndex((h) => h === kw);
+        if (exact !== -1) return exact;
+      }
+      // Padanan separa
+      for (const kw of keywords) {
+        const partial = normalized.findIndex((h) => h.includes(kw));
+        if (partial !== -1) return partial;
       }
       return -1;
     }
 
-    function detectHeaderRowIndex(rows) {
-      const keywords = [
-        'tarikh', 'date', 'bulan', 'minggu', 'hari', 'masa',
-        'aktiviti', 'program', 'perjumpaan', 'tajuk', 'perkara',
-        'kategori', 'jenis', 'seksyen', 'peringkat', 'unit',
-        'anjuran', 'tempat', 'lokasi', 'catatan', 'status', 'nama'
+    // Kesan baris tajuk lajur sebenar (menyokong beberapa baris tajuk/banner di atas jadual)
+    function findBestHeaderRowIndex(matrix) {
+      const headerKeywords = [
+        'kategori', 'jenis', 'type', 'category', 'bahagian', 'komponen', 'bidang',
+        'tarikh', 'date', 'hari', 'minggu', 'bulan', 'month',
+        'aktiviti', 'program', 'perkara', 'tajuk', 'perjumpaan', 'title', 'nama', 'butiran',
+        'unit', 'anjuran', 'penyelaras', 'kelab', 'penganjur',
+        'tempat', 'lokasi', 'venue', 'masa', 'time', 'waktu',
+        'status', 'peringkat', 'tahap', 'catatan', 'nota', 'keterangan', 'remarks', 'bil'
       ];
+
       let bestIdx = 0;
       let bestScore = -1;
+      const scanLimit = Math.min(matrix.length, 10);
 
-      const limit = Math.min(rows.length, 6);
-      for (let r = 0; r < limit; r++) {
-        const row = rows[r];
+      for (let r = 0; r < scanLimit; r++) {
+        const row = matrix[r] || [];
+        const nonEmpty = row.filter((c) => String(c || '').trim() !== '');
+        if (nonEmpty.length < 2) continue;
+
         let score = 0;
-        const nonEmpty = row.filter(c => c && c.trim() !== '').length;
-        score += nonEmpty * 0.5;
-        row.forEach(cell => {
-          const low = String(cell || '').toLowerCase();
-          if (keywords.some(k => low.includes(k))) score += 3;
+        let matchedCount = 0;
+        nonEmpty.forEach((cell) => {
+          const val = String(cell || '').toLowerCase().trim();
+          // Abaikan sel yang berbentuk tarikh penuh atau nombor bulat
+          if (/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/.test(val) || /^\d+$/.test(val)) return;
+          if (val.length > 50) return;
+
+          const isExact = headerKeywords.some((kw) => val === kw);
+          const isMatch = isExact || headerKeywords.some((kw) => new RegExp(`(?:^|[^a-z])${kw}(?:[^a-z]|$)`, 'i').test(val));
+          if (isExact) {
+            score += 5;
+            matchedCount += 1;
+          } else if (isMatch) {
+            score += 3;
+            matchedCount += 1;
+          }
         });
-        if (score > bestScore && nonEmpty >= 2) {
-          bestScore = score;
-          bestIdx = r;
+
+        if (matchedCount >= 2) {
+          score += Math.min(nonEmpty.length, 12) * 0.1;
+          if (score > bestScore) {
+            bestScore = score;
+            bestIdx = r;
+          }
         }
       }
+
+      // Sandaran jika baris pertama hanya 1 tajuk tunggal dan baris kedua mengandungi lajur
+      if (bestScore <= 0 && matrix.length > 1) {
+        const firstFilled = matrix[0].filter((c) => String(c || '').trim() !== '').length;
+        const secondFilled = matrix[1].filter((c) => String(c || '').trim() !== '').length;
+        if (firstFilled === 1 && secondFilled >= 2) return 1;
+      }
+
       return bestIdx;
     }
 
-    // Klasifikasikan baris takwim ke dalam: perjumpaan | program
-    function classifyCategory(catText, fullText, sectionContext) {
-      const c = String(catText || '').toLowerCase();
-      const f = String(fullText || '').toLowerCase();
+    // Kesan baris pemisah seksyen di dalam helaian yang sama (cth. "TAKWIM PERJUMPAAN" / "TAKWIM PROGRAM")
+    function detectSectionMarker(row) {
+      const nonEmpty = (row || []).map((c) => String(c || '').trim()).filter((c) => c !== '');
+      if (nonEmpty.length === 0 || nonEmpty.length > 2) return null;
+      const joined = nonEmpty.join(' ').toLowerCase();
+      // Baris yang mempunyai tarikh penuh ialah rekod biasa, bukan tajuk seksyen
+      if (/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/.test(joined)) return null;
+      if (nonEmpty.length === 2 && !/\b(takwim|senarai|jadual|bahagian)\b/i.test(joined)) return null;
 
-      if (/(perjumpaan|mingguan|koko mingguan|latihan mingguan|meeting)/.test(c)) return 'perjumpaan';
-      if (/(program|aktiviti|kejohanan|perkhemahan|majlis|kursus|event|takwim program)/.test(c)) return 'program';
-      if (sectionContext === 'perjumpaan' || sectionContext === 'program') return sectionContext;
-      if (/(perjumpaan|minggu\s*\d|mingguan|badan beruniform|kelab\s*&\s*persatuan|sukan\s*&\s*permainan|1m1s|mesyuarat agung)/.test(f)) {
-        return 'perjumpaan';
+      const hasPerj = /(?:^|[^a-z])(perjumpaan|mingguan)(?:[^a-z]|$)/i.test(joined);
+      const hasProg = /(?:^|[^a-z])(program|kejohanan|aktiviti\s+utama)(?:[^a-z]|$)/i.test(joined);
+      if (hasPerj && !hasProg) return 'perjumpaan';
+      if (hasProg && !hasPerj) return 'program';
+      return null;
+    }
+
+    // Pengelasan kategori tepat (elak salah padan substring seperti 'kem' dalam 'kemahiran'/'perkembangan')
+    function classifyCategory(titleText, unitText, notesText, sheetCategoryText, fallbackCat = '') {
+      const cat = String(sheetCategoryText || '').toLowerCase().trim();
+      const title = String(titleText || '').toLowerCase().trim();
+      const unit = String(unitText || '').toLowerCase().trim();
+      const notes = String(notesText || '').toLowerCase().trim();
+      const primaryTxt = `${title} ${unit}`.trim();
+
+      const reExplicitPerj = /(?:^|[^a-z])(perjumpaan|mingguan|perj|roll\s*call|latihan\s+mingguan|koko\s+mingguan|kokurikulum\s+mingguan|aktiviti\s+mingguan)(?:[^a-z]|$)/i;
+      const reExplicitProg = /(?:^|[^a-z])(program|kejohanan|perkhemahan|karnival|kursus|bengkel|pertandingan|sambutan|merentas\s+desa|majlis|lawatan|pameran|kemerdekaan|hari\s+sukan|hari\s+kokurikulum|ceramah|gotong[\s\-]*royong|anugerah|ekspo|festival|kem|khemah|projek\s+khas)(?:[^a-z]|$)/i;
+      const reUnitPerj = /(?:^|[^a-z])(badan\s+beruniform|unit\s+beruniform|beruniform|kelab\s*(?:&|dan|\/)\s*persatuan|kelab|persatuan|sukan\s*(?:&|dan|\/)\s*permainan|permainan|1m1s|k\s*&\s*p|s\s*&\s*p|k\/p|s\/p|b\/b|bb|kp|sp|pbb|bu|mesyuarat|latihan|rumah\s+sukan|minggu\s*\d+|aktiviti\s+koko|koko|kokurikulum|pengakap|kadet|krs|pandu\s+puteri|st\.?\s*john|pbss?m|puteri\s+islam)(?:[^a-z]|$)/i;
+
+      // 1. Semak lajur KATEGORI / JENIS secara terus
+      if (cat) {
+        if (reExplicitPerj.test(cat)) return 'perjumpaan';
+        if (reExplicitProg.test(cat)) return 'program';
+        if (reUnitPerj.test(cat)) {
+          if (reExplicitProg.test(title) && !reExplicitPerj.test(title)) return 'program';
+          return 'perjumpaan';
+        }
       }
+
+      // 2. Hormati seksyen tajuk jadual jika wujud
+      if (fallbackCat === 'perjumpaan' || fallbackCat === 'program') {
+        if (fallbackCat === 'perjumpaan' && reExplicitProg.test(title) && !reExplicitPerj.test(title)) {
+          return 'program';
+        }
+        return fallbackCat;
+      }
+
+      // 3. Keutamaan kepada kata kunci Perjumpaan eksplisit pada tajuk sebelum Program
+      if (reExplicitPerj.test(title)) return 'perjumpaan';
+      if (reExplicitProg.test(title)) return 'program';
+
+      // 4. Petunjuk unit kokurikulum, mesyuarat atau latihan pada tajuk & unit
+      if (reUnitPerj.test(primaryTxt)) return 'perjumpaan';
+
+      // 5. Akhir sekali semak catatan
+      if (reExplicitPerj.test(notes)) return 'perjumpaan';
+      if (reExplicitProg.test(notes)) return 'program';
+      if (reUnitPerj.test(notes)) return 'perjumpaan';
+
       return 'program';
     }
 
-    // Tukar matriks CSV takwim kepada struktur aplikasi bersepadu
-    function processMatrix(matrix, isLive, label) {
-      if (!matrix || matrix.length === 0) {
-        return false;
-      }
-
-      const headerIdx = detectHeaderRowIndex(matrix);
-      const rawHeaders = matrix[headerIdx].map((h, i) => (h && h.trim() !== '' ? h.trim() : `Lajur ${i + 1}`));
-      const dataRows = matrix.slice(headerIdx + 1).filter(r => r.some(cell => String(cell || '').trim() !== ''));
-
-      const colCat = findColIndex(rawHeaders, ['kategori', 'jenis', 'seksyen', 'bahagian', 'category', 'type', 'kumpulan']);
-      const colDate = findColIndex(rawHeaders, ['tarikh', 'date', 'hari / tarikh', 'bulan', 'minggu']);
-      const colTitle = findColIndex(rawHeaders, ['aktiviti', 'program', 'perjumpaan', 'tajuk', 'perkara', 'nama aktiviti', 'nama program', 'pertandingan', 'title', 'event']);
-      const colUnit = findColIndex(rawHeaders, ['unit', 'anjuran', 'penyelaras', 'kelab', 'persatuan', 'pasukan', 'sasaran', 'guru', 'murid', 'peserta']);
-      const colPlace = findColIndex(rawHeaders, ['tempat', 'lokasi', 'venue', 'masa']);
-      const colStatus = findColIndex(rawHeaders, ['peringkat', 'status', 'keputusan', 'result', 'level']);
-      const colExtraLevel = findColIndex(rawHeaders, ['peringkat', 'level']);
-      const colNotes = findColIndex(rawHeaders, ['catatan', 'keterangan', 'rujukan', 'nota', 'tindakan', 'remarks', 'notes']);
-
-      let sectionContext = null;
-      const items = [];
-
-      dataRows.forEach((row, idx) => {
-        const nonEmptyCells = row.filter(c => String(c || '').trim() !== '');
-        const joined = nonEmptyCells.join(' ').trim();
-
-        // Kesan baris pemisah seksyen (contoh: hanya 1 sel berisi tajuk seksyen)
-        if (nonEmptyCells.length === 1 && joined.length <= 65) {
-          const low = joined.toLowerCase();
-          if (low.includes('perjumpaan')) {
-            sectionContext = 'perjumpaan';
-            return;
-          }
-          if (low.includes('program') || low.includes('aktiviti')) {
-            sectionContext = 'program';
-            return;
-          }
-        }
-
-        const catRaw = colCat !== -1 ? (row[colCat] || '') : '';
-        const dateRaw = colDate !== -1 ? (row[colDate] || '') : '';
-        let titleRaw = colTitle !== -1 ? (row[colTitle] || '') : '';
-        if (!titleRaw) {
-          titleRaw = nonEmptyCells.find(c => c !== dateRaw && c !== catRaw) || nonEmptyCells[0] || `Rekod #${idx + 1}`;
-        }
-
-        const unitRaw = colUnit !== -1 ? (row[colUnit] || '') : '';
-        const placeRaw = colPlace !== -1 ? (row[colPlace] || '') : '';
-        const statusRaw = colStatus !== -1 ? (row[colStatus] || '') : '';
-        const levelRaw = (colExtraLevel !== -1 && colExtraLevel !== colStatus) ? (row[colExtraLevel] || '') : '';
-        const notesRaw = colNotes !== -1 ? (row[colNotes] || '') : '';
-
-        const category = classifyCategory(catRaw, `${titleRaw} ${statusRaw} ${unitRaw} ${notesRaw}`, sectionContext);
-
-        const parsedDate = parseMalayDate(dateRaw);
-        let dateObj = null;
-        let monthNum = 0;
-
-        if (parsedDate instanceof Date && !isNaN(parsedDate.getTime())) {
-          dateObj = parsedDate;
-          monthNum = parsedDate.getMonth() + 1;
-        } else if (parsedDate && parsedDate.monthOnly) {
-          monthNum = parsedDate.monthOnly;
-        } else {
-          const fallbackDate = parseMalayDate(joined);
-          if (fallbackDate instanceof Date && !isNaN(fallbackDate.getTime())) {
-            dateObj = fallbackDate;
-            monthNum = fallbackDate.getMonth() + 1;
-          } else if (fallbackDate && fallbackDate.monthOnly) {
-            monthNum = fallbackDate.monthOnly;
-          }
-        }
-
-        const originalPairs = rawHeaders.map((h, i) => ({
-          label: h,
-          value: row[i] || '-'
-        }));
-
-        items.push({
-          id: `item-${idx}`,
-          category,
-          categoryLabel: catRaw || (category === 'perjumpaan' ? 'Perjumpaan' : 'Program'),
-          title: titleRaw,
-          dateText: dateRaw || (monthNum ? MALAY_MONTHS[monthNum] : 'Belum Ditetapkan'),
-          dateObj,
-          monthNum,
-          unit: unitRaw,
-          place: placeRaw,
-          status: statusRaw,
-          level: levelRaw,
-          notes: notesRaw,
-          originalPairs,
-          searchBlob: `${catRaw} ${dateRaw} ${titleRaw} ${unitRaw} ${placeRaw} ${statusRaw} ${levelRaw} ${notesRaw}`.toLowerCase()
-        });
-      });
-
-      appState.rawHeaders = rawHeaders;
-      appState.rawRows = dataRows;
-      appState.items = items;
-      appState.isLiveData = isLive;
-      appState.sourceLabel = label;
-      appState.lastSyncedAt = new Date();
-
-      updateSyncUI();
-      updateDetectedHeadersUI();
-      renderRawTable();
-      applyFilters();
-      return true;
-    }
-
     // =========================================================================
-    // 5. PENGAMBILAN DATA GOOGLE SHEET (TAKWIM & PENCAPAIAN MURID)
+    // 5. PENGAMBILAN & PEMPROSESAN DATA TAKWIM (gid=98707742)
     // =========================================================================
-    function refreshAllData() {
-      fetchSheetData(true);
-      fetchPencapaianData(false);
-    }
-
-    async function fetchSheetData(showToastFeedback = false) {
-      const syncDot = document.getElementById('syncDot');
-      const syncLabel = document.getElementById('syncLabel');
-      const heroIcon = document.getElementById('heroRefreshIcon');
-
-      if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-400 pulse-dot';
-      if (syncLabel) syncLabel.textContent = 'Menyegerak...';
-      if (heroIcon) heroIcon.classList.add('animate-spin');
+    async function fetchSheetData(isManual = false) {
+      if (appState.isFetching) return;
+      appState.isFetching = true;
+      setIconSpin('heroRefreshIcon', true);
+      setText('syncLabel', 'Menyegerak...');
 
       try {
         const sep = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
-        const response = await fetch(`${GOOGLE_SHEET_CSV_URL}${sep}t=${Date.now()}`, {
-          method: 'GET',
+        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}${sep}t=${Date.now()}`, {
           cache: 'no-store'
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
         }
 
-        const csvText = await response.text();
-        const matrix = parseCSV(csvText);
-
-        if (!matrix || matrix.length < 2) {
-          throw new Error('Data CSV kosong atau format tidak lengkap.');
+        const csvText = await res.text();
+        if (!csvText || !csvText.trim() || csvText.trim().startsWith('<')) {
+          throw new Error('Respons CSV tidak sah');
         }
 
-        const ok = processMatrix(matrix, true, 'Google Sheets (Langsung)');
-        if (!ok) {
-          throw new Error('Gagal memproses struktur CSV takwim.');
+        const matrix = parseCsv(csvText);
+        if (matrix.length < 2) {
+          throw new Error('Tiada rekod mencukupi dalam Google Sheet');
         }
 
-        appState.isCachedOffline = false;
+        appState.isFallback = false;
+        appState.isCache = false;
+        appState.lastSynced = new Date();
         saveLocalCache(CACHE_KEY_TAKWIM, csvText);
-        updateSyncUI();
+        processMatrix(matrix);
 
-        if (showToastFeedback) {
-          showToast(`Berjaya segerak ${appState.items.length} rekod takwim dari Google Sheets!`, 'success');
+        if (isManual) {
+          showToast('Data Takwim Kokurikulum berjaya disegerakkan!', 'success');
         }
       } catch (err) {
-        console.warn('Gagal menyambung terus ke Google Sheet Takwim:', err);
         const cached = loadLocalCache(CACHE_KEY_TAKWIM);
-        const cachedMatrix = cached ? parseCSV(cached.csv) : null;
-
-        if (cachedMatrix && cachedMatrix.length >= 2) {
-          processMatrix(cachedMatrix, false, 'Simpanan Luar Talian (Cache)');
-          appState.isCachedOffline = true;
-          appState.lastSyncedAt = new Date(cached.savedAt);
-          updateSyncUI();
-          if (showToastFeedback) {
-            showToast('Sambungan gagal. Memaparkan rekod takwim terakhir yang disimpan.', 'warning');
-          }
-        } else {
-          appState.isCachedOffline = false;
-          processMatrix(SAMPLE_RAW_ROWS, false, 'Mod Pratonton (Data Contoh)');
-          updateSyncUI();
-          if (showToastFeedback) {
-            showToast('Sambungan disekat buat sementara. Mod pratonton contoh diaktifkan.', 'warning');
+        if (cached && cached.csv) {
+          try {
+            const matrix = parseCsv(cached.csv);
+            if (matrix.length >= 2) {
+              appState.isFallback = false;
+              appState.isCache = true;
+              appState.lastSynced = new Date(cached.savedAt);
+              processMatrix(matrix);
+              if (isManual) {
+                showToast('Menggunakan data Takwim simpanan luar talian.', 'warning');
+              }
+              return;
+            }
+          } catch (cacheErr) {
+            // Teruskan ke data contoh di bawah
           }
         }
+
+        appState.isFallback = true;
+        appState.isCache = false;
+        appState.lastSynced = new Date();
+        processMatrix(SAMPLE_RAW_ROWS);
+        if (isManual) {
+          showToast('Sambungan Google Sheet disekat. Memaparkan mod pratonton.', 'warning');
+        }
       } finally {
-        if (heroIcon) heroIcon.classList.remove('animate-spin');
+        appState.isFetching = false;
+        setIconSpin('heroRefreshIcon', false);
+        updateSyncUI();
+        updateDetectedHeadersUI();
+        applyFilters();
+        renderRawTable();
       }
     }
 
+    function processMatrix(matrix) {
+      if (!Array.isArray(matrix) || matrix.length === 0) return;
+
+      // Cari baris tajuk sebenar (menyokong tajuk tunggal atau beberapa baris banner di atas jadual)
+      const headerIdx = findBestHeaderRowIndex(matrix);
+
+      // Kesan sama ada tajuk banner di atas jadual merujuk khusus kepada Perjumpaan atau Program
+      let defaultSheetCat = '';
+      if (headerIdx > 0) {
+        const bannerText = matrix.slice(0, headerIdx).map((r) => (r || []).join(' ')).join(' ');
+        const bannerHasPerj = /(?:^|[^a-z])(perjumpaan|mingguan)(?:[^a-z]|$)/i.test(bannerText);
+        const bannerHasProg = /(?:^|[^a-z])(program|kejohanan)(?:[^a-z]|$)/i.test(bannerText);
+        if (bannerHasPerj && !bannerHasProg) defaultSheetCat = 'perjumpaan';
+        else if (bannerHasProg && !bannerHasPerj) defaultSheetCat = 'program';
+      }
+
+      const headers = matrix[headerIdx].map((h, idx) => {
+        const t = String(h || '').trim();
+        return t || `Lajur ${idx + 1}`;
+      });
+      const rows = matrix.slice(headerIdx + 1).filter((r) => r.some((c) => String(c || '').trim() !== ''));
+
+      appState.rawHeaders = headers;
+      appState.rawRows = rows;
+
+      // Kesan indeks lajur secara fleksibel mengikut penamaan Melayu/Inggeris
+      const colCategory = findColIndex(headers, ['kategori', 'jenis', 'type', 'category', 'bahagian', 'komponen', 'bidang']);
+      const colDate = findColIndex(headers, ['tarikh', 'date', 'hari / tarikh', 'minggu']);
+      const colMonth = findColIndex(headers, ['bulan', 'month']);
+      const colTitle = findColIndex(headers, ['aktiviti', 'perkara', 'tajuk', 'nama aktiviti', 'nama program', 'program', 'perjumpaan', 'title', 'nama', 'butiran']);
+      const colUnit = findColIndex(headers, ['unit', 'anjuran', 'penyelaras', 'kelab', 'penganjur']);
+      const colVenue = findColIndex(headers, ['tempat', 'lokasi', 'venue', 'masa']);
+      const colTime = findColIndex(headers, ['masa', 'time', 'waktu']);
+      const colStatus = findColIndex(headers, ['status', 'peringkat', 'tahap']);
+      const colNotes = findColIndex(headers, ['catatan', 'nota', 'keterangan', 'remarks', 'butiran']);
+
+      // Kesan mod lajur bersebelahan (side-by-side): cth. lajur "Perjumpaan" & lajur "Program" dalam jadual sama
+      const isExcludedSideHeader = (h) => /\b(tarikh|date|masa|time|waktu|tempat|lokasi|venue|bil|no\.?|jumlah|kehadiran|peratus|status|catatan|nota|kali|kekerapan|bilangan|skor|markah)\b|%/.test(h);
+      const colPerjSide = headers.findIndex((h) => {
+        const low = h.toLowerCase();
+        return /perjumpaan/i.test(low) && !isExcludedSideHeader(low);
+      });
+      const colProgSide = headers.findIndex((h) => {
+        const low = h.toLowerCase();
+        return /\bprogram\b/i.test(low) && !isExcludedSideHeader(low);
+      });
+      const hasSideBySideCols =
+        colCategory === -1 &&
+        colPerjSide !== -1 &&
+        colProgSide !== -1 &&
+        colPerjSide !== colProgSide &&
+        rows.some((r) => /[a-zA-Z]{2,}/.test(String(r[colPerjSide] || ''))) &&
+        rows.some((r) => /[a-zA-Z]{2,}/.test(String(r[colProgSide] || '')));
+
+      const normalizedHeadersLower = headers.map((h) => h.toLowerCase().trim());
+      const allItems = [];
+      const perjumpaan = [];
+      const program = [];
+      let currentSectionCat = defaultSheetCat;
+
+      const buildItem = (opts) => {
+        const parsedDate = parseFlexibleDate(opts.dateText || opts.monthText);
+        const monthNum = parsedDate.monthNum || extractMonthNumber(opts.monthText || opts.dateText || opts.title);
+        const categoryLabel = opts.cat === 'perjumpaan' ? 'Perjumpaan Kokurikulum' : 'Program Kokurikulum';
+        const item = {
+          id: opts.id,
+          category: opts.cat,
+          categoryLabel,
+          title: opts.title,
+          dateDisplay: parsedDate.display || opts.monthText || '-',
+          dateObj: parsedDate.dateObj,
+          monthNum,
+          unit: opts.unit,
+          venue: opts.venueDisplay,
+          status: opts.status,
+          notes: opts.notes,
+          rawObj: opts.rawObj,
+          rawPairs: opts.rawPairs,
+          searchBlob: `${opts.title} ${opts.rawCat} ${opts.dateText} ${opts.monthText} ${opts.unit} ${opts.venueDisplay} ${opts.status} ${opts.notes} ${opts.row.join(' ')}`.toLowerCase()
+        };
+        allItems.push(item);
+        if (opts.cat === 'perjumpaan') {
+          perjumpaan.push(item);
+        } else {
+          program.push(item);
+        }
+      };
+
+      const findSideDateText = (row, sideIdx) => {
+        const candidates = [sideIdx - 1, sideIdx + 1];
+        for (const cIdx of candidates) {
+          if (cIdx >= 0 && cIdx < headers.length && /tarikh|date|bulan|minggu/i.test(headers[cIdx])) {
+            const val = String(row[cIdx] != null ? row[cIdx] : '').trim();
+            if (val && val !== '-') return val;
+          }
+        }
+        return '';
+      };
+
+      rows.forEach((row, idx) => {
+        // Semak baris pemisah seksyen (jika jadual digabung secara menegak)
+        const sectionHit = detectSectionMarker(row);
+        if (sectionHit) {
+          currentSectionCat = sectionHit;
+          return;
+        }
+
+        // Langkau baris tajuk lajur yang diulang di pertengahan helaian
+        const matchedHeaderCells = row.filter((c, i) => {
+          const val = String(c || '').toLowerCase().trim();
+          return val !== '' && val === normalizedHeadersLower[i];
+        }).length;
+        const hasDateDigits = row.some((c) => /\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/.test(String(c || '')));
+        if (matchedHeaderCells >= 2 && !hasDateDigits) {
+          return;
+        }
+
+        const rawObj = {};
+        const rawPairs = [];
+        headers.forEach((h, i) => {
+          const val = String(row[i] != null ? row[i] : '').trim();
+          rawObj[h] = val;
+          if (val !== '') rawPairs.push({ label: h, value: val });
+        });
+
+        const rawCat = colCategory !== -1 ? String(row[colCategory] || '').trim() : '';
+        const rawDate = colDate !== -1 ? String(row[colDate] || '').trim() : '';
+        const rawMonth = colMonth !== -1 ? String(row[colMonth] || '').trim() : '';
+        const rawUnit = colUnit !== -1 ? String(row[colUnit] || '').trim() : '';
+        const rawVenue = colVenue !== -1 ? String(row[colVenue] || '').trim() : '';
+        const rawTime = colTime !== -1 && colTime !== colVenue ? String(row[colTime] || '').trim() : '';
+        const rawStatus = colStatus !== -1 ? String(row[colStatus] || '').trim() : '';
+        const rawNotes = colNotes !== -1 && colNotes !== colTitle ? String(row[colNotes] || '').trim() : '';
+        const venueDisplay = [rawVenue, rawTime].filter((v) => v !== '').join(' • ');
+
+        // Mod 1: Lajur Perjumpaan & Program bersebelahan
+        if (hasSideBySideCols) {
+          const perjVal = String(row[colPerjSide] != null ? row[colPerjSide] : '').trim();
+          const progVal = String(row[colProgSide] != null ? row[colProgSide] : '').trim();
+
+          if (perjVal && perjVal !== '-') {
+            buildItem({
+              id: `tk-${idx}-p`,
+              cat: 'perjumpaan',
+              title: perjVal,
+              dateText: findSideDateText(row, colPerjSide) || rawDate,
+              monthText: rawMonth,
+              unit: rawUnit,
+              venueDisplay,
+              status: rawStatus,
+              notes: rawNotes,
+              rawCat: headers[colPerjSide],
+              rawObj,
+              rawPairs,
+              row
+            });
+          }
+          if (progVal && progVal !== '-') {
+            buildItem({
+              id: `tk-${idx}-pr`,
+              cat: 'program',
+              title: progVal,
+              dateText: findSideDateText(row, colProgSide) || rawDate,
+              monthText: rawMonth,
+              unit: rawUnit,
+              venueDisplay,
+              status: rawStatus,
+              notes: rawNotes,
+              rawCat: headers[colProgSide],
+              rawObj,
+              rawPairs,
+              row
+            });
+          }
+          return;
+        }
+
+        // Mod 2: Jadual standard mengikut baris
+        let rawTitle = colTitle !== -1 ? String(row[colTitle] || '').trim() : '';
+        if (!rawTitle) {
+          rawTitle = row
+            .map((c) => String(c || '').trim())
+            .find((c) => c !== '' && !/^\d+$/.test(c) && c !== rawDate && c !== rawCat) || '';
+        }
+        const title = rawTitle || `Rekod #${idx + 1}`;
+        const cat = classifyCategory(title, rawUnit, rawNotes, rawCat, currentSectionCat);
+
+        buildItem({
+          id: `tk-${idx}`,
+          cat,
+          title,
+          dateText: rawDate,
+          monthText: rawMonth,
+          unit: rawUnit,
+          venueDisplay,
+          status: rawStatus,
+          notes: rawNotes,
+          rawCat,
+          rawObj,
+          rawPairs,
+          row
+        });
+      });
+
+      appState.allItems = allItems;
+      appState.perjumpaan = perjumpaan;
+      appState.program = program;
+
+      // Kemas kini angka KPI utama
+      setText('kpiPerjumpaan', String(perjumpaan.length));
+      setText('kpiProgram', String(program.length));
+    }
+
     function updateSyncUI() {
-      const syncDot = document.getElementById('syncDot');
-      const syncLabel = document.getElementById('syncLabel');
-      const metaText = document.getElementById('sheetMetaText');
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      const meta = document.getElementById('sheetMetaText');
       const banner = document.getElementById('fallbackBanner');
 
-      const timeStr = appState.lastSyncedAt
-        ? `${String(appState.lastSyncedAt.getHours()).padStart(2, '0')}:${String(appState.lastSyncedAt.getMinutes()).padStart(2, '0')}`
-        : '-';
-
-      if (appState.isLiveData) {
-        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        if (syncLabel) syncLabel.textContent = 'Langsung';
-        if (metaText) {
-          metaText.textContent = `Data langsung Google Sheets • ${appState.items.length} rekod dimuatkan • Kemas kini ${timeStr}`;
-        }
-        if (banner) banner.classList.add('hidden');
-      } else if (appState.isCachedOffline) {
-        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-sky-400';
-        if (syncLabel) syncLabel.textContent = 'Cache';
-        if (metaText) {
-          metaText.textContent = `Mod luar talian: memaparkan ${appState.items.length} rekod takwim simpanan terakhir (${timeStr})`;
-        }
+      if (appState.isFallback) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (label) label.textContent = 'Mod Pratonton';
+        if (meta) meta.textContent = `Memaparkan ${appState.allItems.length} rekod contoh sementara sambungan Google Sheets disekat.`;
+        if (banner) banner.classList.remove('hidden');
+      } else if (appState.isCache) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+        if (label) label.textContent = 'Cache Luar Talian';
+        if (meta) meta.textContent = `Memaparkan ${appState.allItems.length} rekod simpanan luar talian (dikemas kini ${formatShortTime(appState.lastSynced)}).`;
         if (banner) banner.classList.add('hidden');
       } else {
-        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        if (syncLabel) syncLabel.textContent = 'Pratonton';
-        if (metaText) {
-          metaText.textContent = `Mod pratonton contoh • ${appState.items.length} rekod (${timeStr})`;
-        }
-        if (banner) banner.classList.remove('hidden');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (label) label.textContent = `Langsung • ${formatShortTime(appState.lastSynced)}`;
+        if (meta) meta.textContent = `Data langsung Google Sheets (gid=98707742) • ${appState.allItems.length} rekod disegerakkan pada ${formatShortTime(appState.lastSynced)}.`;
+        if (banner) banner.classList.add('hidden');
       }
     }
 
     function updateDetectedHeadersUI() {
-      const listEl = document.getElementById('detectedHeadersList');
-      const penEl = document.getElementById('detectedPencapaianHeader');
-
-      if (listEl) {
-        listEl.innerHTML = appState.rawHeaders.length > 0
-          ? appState.rawHeaders.map(h =>
-              `<span class="inline-block mr-1.5 mb-1.5 px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 font-semibold">${escapeHtml(h)}</span>`
-            ).join('')
-          : 'Tiada lajur dikesan lagi.';
-      }
-
-      if (penEl) {
-        penEl.innerHTML = appState.pencapaian.totalValid > 0
-          ? `Lajur aktif: <span class="px-2 py-0.5 rounded-lg bg-amber-400/20 text-amber-300 font-bold">${escapeHtml(appState.pencapaian.columnHeader)}</span> (${appState.pencapaian.totalValid} rekod sah, ${appState.pencapaian.counts.length} kategori)`
-          : 'Lajur PENCAPAIAN belum mempunyai rekod sah.';
-      }
-    }
-
-    // Tetapkan paparan pencapaian kepada keadaan kosong (tanpa data contoh)
-    function resetPencapaianEmpty(isConnectionError = false, columnHeader = 'PENCAPAIAN', totalBlank = 0) {
-      appState.pencapaian = {
-        isLiveData: !isConnectionError,
-        isCachedOffline: false,
-        isConnectionError,
-        lastCsvText: isConnectionError ? appState.pencapaian.lastCsvText : '',
-        columnHeader,
-        counts: [],
-        totalValid: 0,
-        totalBlank,
-        lastSyncedAt: new Date()
-      };
-      updatePencapaianUI();
-      updateDetectedHeadersUI();
-      renderPencapaianCharts();
-    }
-
-    // Ambil data khas Analitik Pencapaian Murid (HANYA lajur PENCAPAIAN)
-    async function fetchPencapaianData(showToastFeedback = false, isSilent = false) {
-      const icon = document.getElementById('pencapaianRefreshIcon');
-      const pill = document.getElementById('pencapaianSourcePill');
-      const prevTotal = appState.pencapaian.totalValid;
-
-      if (!isSilent && icon) icon.classList.add('animate-spin');
-      if (!isSilent && pill) pill.textContent = 'Menyegerak...';
-
-      try {
-        const sep = PENCAPAIAN_SHEET_CSV_URL.includes('?') ? '&' : '?';
-        const response = await fetch(`${PENCAPAIAN_SHEET_CSV_URL}${sep}t=${Date.now()}`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const csvText = await response.text();
-        if (isSilent && csvText === appState.pencapaian.lastCsvText && appState.pencapaian.isLiveData) {
-          return;
-        }
-
-        const matrix = parseCSV(csvText);
-        if (!matrix || matrix.length === 0) {
-          saveLocalCache(CACHE_KEY_PENCAPAIAN, csvText);
-          resetPencapaianEmpty(false, 'PENCAPAIAN', 0);
-          appState.pencapaian.lastCsvText = csvText;
-          if (showToastFeedback) {
-            showToast('Sambungan berjaya, tetapi data pencapaian masih kosong.', 'warning');
-          }
-          return;
-        }
-
-        const ok = processPencapaianMatrix(matrix, true, false, csvText);
-        if (!ok) {
-          resetPencapaianEmpty(false, 'PENCAPAIAN', 0);
-          appState.pencapaian.lastCsvText = csvText;
-          if (showToastFeedback) {
-            showToast('Lajur PENCAPAIAN masih kosong atau belum wujud. Paparan dibiarkan kosong.', 'warning');
-          }
-          return;
-        }
-
-        saveLocalCache(CACHE_KEY_PENCAPAIAN, csvText);
-
-        if (showToastFeedback) {
-          const msg = appState.pencapaian.totalValid > 0
-            ? `Berjaya segerak ${appState.pencapaian.totalValid} rekod lajur PENCAPAIAN!`
-            : 'Sambungan berjaya, tetapi belum ada rekod dalam lajur PENCAPAIAN.';
-          showToast(msg, appState.pencapaian.totalValid > 0 ? 'success' : 'warning');
-        } else if (isSilent && appState.pencapaian.totalValid > 0 && appState.pencapaian.totalValid !== prevTotal) {
-          showToast(`Data pencapaian baharu dikesan (${appState.pencapaian.totalValid} rekod)!`, 'success');
-        }
-      } catch (err) {
-        console.warn('Gagal menyambung terus ke Google Sheet Pencapaian:', err);
-        const cached = loadLocalCache(CACHE_KEY_PENCAPAIAN);
-        const cachedMatrix = cached ? parseCSV(cached.csv) : null;
-
-        if (cachedMatrix && cachedMatrix.length >= 2) {
-          const okCached = processPencapaianMatrix(cachedMatrix, false, true, cached.csv);
-          if (okCached && appState.pencapaian.totalValid > 0) {
-            appState.pencapaian.lastSyncedAt = new Date(cached.savedAt);
-            updatePencapaianUI();
-            if (showToastFeedback) {
-              showToast('Sambungan gagal. Memaparkan rekod Pencapaian terakhir yang disimpan.', 'warning');
-            }
-          } else {
-            resetPencapaianEmpty(true);
-            if (showToastFeedback) {
-              showToast('Tiada data pencapaian tersedia buat masa ini. Paparan dibiarkan kosong.', 'warning');
-            }
-          }
+      const takwimEl = document.getElementById('detectedHeadersList');
+      if (takwimEl) {
+        if (appState.rawHeaders.length) {
+          takwimEl.innerHTML = appState.rawHeaders
+            .map((h) => `<span class="inline-block mr-1.5 mb-1.5 px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/25 font-medium">${escapeHtml(h)}</span>`)
+            .join('');
         } else {
-          resetPencapaianEmpty(true);
-          if (showToastFeedback) {
-            showToast('Tidak dapat mencapai Google Sheet Pencapaian buat masa ini. Paparan dibiarkan kosong.', 'warning');
-          }
-        }
-      } finally {
-        if (icon) icon.classList.remove('animate-spin');
-      }
-    }
-
-    // Cari & proses HANYA lajur bernama PENCAPAIAN (menyokong helaian yang masih kosong)
-    function processPencapaianMatrix(matrix, isLive, isCachedOffline = false, csvText = '') {
-      if (!matrix || matrix.length < 1) return false;
-
-      let headerRowIdx = -1;
-      let colIdx = -1;
-      const scanLimit = Math.min(matrix.length, 15);
-
-      // Keutamaan 1: padanan tepat "pencapaian"
-      for (let r = 0; r < scanLimit; r++) {
-        const idx = matrix[r].findIndex(c => String(c || '').trim().toLowerCase() === 'pencapaian');
-        if (idx !== -1) {
-          headerRowIdx = r;
-          colIdx = idx;
-          break;
+          takwimEl.textContent = 'Tiada lajur dikesan.';
         }
       }
 
-      // Keutamaan 2: lajur yang mengandungi perkataan "pencapaian"
-      if (colIdx === -1) {
-        for (let r = 0; r < scanLimit; r++) {
-          const idx = matrix[r].findIndex(c => String(c || '').trim().toLowerCase().includes('pencapaian'));
-          if (idx !== -1) {
-            headerRowIdx = r;
-            colIdx = idx;
-            break;
-          }
-        }
-      }
-
-      if (colIdx === -1) return false;
-
-      const columnHeader = String(matrix[headerRowIdx][colIdx] || 'PENCAPAIAN').trim();
-      const freqMap = new Map();
-      let totalValid = 0;
-      let totalBlank = 0;
-
-      for (let r = headerRowIdx + 1; r < matrix.length; r++) {
-        const rawCell = matrix[r][colIdx];
-        const cleaned = String(rawCell ?? '').replace(/\s+/g, ' ').trim();
-        const low = cleaned.toLowerCase();
-
-        if (!cleaned || cleaned === '-' || cleaned === '–' || low === 'n/a' || low === 'nil' || low === 'kosong') {
-          totalBlank++;
-          continue;
-        }
-
-        const key = cleaned.toUpperCase();
-        if (freqMap.has(key)) {
-          freqMap.get(key).count += 1;
+      const pencEl = document.getElementById('detectedPencapaianHeader');
+      if (pencEl) {
+        if (pencapaianState.detectedColName) {
+          pencEl.innerHTML = `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/25 font-semibold">${escapeHtml(pencapaianState.detectedColName)}</span> <span class="ml-1.5 theme-text-subtle">(${pencapaianState.total} rekod dibaca)</span>`;
         } else {
-          freqMap.set(key, {
-            label: formatLabelCase(cleaned),
-            count: 1
-          });
-        }
-        totalValid++;
-      }
-
-      const counts = Array.from(freqMap.values())
-        .sort((a, b) => (b.count - a.count) || a.label.localeCompare(b.label, 'ms'))
-        .map(d => ({
-          ...d,
-          pct: totalValid > 0 ? (d.count / totalValid) * 100 : 0
-        }));
-
-      appState.pencapaian = {
-        isLiveData: isLive,
-        isCachedOffline,
-        isConnectionError: false,
-        lastCsvText: csvText,
-        columnHeader,
-        counts,
-        totalValid,
-        totalBlank,
-        lastSyncedAt: new Date()
-      };
-
-      updatePencapaianUI();
-      updateDetectedHeadersUI();
-      renderPencapaianCharts();
-      return true;
-    }
-
-    function formatLabelCase(str) {
-      if (str === str.toUpperCase() && str.length > 3) {
-        return str
-          .toLowerCase()
-          .replace(/(^|[\s\-/])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
-      }
-      return str;
-    }
-
-    function updatePencapaianUI() {
-      const p = appState.pencapaian;
-      const meta = document.getElementById('pencapaianMetaText');
-      const banner = document.getElementById('pencapaianFallbackBanner');
-      const pill = document.getElementById('pencapaianSourcePill');
-
-      setText('statTotalPencapaian', p.totalValid);
-      setText('statUniquePencapaian', p.counts.length);
-      setText('statTopPencapaian', p.counts[0] ? `${p.counts[0].label} (${p.counts[0].count})` : '-');
-
-      const timeStr = p.lastSyncedAt
-        ? `${String(p.lastSyncedAt.getHours()).padStart(2, '0')}:${String(p.lastSyncedAt.getMinutes()).padStart(2, '0')}`
-        : '-';
-
-      if (p.isLiveData && p.totalValid > 0) {
-        if (banner) banner.classList.add('hidden');
-        if (pill) {
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 shrink-0';
-          pill.textContent = 'Langsung';
-        }
-        if (meta) {
-          meta.innerHTML = `Sumber aktif: lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> sahaja (${p.totalValid} rekod sah${p.totalBlank ? `, ${p.totalBlank} sel kosong dikecualikan` : ''} • Kemas kini ${timeStr})`;
-        }
-      } else if (p.isLiveData && p.totalValid === 0) {
-        if (banner) banner.classList.add('hidden');
-        if (pill) {
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 shrink-0';
-          pill.textContent = 'Kosong';
-        }
-        if (meta) {
-          meta.innerHTML = `Belum ada rekod dalam lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span>. Paparan akan dikemas kini secara automatik apabila data baharu dimasukkan (Semakan ${timeStr}).`;
-        }
-      } else if (p.isCachedOffline && p.totalValid > 0) {
-        if (banner) banner.classList.add('hidden');
-        if (pill) {
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 shrink-0';
-          pill.textContent = 'Cache';
-        }
-        if (meta) {
-          meta.innerHTML = `Mod luar talian: memaparkan lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> simpanan terakhir (${p.totalValid} rekod sah • ${timeStr}).`;
-        }
-      } else {
-        if (banner) banner.classList.remove('hidden');
-        if (pill) {
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 shrink-0';
-          pill.textContent = 'Tiada Data';
-        }
-        if (meta) {
-          meta.innerHTML = `Tiada data pencapaian buat masa ini (lajur <span class="font-semibold text-amber-300">${escapeHtml(p.columnHeader)}</span> dibiarkan kosong sehingga data baharu tersedia).`;
+          pencEl.textContent = 'Tiada data atau lajur PENCAPAIAN masih kosong.';
         }
       }
     }
 
-    // =========================================================================
-    // 6. PENAPISAN, CARIAN & PAPARAN TAKWIM SAHAJA
-    // =========================================================================
     function applyFilters() {
-      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      const monthVal = document.getElementById('monthFilter')?.value || 'all';
+      const query = String((document.getElementById('searchInput') || {}).value || '').toLowerCase().trim();
+      const monthVal = String((document.getElementById('monthFilter') || {}).value || 'all');
 
-      const filtered = appState.items.filter(item => {
-        const matchQuery = !query || item.searchBlob.includes(query);
-        const matchMonth = monthVal === 'all' || String(item.monthNum) === monthVal;
-        return matchQuery && matchMonth;
-      });
+      const matchItem = (item) => {
+        if (query && !item.searchBlob.includes(query)) return false;
+        if (monthVal !== 'all') {
+          const m = parseInt(monthVal, 10);
+          if (item.monthNum !== m) return false;
+        }
+        return true;
+      };
 
-      appState.filteredItems = filtered;
-
-      const perjumpaan = filtered.filter(i => i.category === 'perjumpaan');
-      const program = filtered.filter(i => i.category === 'program');
-
-      setText('kpiPerjumpaan', perjumpaan.length);
-      setText('kpiProgram', program.length);
-
-      renderPerjumpaanList('frontPerjumpaanList', perjumpaan.slice(0, 6), perjumpaan.length === 0);
-      renderProgramList('frontProgramList', program.slice(0, 6), program.length === 0, false);
-
-      renderPerjumpaanList('fullPerjumpaanList', perjumpaan, perjumpaan.length === 0);
-      renderProgramList('fullProgramList', program, program.length === 0, true);
-    }
-
-    function getStatusBadge(item) {
-      if (item.dateObj) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const d = new Date(item.dateObj);
-        d.setHours(0, 0, 0, 0);
-        const diffDays = Math.round((d - today) / 86400000);
-        if (diffDays === 0) return { text: 'Hari Ini', cls: 'bg-rose-500/20 text-rose-300' };
-        if (diffDays > 0 && diffDays <= 14) return { text: `Lagi ${diffDays} hari`, cls: 'bg-amber-400/20 text-amber-300' };
-        if (diffDays > 14) return { text: 'Akan Datang', cls: 'bg-sky-500/20 text-sky-300' };
-        return { text: 'Selesai', cls: 'bg-emerald-500/20 text-emerald-300' };
-      }
-      if (item.status) {
-        return { text: item.status, cls: 'pill-brand' };
-      }
-      return null;
+      const filteredPerjumpaan = appState.perjumpaan.filter(matchItem);
+      const filteredProgram = appState.program.filter(matchItem);
+      renderTakwimLists(filteredPerjumpaan, filteredProgram);
     }
 
     function buildDateChip(item, colorClass) {
@@ -2541,394 +2523,603 @@
           </div>
         `;
       }
-      const shortTxt = item.monthNum ? MALAY_MONTHS_SHORT[item.monthNum] : 'Koko';
+      const shortTxt = item.monthNum ? MALAY_MONTHS_SHORT[item.monthNum] : 'Kokurikulum';
+      const txtSize = item.monthNum ? 'text-[11px]' : 'text-[7.5px] tracking-tighter break-words';
       return `
         <div class="w-14 h-14 rounded-2xl ${colorClass} flex flex-col items-center justify-center shrink-0 px-1 text-center">
-          <span class="text-[11px] font-extrabold uppercase leading-tight">${escapeHtml(shortTxt)}</span>
+          <span class="${txtSize} font-extrabold uppercase leading-tight">${escapeHtml(shortTxt)}</span>
         </div>
       `;
     }
 
-    function renderPerjumpaanList(containerId, list, isEmpty) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (isEmpty) {
-        el.innerHTML = emptyStateHtml('Tiada rekod takwim perjumpaan ditemui bagi tapisan ini.');
-        return;
-      }
-      el.innerHTML = list.map(item => {
-        const badge = getStatusBadge(item);
-        return `
-          <button type="button" onclick="openDetailModal('${item.id}')"
-            class="w-full text-left p-3 rounded-2xl theme-soft border theme-border hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group">
-            ${buildDateChip(item, 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/20')}
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                ${badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
-                ${item.unit ? `<span class="text-[11px] theme-text-subtle font-medium truncate">• ${escapeHtml(item.unit)}</span>` : ''}
-              </div>
-              <div class="font-bold text-sm text-white leading-snug group-hover:text-emerald-300 transition line-clamp-2">
-                ${escapeHtml(item.title)}
-              </div>
-              <div class="text-[11px] theme-text-subtle mt-0.5 flex flex-wrap items-center gap-2">
-                <span>${escapeHtml(item.dateText)}</span>
-                ${item.place ? `<span>• ${escapeHtml(item.place)}</span>` : ''}
-              </div>
+    function buildTakwimCard(item) {
+      const isPerjumpaan = item.category === 'perjumpaan';
+      const chipColor = isPerjumpaan
+        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25'
+        : 'bg-sky-500/15 text-sky-300 border border-sky-400/25';
+      const badgeColor = isPerjumpaan
+        ? 'bg-emerald-500/15 text-emerald-300'
+        : 'bg-sky-500/15 text-sky-300';
+
+      const subParts = [item.unit, item.venue].filter(Boolean);
+
+      return `
+        <button type="button" onclick="openDetailModal('${escapeHtml(item.id)}')"
+          class="w-full text-left p-3.5 rounded-2xl theme-soft border theme-border hover:border-amber-400/50 transition flex items-start gap-3.5 group">
+          ${buildDateChip(item, chipColor)}
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${item.status ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${escapeHtml(item.status)}</span>` : ''}
+              ${item.dateDisplay && item.dateDisplay !== '-' ? `<span class="text-[11px] font-medium theme-text-subtle">${escapeHtml(item.dateDisplay)}</span>` : ''}
             </div>
-            <svg class="w-4 h-4 theme-text-subtle shrink-0 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-            </svg>
-          </button>
-        `;
-      }).join('');
+            <div class="text-sm font-bold text-white leading-snug group-hover:text-amber-300 transition">
+              ${escapeHtml(item.title)}
+            </div>
+            ${subParts.length ? `<div class="text-xs theme-text-muted truncate">${escapeHtml(subParts.join(' • '))}</div>` : ''}
+          </div>
+          <svg class="w-4 h-4 theme-text-subtle group-hover:text-amber-300 shrink-0 mt-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      `;
     }
 
-    function renderProgramList(containerId, list, isEmpty, isGrid) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (isEmpty) {
-        el.innerHTML = `<div class="${isGrid ? 'md:col-span-2' : ''}">${emptyStateHtml('Tiada rekod takwim program ditemui bagi tapisan ini.')}</div>`;
-        return;
+    function buildEmptyTakwimState(label) {
+      return `
+        <div class="py-10 px-4 text-center rounded-2xl border border-dashed theme-border theme-text-subtle text-xs sm:text-sm">
+          Tiada rekod ${escapeHtml(label)} sepadan dengan penapis semasa.
+        </div>
+      `;
+    }
+
+    function renderTakwimLists(perjumpaanList, programList) {
+      const frontP = document.getElementById('frontPerjumpaanList');
+      const fullP = document.getElementById('fullPerjumpaanList');
+      const frontPr = document.getElementById('frontProgramList');
+      const fullPr = document.getElementById('fullProgramList');
+
+      if (frontP) {
+        frontP.innerHTML = perjumpaanList.length
+          ? perjumpaanList.slice(0, 6).map(buildTakwimCard).join('')
+          : buildEmptyTakwimState('perjumpaan kokurikulum');
       }
-      el.innerHTML = list.map(item => {
-        const badge = getStatusBadge(item);
-        return `
-          <button type="button" onclick="openDetailModal('${item.id}')"
-            class="w-full text-left p-3.5 rounded-2xl theme-soft border theme-border hover:border-sky-400 hover:shadow-md transition flex items-start gap-3.5 group">
-            ${buildDateChip(item, 'bg-sky-500/15 text-sky-300 border border-sky-400/20')}
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                ${badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
-                ${item.level ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold pill-brand">${escapeHtml(item.level)}</span>` : ''}
-              </div>
-              <div class="font-bold text-sm text-white leading-snug group-hover:text-sky-300 transition line-clamp-2">
-                ${escapeHtml(item.title)}
-              </div>
-              <div class="text-[11px] theme-text-subtle mt-1 space-y-0.5">
-                ${item.unit ? `<div class="truncate">Anjuran/Unit: <span class="font-medium text-slate-300">${escapeHtml(item.unit)}</span></div>` : ''}
-                <div class="truncate">${escapeHtml(item.dateText)}${item.place ? ` • ${escapeHtml(item.place)}` : ''}</div>
-              </div>
-            </div>
-          </button>
-        `;
-      }).join('');
+      if (fullP) {
+        fullP.innerHTML = perjumpaanList.length
+          ? perjumpaanList.map(buildTakwimCard).join('')
+          : buildEmptyTakwimState('perjumpaan kokurikulum');
+      }
+      if (frontPr) {
+        frontPr.innerHTML = programList.length
+          ? programList.slice(0, 6).map(buildTakwimCard).join('')
+          : buildEmptyTakwimState('program kokurikulum');
+      }
+      if (fullPr) {
+        fullPr.innerHTML = programList.length
+          ? programList.map(buildTakwimCard).join('')
+          : buildEmptyTakwimState('program kokurikulum');
+      }
     }
 
     function renderRawTable() {
-      const thead = document.getElementById('rawTableHead');
-      const tbody = document.getElementById('rawTableBody');
-      const countBadge = document.getElementById('rawRowCount');
-      if (!thead || !tbody) return;
+      const head = document.getElementById('rawTableHead');
+      const body = document.getElementById('rawTableBody');
+      const countEl = document.getElementById('rawRowCount');
 
-      if (countBadge) countBadge.textContent = `${appState.rawRows.length} Rekod`;
+      if (countEl) countEl.textContent = `${appState.rawRows.length} Rekod`;
 
-      thead.innerHTML = `<tr>${
-        appState.rawHeaders.map(h =>
-          `<th class="px-4 py-3 font-bold whitespace-nowrap text-xs uppercase tracking-wider">${escapeHtml(h)}</th>`
-        ).join('')
-      }</tr>`;
-
-      tbody.innerHTML = appState.rawRows.map(row =>
-        `<tr class="hover:bg-white/[0.03] transition">${
-          appState.rawHeaders.map((_, i) =>
-            `<td class="px-4 py-2.5 align-top whitespace-normal min-w-[120px] max-w-[300px] theme-text-muted">${escapeHtml(row[i] || '-')}</td>`
-          ).join('')
-        }</tr>`
-      ).join('');
-    }
-
-    function emptyStateHtml(msg) {
-      return `
-        <div class="py-10 px-4 text-center rounded-2xl border border-dashed theme-border theme-text-subtle">
-          <svg class="w-8 h-8 mx-auto mb-2 opacity-60" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-          </svg>
-          <p class="text-xs sm:text-sm font-medium">${escapeHtml(msg)}</p>
-        </div>
-      `;
-    }
-
-    function switchViewTab(tabKey) {
-      appState.activeTab = tabKey;
-      const tabs = ['semua', 'perjumpaan', 'program', 'organisasi', 'mentah'];
-      tabs.forEach(t => {
-        const panel = document.getElementById(`tab-${t}`);
-        if (panel) panel.classList.toggle('hidden', t !== tabKey);
-      });
-      document.querySelectorAll('#takwim .tab-btn[data-tab]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
-      });
-
-      // Sembunyikan penapis takwim apabila membuka tab Carta Organisasi Unit
-      const filterControls = document.getElementById('takwimFilterControls');
-      if (filterControls) {
-        filterControls.classList.toggle('hidden', tabKey === 'organisasi');
+      if (head) {
+        head.innerHTML = `
+          <tr>
+            <th class="px-3.5 py-3 font-bold text-[11px] uppercase tracking-wider whitespace-nowrap">#</th>
+            ${appState.rawHeaders.map((h) => `<th class="px-3.5 py-3 font-bold text-[11px] uppercase tracking-wider whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
+          </tr>
+        `;
       }
-    }
 
-    function goToOrganisasiTab(event) {
-      if (event) event.preventDefault();
-      switchViewTab('organisasi');
-      const target = document.getElementById('tab-organisasi');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (body) {
+        if (!appState.rawRows.length) {
+          body.innerHTML = `<tr><td colspan="${Math.max(appState.rawHeaders.length + 1, 2)}" class="px-4 py-8 text-center theme-text-subtle">Tiada data jadual ditemui.</td></tr>`;
+          return;
+        }
+        body.innerHTML = appState.rawRows
+          .map((row, idx) => `
+            <tr class="hover:bg-white/5 transition">
+              <td class="px-3.5 py-2.5 theme-text-subtle font-medium whitespace-nowrap">${idx + 1}</td>
+              ${appState.rawHeaders.map((_, cIdx) => `<td class="px-3.5 py-2.5 text-slate-200 whitespace-nowrap">${escapeHtml(row[cIdx] != null ? row[cIdx] : '')}</td>`).join('')}
+            </tr>
+          `)
+          .join('');
       }
     }
 
     // =========================================================================
-    // 7. VISUALISASI CARTA D3.JS: PENCAPAIAN MURID (LAJUR 'PENCAPAIAN' SAHAJA)
+    // 6. ANALITIK PENCAPAIAN MURID (LAJUR 'PENCAPAIAN' SAHAJA, TIADA DATA CONTOH)
     // =========================================================================
-    function getChartPalette() {
-      const styles = getComputedStyle(document.documentElement);
-      return [
-        styles.getPropertyValue('--chart-1').trim() || '#fbbf24',
-        styles.getPropertyValue('--chart-2').trim() || '#60a5fa',
-        styles.getPropertyValue('--chart-3').trim() || '#34d399',
-        styles.getPropertyValue('--chart-4').trim() || '#a78bfa',
-        styles.getPropertyValue('--chart-5').trim() || '#fb7185',
-        styles.getPropertyValue('--chart-6').trim() || '#38bdf8',
-        styles.getPropertyValue('--chart-7').trim() || '#f97316',
-        styles.getPropertyValue('--chart-8').trim() || '#2dd4bf'
-      ];
+    function resetPencapaianEmpty(isError = false) {
+      pencapaianState.detectedColName = '';
+      pencapaianState.values = [];
+      pencapaianState.counts = [];
+      pencapaianState.total = 0;
+      pencapaianState.isConnectionError = isError;
+      pencapaianState.isCache = false;
+      updatePencapaianUI();
+      updateDetectedHeadersUI();
     }
 
-    function showTooltip(event, htmlContent) {
-      const tip = document.getElementById('chartTooltip');
-      if (!tip) return;
-      tip.innerHTML = htmlContent;
-      tip.style.opacity = '1';
-      const x = Math.min(window.innerWidth - 190, Math.max(12, event.clientX + 14));
-      const y = Math.min(window.innerHeight - 90, Math.max(12, event.clientY - 12));
-      tip.style.left = `${x}px`;
-      tip.style.top = `${y}px`;
+    async function fetchPencapaianData(isManual = false, isSilent = false) {
+      if (pencapaianState.isFetching) return;
+      pencapaianState.isFetching = true;
+      if (!isSilent) {
+        setIconSpin('pencapaianRefreshIcon', true);
+      }
+
+      try {
+        const sep = PENCAPAIAN_SHEET_CSV_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${PENCAPAIAN_SHEET_CSV_URL}${sep}t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const csvText = await res.text();
+        if (!csvText || !csvText.trim() || csvText.trim().startsWith('<')) {
+          throw new Error('Respons CSV Pencapaian tidak sah');
+        }
+
+        // Jika semakan berkala senyap mendapati data tidak berubah, langkau lukisan semula
+        if (isSilent && csvText === pencapaianState.lastCsvText && !pencapaianState.isConnectionError) {
+          return;
+        }
+
+        const prevTotal = pencapaianState.total;
+        const matrix = parseCsv(csvText);
+        pencapaianState.isConnectionError = false;
+        pencapaianState.isCache = false;
+        pencapaianState.lastSynced = new Date();
+        processPencapaianMatrix(matrix, csvText);
+
+        if (pencapaianState.total > 0) {
+          saveLocalCache(CACHE_KEY_PENCAPAIAN, csvText);
+        }
+
+        if (isManual) {
+          if (pencapaianState.total > 0) {
+            showToast(`Data Pencapaian dikemas kini (${pencapaianState.total} rekod).`, 'success');
+          } else {
+            showToast('Sambungan berjaya, namun lajur PENCAPAIAN masih kosong.', 'warning');
+          }
+        } else if (isSilent && pencapaianState.total > prevTotal && prevTotal >= 0) {
+          showToast('Data pencapaian murid baharu dikesan dan dikemas kini!', 'success');
+        }
+      } catch (err) {
+        // Cuba muat data sebenar terakhir dari cache (bukan data contoh!)
+        const cached = loadLocalCache(CACHE_KEY_PENCAPAIAN);
+        if (cached && cached.csv) {
+          try {
+            const matrix = parseCsv(cached.csv);
+            pencapaianState.isConnectionError = false;
+            pencapaianState.isCache = true;
+            pencapaianState.lastSynced = new Date(cached.savedAt);
+            processPencapaianMatrix(matrix, cached.csv);
+            if (isManual) {
+              showToast('Menggunakan data Pencapaian simpanan luar talian.', 'warning');
+            }
+            return;
+          } catch (cacheErr) {
+            // Biarkan kosong
+          }
+        }
+
+        // Biarkan kosong sepenuhnya jika tiada data sebenar
+        if (pencapaianState.total === 0) {
+          resetPencapaianEmpty(true);
+        }
+        if (isManual) {
+          showToast('Tidak dapat mencapai Google Sheet Pencapaian. Paparan dibiarkan kosong.', 'warning');
+        }
+      } finally {
+        pencapaianState.isFetching = false;
+        if (!isSilent) {
+          setIconSpin('pencapaianRefreshIcon', false);
+        }
+      }
     }
 
-    function hideTooltip() {
-      const tip = document.getElementById('chartTooltip');
-      if (tip) tip.style.opacity = '0';
+    function processPencapaianMatrix(matrix, rawCsvText = '') {
+      pencapaianState.lastCsvText = rawCsvText;
+
+      if (!Array.isArray(matrix) || matrix.length === 0) {
+        pencapaianState.detectedColName = '';
+        pencapaianState.values = [];
+        pencapaianState.counts = [];
+        pencapaianState.total = 0;
+        updatePencapaianUI();
+        updateDetectedHeadersUI();
+        return;
+      }
+
+      // Imbas sehingga 5 baris teratas untuk mencari tajuk lajur "PENCAPAIAN"
+      let headerRowIdx = -1;
+      let colIdx = -1;
+      const scanLimit = Math.min(matrix.length, 5);
+
+      for (let r = 0; r < scanLimit; r++) {
+        const idx = findColIndex(matrix[r], ['pencapaian']);
+        if (idx !== -1) {
+          headerRowIdx = r;
+          colIdx = idx;
+          break;
+        }
+      }
+
+      if (headerRowIdx === -1 || colIdx === -1) {
+        pencapaianState.detectedColName = '';
+        pencapaianState.values = [];
+        pencapaianState.counts = [];
+        pencapaianState.total = 0;
+        updatePencapaianUI();
+        updateDetectedHeadersUI();
+        return;
+      }
+
+      pencapaianState.detectedColName = String(matrix[headerRowIdx][colIdx] || 'PENCAPAIAN').trim();
+
+      // Ambil HANYA nilai dari lajur PENCAPAIAN
+      const rawValues = [];
+      const bucketMap = new Map();
+
+      for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+        const val = String(matrix[r][colIdx] != null ? matrix[r][colIdx] : '').trim();
+        if (!val || val === '-') continue;
+        rawValues.push(val);
+
+        const normKey = val.replace(/\s+/g, ' ').toUpperCase();
+        if (!bucketMap.has(normKey)) {
+          bucketMap.set(normKey, { label: val.replace(/\s+/g, ' '), count: 0 });
+        }
+        bucketMap.get(normKey).count += 1;
+      }
+
+      const counts = Array.from(bucketMap.values())
+        .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+      pencapaianState.values = rawValues;
+      pencapaianState.counts = counts;
+      pencapaianState.total = rawValues.length;
+
+      updatePencapaianUI();
+      updateDetectedHeadersUI();
+    }
+
+    function updatePencapaianUI() {
+      const total = pencapaianState.total;
+      const uniqueCount = pencapaianState.counts.length;
+      const topLabel = uniqueCount > 0 ? pencapaianState.counts[0].label : '-';
+
+      setText('statTotalPencapaian', String(total));
+      setText('statUniquePencapaian', String(uniqueCount));
+      setText('statTopPencapaian', topLabel);
+
+      const metaEl = document.getElementById('pencapaianMetaText');
+      const pillEl = document.getElementById('pencapaianSourcePill');
+      const bannerEl = document.getElementById('pencapaianFallbackBanner');
+
+      if (pencapaianState.isConnectionError && total === 0) {
+        if (metaEl) metaEl.innerHTML = 'Sambungan Google Sheets Pencapaian (<code>gid=1907975673</code>) tidak dapat dicapai. Paparan dibiarkan kosong.';
+        if (pillEl) {
+          pillEl.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-300 shrink-0';
+          pillEl.textContent = 'Tiada Sambungan';
+        }
+        if (bannerEl) bannerEl.classList.remove('hidden');
+      } else if (pencapaianState.isCache) {
+        if (metaEl) metaEl.innerHTML = `Memaparkan data simpanan luar talian lajur <span class="font-semibold text-amber-300">${escapeHtml(pencapaianState.detectedColName || 'PENCAPAIAN')}</span> (${total} rekod).`;
+        if (pillEl) {
+          pillEl.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 shrink-0';
+          pillEl.textContent = 'Cache Luar Talian';
+        }
+        if (bannerEl) bannerEl.classList.add('hidden');
+      } else if (total === 0) {
+        if (metaEl) metaEl.innerHTML = 'Lajur <span class="font-semibold text-amber-300">PENCAPAIAN</span> masih kosong. Carta akan dikemas kini secara automatik apabila terdapat data baharu.';
+        if (pillEl) {
+          pillEl.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 shrink-0';
+          pillEl.textContent = 'Menunggu Data';
+        }
+        if (bannerEl) bannerEl.classList.add('hidden');
+      } else {
+        if (metaEl) metaEl.innerHTML = `Data langsung Google Sheets (<code>gid=1907975673</code>) • Lajur <span class="font-semibold text-amber-300">${escapeHtml(pencapaianState.detectedColName || 'PENCAPAIAN')}</span> • ${total} rekod (${formatShortTime(pencapaianState.lastSynced)}).`;
+        if (pillEl) {
+          pillEl.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 shrink-0';
+          pillEl.textContent = 'Data Langsung';
+        }
+        if (bannerEl) bannerEl.classList.add('hidden');
+      }
+
+      renderPencapaianCharts();
     }
 
     function renderPencapaianCharts() {
-      if (typeof d3 === 'undefined') return;
+      const donutWrap = document.getElementById('donutChartContainer');
+      const barWrap = document.getElementById('barChartContainer');
+      const tooltip = document.getElementById('chartTooltip');
+
+      if (!donutWrap || !barWrap) return;
+
+      donutWrap.innerHTML = '';
+      barWrap.innerHTML = '';
+
+      const data = pencapaianState.counts;
+      const total = pencapaianState.total;
+
+      if (!data.length || total === 0) {
+        const emptyMsg = pencapaianState.isConnectionError
+          ? 'Data pencapaian belum dapat dicapai. Tiada data contoh dipaparkan.'
+          : 'Belum ada rekod dalam lajur PENCAPAIAN. Carta akan terisi automatik apabila data baharu dimasukkan.';
+        const emptyHtml = `
+          <div class="w-full py-12 px-5 text-center rounded-2xl border border-dashed theme-border space-y-2">
+            <div class="mx-auto w-11 h-11 rounded-2xl bg-slate-800/80 text-amber-400/70 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <div class="text-sm font-bold text-slate-200">Tiada Data Pencapaian</div>
+            <p class="text-xs theme-text-subtle max-w-xs mx-auto leading-relaxed">${escapeHtml(emptyMsg)}</p>
+          </div>
+        `;
+        donutWrap.innerHTML = emptyHtml;
+        barWrap.innerHTML = emptyHtml;
+        return;
+      }
+
+      if (typeof d3 === 'undefined') {
+        donutWrap.innerHTML = '<div class="text-xs theme-text-subtle">Pustaka carta D3.js tidak dapat dimuatkan.</div>';
+        barWrap.innerHTML = '<div class="text-xs theme-text-subtle">Pustaka carta D3.js tidak dapat dimuatkan.</div>';
+        return;
+      }
+
+      const cssStyles = getComputedStyle(document.documentElement);
+      const colors = [
+        cssStyles.getPropertyValue('--chart-1').trim() || '#fbbf24',
+        cssStyles.getPropertyValue('--chart-2').trim() || '#60a5fa',
+        cssStyles.getPropertyValue('--chart-3').trim() || '#34d399',
+        cssStyles.getPropertyValue('--chart-4').trim() || '#a78bfa',
+        cssStyles.getPropertyValue('--chart-5').trim() || '#fb7185',
+        cssStyles.getPropertyValue('--chart-6').trim() || '#38bdf8',
+        cssStyles.getPropertyValue('--chart-7').trim() || '#f97316',
+        cssStyles.getPropertyValue('--chart-8').trim() || '#2dd4bf'
+      ];
+      const colorScale = d3.scaleOrdinal().range(colors);
+
+      const showTip = (event, html) => {
+        if (!tooltip) return;
+        tooltip.innerHTML = html;
+        tooltip.style.opacity = '1';
+        const x = Math.min(window.innerWidth - 220, Math.max(12, event.clientX + 14));
+        const y = Math.max(12, event.clientY - 12);
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+      };
+      const hideTip = () => {
+        if (tooltip) tooltip.style.opacity = '0';
+      };
+
       try {
-        const p = appState.pencapaian;
-        const data = p.counts || [];
-        const palette = getChartPalette();
-        const textMain = '#f8fafc';
-        const textSub = '#94a3b8';
-        const borderCol = 'rgba(148, 163, 184, 0.16)';
+        // 1) CARTA DONUT
+        const donutSize = Math.min(220, Math.max(180, (donutWrap.clientWidth || 240) - 24));
+        const radius = donutSize / 2;
+        const innerR = radius * 0.58;
 
-        // --- A. CARTA DONUT (Peratusan Pecahan Lajur PENCAPAIAN) ---
-        const donutWrap = document.getElementById('donutChartContainer');
-        if (donutWrap) {
-          donutWrap.innerHTML = '';
-          if (data.length === 0 || p.totalValid === 0) {
-            donutWrap.innerHTML = emptyStateHtml('Belum ada data pencapaian. Paparan akan dikemas kini secara automatik apabila data baharu dimasukkan.');
-          } else {
-            const slices = data.slice(0, 7).map((d, i) => ({ ...d, color: palette[i % palette.length] }));
-            if (data.length > 7) {
-              const restCount = d3.sum(data.slice(7), d => d.count);
-              slices.push({
-                label: 'Lain-lain',
-                count: restCount,
-                pct: (restCount / p.totalValid) * 100,
-                color: '#64748b'
-              });
-            }
+        const svgDonut = d3.select(donutWrap)
+          .append('svg')
+          .attr('width', donutSize)
+          .attr('height', donutSize)
+          .attr('viewBox', `0 0 ${donutSize} ${donutSize}`)
+          .style('overflow', 'visible');
 
-            const size = 196;
-            const radius = size / 2;
-            const svg = d3.select(donutWrap)
-              .append('svg')
-              .attr('width', size)
-              .attr('height', size)
-              .attr('viewBox', `0 0 ${size} ${size}`)
-              .append('g')
-              .attr('transform', `translate(${radius}, ${radius})`);
+        const g = svgDonut.append('g')
+          .attr('transform', `translate(${radius}, ${radius})`);
 
-            const pie = d3.pie().value(d => d.count).sort(null).padAngle(0.025);
-            const arc = d3.arc().innerRadius(radius * 0.58).outerRadius(radius * 0.90).cornerRadius(6);
-            const arcHover = d3.arc().innerRadius(radius * 0.58).outerRadius(radius * 0.96).cornerRadius(6);
+        const pie = d3.pie().value((d) => d.count).sort(null);
+        const arc = d3.arc().innerRadius(innerR).outerRadius(radius - 6).padAngle(0.025).cornerRadius(6);
+        const arcHover = d3.arc().innerRadius(innerR).outerRadius(radius).padAngle(0.025).cornerRadius(6);
 
-            svg.selectAll('path')
-              .data(pie(slices))
-              .join('path')
-              .attr('d', arc)
-              .attr('fill', d => d.data.color)
-              .style('cursor', 'pointer')
-              .on('mouseenter', function(event, d) {
-                d3.select(this).transition().duration(150).attr('d', arcHover);
-                showTooltip(
-                  event,
-                  `<div class="font-bold text-amber-300">${escapeHtml(d.data.label)}</div>
-                   <div>Bilangan: <span class="font-bold">${d.data.count}</span> (${d.data.pct.toFixed(1)}%)</div>`
-                );
-              })
-              .on('mousemove', (event, d) => {
-                showTooltip(
-                  event,
-                  `<div class="font-bold text-amber-300">${escapeHtml(d.data.label)}</div>
-                   <div>Bilangan: <span class="font-bold">${d.data.count}</span> (${d.data.pct.toFixed(1)}%)</div>`
-                );
-              })
-              .on('mouseleave', function() {
-                d3.select(this).transition().duration(150).attr('d', arc);
-                hideTooltip();
-              });
+        g.selectAll('path')
+          .data(pie(data))
+          .enter()
+          .append('path')
+          .attr('d', arc)
+          .attr('fill', (_, i) => colorScale(i))
+          .style('cursor', 'pointer')
+          .style('transition', 'transform 0.2s ease')
+          .on('mouseenter', function (event, d) {
+            d3.select(this).transition().duration(140).attr('d', arcHover);
+            const pct = ((d.data.count / total) * 100).toFixed(1);
+            showTip(event, `<div class="font-bold text-amber-300">${escapeHtml(d.data.label)}</div><div>${d.data.count} rekod (${pct}%)</div>`);
+          })
+          .on('mousemove', function (event, d) {
+            const pct = ((d.data.count / total) * 100).toFixed(1);
+            showTip(event, `<div class="font-bold text-amber-300">${escapeHtml(d.data.label)}</div><div>${d.data.count} rekod (${pct}%)</div>`);
+          })
+          .on('mouseleave', function () {
+            d3.select(this).transition().duration(140).attr('d', arc);
+            hideTip();
+          });
 
-            svg.append('text')
-              .attr('text-anchor', 'middle')
-              .attr('dy', '-0.08em')
-              .attr('fill', textMain)
-              .style('font-size', '30px')
-              .style('font-weight', '800')
-              .text(p.totalValid);
+        // Teks jumlah di tengah Donut
+        g.append('text')
+          .attr('text-anchor', 'middle')
+          .attr('dy', '-0.05em')
+          .style('fill', '#ffffff')
+          .style('font-family', 'Plus Jakarta Sans, sans-serif')
+          .style('font-size', '28px')
+          .style('font-weight', '800')
+          .text(String(total));
 
-            svg.append('text')
-              .attr('text-anchor', 'middle')
-              .attr('dy', '1.4em')
-              .attr('fill', textSub)
-              .style('font-size', '11px')
-              .style('font-weight', '600')
-              .text('Jumlah Rekod');
+        g.append('text')
+          .attr('text-anchor', 'middle')
+          .attr('dy', '1.45em')
+          .style('fill', '#94a3b8')
+          .style('font-size', '11px')
+          .style('font-weight', '600')
+          .text('Jumlah Rekod');
 
-            // Legenda Carta Donut
-            const legend = document.createElement('div');
-            legend.className = 'w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs';
-            legend.innerHTML = slices.map(s => `
-              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
-                  <span class="truncate text-slate-200 font-medium">${escapeHtml(s.label)}</span>
-                </div>
-                <span class="shrink-0 text-slate-300 font-bold">${s.count} <span class="text-slate-400 font-normal">(${s.pct.toFixed(0)}%)</span></span>
+        // Legenda ringkas di bawah Donut
+        const legendDiv = document.createElement('div');
+        legendDiv.className = 'w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs pt-1';
+        legendDiv.innerHTML = data.slice(0, 10).map((d, i) => {
+          const pct = ((d.count / total) * 100).toFixed(1);
+          const col = colorScale(i);
+          return `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/50 border theme-border min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col}"></span>
+                <span class="truncate text-slate-200 font-medium">${escapeHtml(d.label)}</span>
               </div>
-            `).join('');
-            donutWrap.appendChild(legend);
-          }
-        }
+              <span class="shrink-0 font-bold text-slate-100">${pct}%</span>
+            </div>
+          `;
+        }).join('');
+        donutWrap.appendChild(legendDiv);
 
-        // --- B. CARTA BAR MENDATAR (Kekerapan Lajur PENCAPAIAN) ---
-        const barWrap = document.getElementById('barChartContainer');
-        if (barWrap) {
-          barWrap.innerHTML = '';
-          if (data.length === 0 || p.totalValid === 0) {
-            barWrap.innerHTML = emptyStateHtml('Belum ada data pencapaian. Paparan akan dikemas kini secara automatik apabila data baharu dimasukkan.');
-          } else {
-            const containerWidth = Math.max(280, barWrap.clientWidth || 480);
-            const padX = 8;
-            const rowHeight = 46;
-            const height = Math.max(220, data.length * rowHeight + 16);
-            const innerWidth = containerWidth - padX * 2;
-            const maxVal = d3.max(data, d => d.count) || 1;
+        // 2) CARTA BAR MENDATAR RESPONSIF
+        const barContainerWidth = Math.max(260, barWrap.clientWidth || 480);
+        const labelAreaWidth = barContainerWidth < 400 ? 115 : 155;
+        const margin = { top: 8, right: 64, bottom: 16, left: labelAreaWidth };
+        const innerW = Math.max(90, barContainerWidth - margin.left - margin.right);
+        const rowH = 38;
+        const chartH = Math.max(220, data.length * rowH + margin.top + margin.bottom);
 
-            const xScale = d3.scaleLinear()
-              .domain([0, maxVal])
-              .range([0, innerWidth]);
+        const svgBar = d3.select(barWrap)
+          .append('svg')
+          .attr('width', '100%')
+          .attr('height', chartH)
+          .attr('viewBox', `0 0 ${barContainerWidth} ${chartH}`);
 
-            const barSvg = d3.select(barWrap)
-              .append('svg')
-              .attr('width', '100%')
-              .attr('height', height)
-              .attr('viewBox', `0 0 ${containerWidth} ${height}`);
+        const gb = svgBar.append('g')
+          .attr('transform', `translate(${margin.left}, ${margin.top})`);
 
-            const rows = barSvg.selectAll('g.bar-row')
-              .data(data)
-              .join('g')
-              .attr('class', 'bar-row')
-              .attr('transform', (_, i) => `translate(${padX}, ${i * rowHeight + 8})`)
-              .style('cursor', 'pointer')
-              .on('mouseenter', function(event, d) {
-                d3.select(this).select('rect.bar-fill').attr('opacity', 1).attr('filter', 'brightness(1.12)');
-                showTooltip(
-                  event,
-                  `<div class="font-bold text-amber-300">${escapeHtml(d.label)}</div>
-                   <div>Bilangan: <span class="font-bold">${d.count}</span> rekod (${d.pct.toFixed(1)}%)</div>`
-                );
-              })
-              .on('mousemove', (event, d) => {
-                showTooltip(
-                  event,
-                  `<div class="font-bold text-amber-300">${escapeHtml(d.label)}</div>
-                   <div>Bilangan: <span class="font-bold">${d.count}</span> rekod (${d.pct.toFixed(1)}%)</div>`
-                );
-              })
-              .on('mouseleave', function() {
-                d3.select(this).select('rect.bar-fill').attr('opacity', 0.92).attr('filter', null);
-                hideTooltip();
-              });
+        const x = d3.scaleLinear()
+          .domain([0, d3.max(data, (d) => d.count) || 1])
+          .range([0, innerW]);
 
-            // Label kategori di bahagian kiri atas bar
-            rows.append('text')
-              .attr('x', 0)
-              .attr('y', 14)
-              .attr('fill', textMain)
-              .style('font-size', '12px')
-              .style('font-weight', '600')
-              .text(d => d.label.length > 38 ? `${d.label.slice(0, 36)}…` : d.label);
+        const y = d3.scaleBand()
+          .domain(data.map((d) => d.label))
+          .range([0, data.length * rowH])
+          .padding(0.28);
 
-            // Bilangan & peratusan di bahagian kanan atas bar
-            rows.append('text')
-              .attr('x', innerWidth)
-              .attr('y', 14)
-              .attr('text-anchor', 'end')
-              .attr('fill', textSub)
-              .style('font-size', '11.5px')
-              .style('font-weight', '700')
-              .text(d => `${d.count} (${d.pct.toFixed(1)}%)`);
+        // Laluan latar bar
+        gb.selectAll('rect.bg-bar')
+          .data(data)
+          .enter()
+          .append('rect')
+          .attr('class', 'bg-bar')
+          .attr('x', 0)
+          .attr('y', (d) => y(d.label))
+          .attr('width', innerW)
+          .attr('height', y.bandwidth())
+          .attr('rx', 8)
+          .attr('fill', 'rgba(148, 163, 184, 0.12)');
 
-            // Landasan latar belakang bar
-            rows.append('rect')
-              .attr('x', 0)
-              .attr('y', 22)
-              .attr('width', innerWidth)
-              .attr('height', 12)
-              .attr('rx', 6)
-              .attr('fill', borderCol);
+        // Bar nilai sebenar
+        gb.selectAll('rect.val-bar')
+          .data(data)
+          .enter()
+          .append('rect')
+          .attr('class', 'val-bar')
+          .attr('x', 0)
+          .attr('y', (d) => y(d.label))
+          .attr('height', y.bandwidth())
+          .attr('rx', 8)
+          .attr('fill', (_, i) => colorScale(i))
+          .style('cursor', 'pointer')
+          .attr('width', 0)
+          .on('mouseenter', function (event, d) {
+            const pct = ((d.count / total) * 100).toFixed(1);
+            showTip(event, `<div class="font-bold text-amber-300">${escapeHtml(d.label)}</div><div>${d.count} rekod (${pct}%)</div>`);
+          })
+          .on('mousemove', function (event, d) {
+            const pct = ((d.count / total) * 100).toFixed(1);
+            showTip(event, `<div class="font-bold text-amber-300">${escapeHtml(d.label)}</div><div>${d.count} rekod (${pct}%)</div>`);
+          })
+          .on('mouseleave', hideTip)
+          .transition()
+          .duration(520)
+          .attr('width', (d) => Math.max(4, x(d.count)));
 
-            // Bar nilai dengan animasi halus
-            rows.append('rect')
-              .attr('class', 'bar-fill')
-              .attr('x', 0)
-              .attr('y', 22)
-              .attr('height', 12)
-              .attr('rx', 6)
-              .attr('fill', (_, i) => palette[i % palette.length])
-              .attr('opacity', 0.92)
-              .attr('width', 0)
-              .transition()
-              .duration(550)
-              .ease(d3.easeCubicOut)
-              .attr('width', d => Math.max(6, xScale(d.count)));
-          }
-        }
+        // Label nama pencapaian di kiri
+        gb.selectAll('text.lbl')
+          .data(data)
+          .enter()
+          .append('text')
+          .attr('x', -10)
+          .attr('y', (d) => y(d.label) + y.bandwidth() / 2)
+          .attr('dy', '0.35em')
+          .attr('text-anchor', 'end')
+          .style('fill', '#e2e8f0')
+          .style('font-size', '11.5px')
+          .style('font-weight', '600')
+          .text((d) => {
+            const maxChars = barContainerWidth < 400 ? 15 : 22;
+            return d.label.length > maxChars ? `${d.label.slice(0, maxChars - 1)}…` : d.label;
+          });
+
+        // Nilai angka + peratus di kanan
+        gb.selectAll('text.cnt')
+          .data(data)
+          .enter()
+          .append('text')
+          .attr('x', (d) => Math.max(4, x(d.count)) + 8)
+          .attr('y', (d) => y(d.label) + y.bandwidth() / 2)
+          .attr('dy', '0.35em')
+          .style('fill', '#f8fafc')
+          .style('font-size', '11.5px')
+          .style('font-weight', '700')
+          .text((d) => {
+            const pct = Math.round((d.count / total) * 100);
+            return `${d.count} (${pct}%)`;
+          });
       } catch (err) {
-        console.error('Ralat menjana carta pencapaian:', err);
+        donutWrap.innerHTML = '<div class="text-xs theme-text-subtle">Ralat memaparkan carta pencapaian.</div>';
+        barWrap.innerHTML = '<div class="text-xs theme-text-subtle">Ralat memaparkan carta pencapaian.</div>';
       }
     }
 
     // =========================================================================
-    // 8. MODAL BUTIRAN, SISTEM, GAMBAR & PANDUAN
+    // 7. MODAL INTERAKTIF (BUTIRAN TAKWIM, INFO SISTEM, GAMBAR & PANDUAN)
     // =========================================================================
     function openDetailModal(itemId) {
-      const item = appState.items.find(i => i.id === itemId);
+      const item = appState.allItems.find((x) => x.id === itemId);
       if (!item) return;
 
       const header = document.getElementById('detailModalHeader');
-      const isPerjumpaan = item.category === 'perjumpaan';
-      if (header) {
-        header.className = `px-6 py-4 flex items-start justify-between gap-3 text-white ${isPerjumpaan ? 'bg-emerald-700' : 'bg-sky-700'}`;
-      }
-
-      setText('detailBadge', item.categoryLabel || (isPerjumpaan ? 'Perjumpaan' : 'Program'));
-      setText('detailTitle', item.title);
-
+      const badge = document.getElementById('detailBadge');
+      const title = document.getElementById('detailTitle');
       const body = document.getElementById('detailModalBody');
+
+      if (header) {
+        header.className = item.category === 'perjumpaan'
+          ? 'px-6 py-4 flex items-start justify-between gap-3 text-white bg-emerald-700'
+          : 'px-6 py-4 flex items-start justify-between gap-3 text-white bg-sky-700';
+      }
+      if (badge) badge.textContent = item.categoryLabel;
+      if (title) title.textContent = item.title;
+
       if (body) {
-        body.innerHTML = item.originalPairs.map(pair => `
+        const pairs = item.rawPairs.length
+          ? item.rawPairs
+          : [
+              { label: 'Tarikh', value: item.dateDisplay },
+              { label: 'Unit', value: item.unit },
+              { label: 'Tempat / Masa', value: item.venue },
+              { label: 'Status', value: item.status },
+              { label: 'Catatan', value: item.notes }
+            ].filter((p) => p.value && p.value !== '-');
+
+        body.innerHTML = pairs.map((p) => `
           <div class="p-3 rounded-xl theme-soft border theme-border">
-            <div class="text-[11px] font-bold uppercase tracking-wider theme-text-subtle mb-0.5">${escapeHtml(pair.label)}</div>
-            <div class="text-slate-100 font-medium break-words">${escapeHtml(pair.value)}</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">${escapeHtml(p.label)}</div>
+            <div class="text-slate-100 mt-0.5 leading-relaxed">${escapeHtml(p.value)}</div>
           </div>
         `).join('');
       }
@@ -2937,215 +3128,188 @@
       if (copyBtn) {
         copyBtn.onclick = () => {
           const waLines = [
-            `*${item.categoryLabel.toUpperCase()} — KOKO SMKG*`,
+            `*${item.categoryLabel.toUpperCase()} — KOKURIKULUM SMKG*`,
             `📌 *Aktiviti:* ${item.title}`,
-            `📅 *Tarikh:* ${item.dateText}`,
+            item.dateDisplay && item.dateDisplay !== '-' ? `📅 *Tarikh:* ${item.dateDisplay}` : '',
             item.unit ? `👥 *Unit / Anjuran:* ${item.unit}` : '',
-            item.place ? `📍 *Tempat / Masa:* ${item.place}` : '',
+            item.venue ? `📍 *Tempat / Masa:* ${item.venue}` : '',
+            item.status ? `🏷️ *Status:* ${item.status}` : '',
             item.notes ? `📝 *Catatan:* ${item.notes}` : ''
-          ].filter(Boolean).join('\n');
-          copyText(waLines, 'Info aktiviti berformat WhatsApp disalin!');
+          ].filter(Boolean);
+          copyText(waLines.join('\n'), 'Info aktiviti berjaya disalin untuk WhatsApp!');
         };
       }
 
-      openModal('detailModal');
+      const modal = document.getElementById('detailModal');
+      if (modal) modal.classList.remove('hidden');
     }
 
-    function openSystemModal(systemKey) {
-      const info = SYSTEMS_INFO[systemKey];
+    function openSystemModal(key) {
+      const info = SYSTEM_INFO[key];
       if (!info) return;
 
       setText('systemModalTitle', info.title);
-
       const body = document.getElementById('systemModalBody');
       if (body) {
         body.innerHTML = `
-          <p class="theme-text-muted">${escapeHtml(info.desc)}</p>
+          <p class="text-slate-200">${escapeHtml(info.desc)}</p>
           <div class="space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Ciri Utama Modul</div>
-            <ul class="space-y-1.5 text-slate-200 text-xs sm:text-sm">
-              ${info.features.map(f => `
-                <li class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-                  <span>${escapeHtml(f)}</span>
-                </li>
-              `).join('')}
+            <ul class="space-y-1.5 text-xs sm:text-sm theme-text-muted">
+              ${info.features.map((f) => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0"></span><span>${escapeHtml(f)}</span></li>`).join('')}
             </ul>
           </div>
-          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200 leading-relaxed">
-            <strong>Tip Akses:</strong> ${escapeHtml(info.tip)}
+          <div class="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-400/25 text-xs text-blue-200 leading-relaxed">
+            <strong>Tip Guru:</strong> ${escapeHtml(info.tip)}
           </div>
         `;
       }
 
-      const link = document.getElementById('systemModalLink');
-      if (link) link.href = info.url;
+      const linkEl = document.getElementById('systemModalLink');
+      if (linkEl) linkEl.href = info.url;
 
       const copyBtn = document.getElementById('systemModalCopyBtn');
       if (copyBtn) {
         copyBtn.onclick = () => copyText(info.url, `Pautan ${info.title} disalin!`);
       }
 
-      openModal('systemModal');
+      const modal = document.getElementById('systemModal');
+      if (modal) modal.classList.remove('hidden');
     }
 
     function openImageModal() {
-      const img = document.getElementById('imageModalImg');
-      if (img) img.src = SCHOOL_LOGO_URL;
-      openModal('imageModal');
+      const modal = document.getElementById('imageModal');
+      if (modal) modal.classList.remove('hidden');
     }
 
     function openGuideModal() {
+      updateDetectedHeadersUI();
       updatePwaStatusUI();
-      openModal('guideModal');
+      const modal = document.getElementById('guideModal');
+      if (modal) modal.classList.remove('hidden');
     }
 
     // =========================================================================
-    // FUNGSI CETAK & MUAT TURUN PDF (.print-content) BERSAIZ A4
-    // Membuka tetingkap popup baharu dan memformat susun atur laporan A4 kemas.
+    // 8. FUNGSI CETAK & MUAT TURUN PDF A4 (printReport)
     // =========================================================================
     function printReport() {
-      const printEl = document.querySelector('.print-content');
-      if (!printEl) {
-        showToast('Kandungan cetakan tidak ditemui. Sila buka tab Carta Organisasi Unit.', 'warning');
+      const sourceEl = document.querySelector('.print-content');
+      if (!sourceEl) {
+        showToast('Kawasan laporan cetakan (.print-content) tidak ditemui.', 'error');
         return;
       }
 
       const printWindow = window.open('', '_blank');
       if (!printWindow) {
-        showToast('Tetingkap cetakan disekat oleh pelayar. Sila benarkan popup untuk mencetak.', 'warning');
+        showToast('Tetingkap cetakan disekat pelayar. Sila benarkan popup untuk mencetak.', 'warning');
         return;
       }
 
-      const printHtml = `<!DOCTYPE html>
+      const reportHtml = `<!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carta Organisasi Kokurikulum Tahun 2027 - SMK Georgetown</title>
+  <title>Carta Organisasi Unit Kokurikulum SMKG 2027</title>
   <style>
-    /* Utiliti Asas & Tetapan Kertas A4 */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    html, body {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
       font-family: 'Times New Roman', Georgia, serif;
-      background: #e5e7eb;
-      color: #111827;
-      line-height: 1.3;
+      background: #e2e8f0;
+      color: #000000;
+      padding: 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
-    .mb-4 { margin-bottom: 1rem; }
-    .text-center { text-align: center; }
-    .grid-cols-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    /* Kawasan Laporan Bersaiz A4 */
     .print-page {
-      width:210mm; min-height:297mm;
-      margin: 12px auto;
-      padding: 12mm 10mm;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 10mm 12mm;
       background: #ffffff;
-      color: #111827;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+    .mb-4 { margin-bottom: 16px; }
+    .text-center { text-align: center; }
+    .grid-cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
-    /* Header Laporan & Logo */
     .org-header-block {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #111827;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 18px;
     }
     .org-print-logo {
-      width: 58px;
-      height: 58px;
+      width: 66px;
+      height: 66px;
       object-fit: contain;
-      margin-bottom: 2px;
     }
     .org-school-sub {
-      font-family: 'Inter', Arial, sans-serif;
-      font-size: 9pt;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #374151;
+      color: #334155;
     }
     .org-main-title {
-      font-size: 16pt;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       color: #000000;
-      text-transform: uppercase;
     }
 
-    /* Kotak Hierarki Carta Organisasi */
-    .org-chart-wrapper {
-      width: 100%;
-    }
     .org-tier-1 {
       display: flex;
       justify-content: center;
     }
     .org-tier-1 .org-box {
-      width: 72mm;
-      border-width: 1.8px;
+      width: 68mm;
     }
     .org-box {
-      border: 1.2px solid #111827;
+      border: 1.4px solid #000000;
       background: #ffffff;
-      padding: 7px 6px;
+      padding: 7px 8px;
       text-align: center;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .org-box-primary {
-      background: #f9fafb;
-    }
-    .org-box-secondary {
-      background: #f3f4f6;
-      border-width: 1.5px;
-    }
     .org-role {
-      font-size: 8.2pt;
+      font-size: 9.5px;
       font-weight: 700;
-      color: #000000;
+      text-transform: uppercase;
       margin-bottom: 2px;
+      color: #000000;
     }
     .org-name {
-      font-size: 8pt;
-      font-weight: 400;
-      color: #111827;
+      font-size: 9.5px;
+      font-weight: 700;
       line-height: 1.25;
+      color: #000000;
     }
     .org-pos {
-      font-size: 7.5pt;
-      color: #1f2937;
+      font-size: 9px;
+      line-height: 1.2;
       margin-top: 2px;
+      color: #1f2937;
     }
 
-    /* Garisan Penghubung Hierarki */
     .org-connector {
       position: relative;
-      height: 22px;
+      height: 24px;
       width: 100%;
-      display: block;
     }
     .org-stem-top {
       position: absolute;
       top: 0;
-      width: 1.4px;
-      height: 11px;
-      background: #111827;
+      width: 1.5px;
+      height: 12px;
+      background: #000000;
       transform: translateX(-50%);
     }
     .org-stem-top.center { left: 50%; }
@@ -3154,136 +3318,102 @@
     .org-stem-top.right-su { left: 62.5%; }
     .org-hbar {
       position: absolute;
-      top: 11px;
-      height: 1.4px;
-      background: #111827;
+      top: 12px;
+      height: 1.5px;
+      background: #000000;
     }
     .org-hbar.span-4 { left: 12.5%; right: 12.5%; }
     .org-hbar.span-su { left: 37.5%; right: 37.5%; }
 
-    /* Baris 4 Lajur & Baris Setiausaha */
     .org-tier-2,
     .org-tier-4 {
       display: flex;
       flex-wrap: nowrap;
       width: 100%;
-      align-items: stretch;
     }
     .org-tier-3 {
       display: flex;
       justify-content: center;
       flex-wrap: nowrap;
       width: 100%;
-      align-items: stretch;
     }
     .org-node-4,
     .org-node-su {
       width: 25%;
-      padding: 0 3px;
+      padding: 0 4px;
       position: relative;
     }
     .org-node-4::before,
     .org-node-su::before {
       content: '';
       position: absolute;
-      top: -11px;
+      top: -12px;
       left: 50%;
-      width: 1.4px;
-      height: 11px;
-      background: #111827;
+      width: 1.5px;
+      height: 12px;
+      background: #000000;
       transform: translateX(-50%);
     }
 
-    /* Kad Lajur Unit Kokurikulum */
     .org-col-card {
-      border: 1.2px solid #111827;
-      padding: 7px 6px;
+      border: 1.4px solid #000000;
+      padding: 8px 6px;
       height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
       background: #ffffff;
     }
     .org-col-title {
-      font-size: 8.6pt;
+      font-size: 10px;
       font-weight: 700;
       text-align: center;
-      color: #000000;
       padding-bottom: 5px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid #9ca3af;
+      border-bottom: 1px solid #000000;
+      color: #000000;
     }
     .org-unit-item {
-      margin-bottom: 7px;
-      padding-bottom: 4px;
-      border-bottom: 0.5px dotted #e5e7eb;
-    }
-    .org-unit-item:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
+      padding: 1px 2px;
     }
     .org-unit-name {
-      font-size: 7.4pt;
+      font-size: 8.8px;
       font-weight: 700;
-      color: #000000;
       line-height: 1.25;
+      color: #000000;
     }
     .org-teacher {
-      font-size: 7.2pt;
-      color: #1f2937;
-      line-height: 1.25;
-      margin-top: 1px;
+      font-size: 8.5px;
+      line-height: 1.2;
+      color: #111827;
     }
 
-    /* Nota Kaki Laporan */
     .report-meta {
-      margin-top: 12px;
-      padding-top: 6px;
-      border-top: 0.8px solid #d1d5db;
-      font-family: 'Inter', Arial, sans-serif;
-      font-size: 7.5pt;
-      color: #6b7280;
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #94a3b8;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      color: #475569;
     }
 
-    /* Susun atur responsif jika dibuka di skrin kecil sebelum dicetak */
-    @media screen and (max-width: 780px) {
-      .print-page {
-        width: 100%;
-        min-height: auto;
-        margin: 0;
-        padding: 12px;
-      }
-    }
-
-    /* Tetapan Khusus Cetakan A4 */
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
     @media print {
-      html, body {
-        width: 210mm;
-        min-height: 297mm;
-        background: #ffffff;
-        margin: 0;
-        padding: 0;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff; padding: 0; }
       .print-page {
         width: 210mm;
         min-height: 297mm;
-        margin: 0;
-        padding: 11mm 9mm;
         box-shadow: none;
-        page-break-inside: avoid;
+        margin: 0;
+        page-break-after: avoid;
       }
     }
   </style>
 </head>
 <body>
   <div class="print-page">
-    ${printEl.innerHTML}
+    <div>${sourceEl.innerHTML}</div>
     <div class="report-meta grid-cols-2">
-      <div>Dijana melalui Dashboard Koko SMKG</div>
+      <div>Dijana melalui Dashboard Kokurikulum SMKG</div>
       <div style="text-align:right;">SMK Georgetown, Pulau Pinang • Sesi 2027</div>
     </div>
   </div>
@@ -3291,119 +3421,13 @@
 </html>`;
 
       printWindow.document.open();
-      printWindow.document.write(printHtml);
+      printWindow.document.write(reportHtml);
       printWindow.document.close();
       printWindow.print();
     }
 
-    function openModal(id) {
-      const m = document.getElementById(id);
-      if (m) m.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      if (m) m.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function handleCoverError(img) {
-      img.classList.add('hidden');
-      const fb = document.getElementById('coverFallbackBg');
-      if (fb) fb.classList.remove('hidden');
-    }
-
-    // Salin teks menggunakan execCommand (selamat dalam iframe)
-    function copyText(text, successMsg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(successMsg || 'Berjaya disalin!', 'success');
-      } catch (e) {
-        showToast('Tidak dapat menyalin secara automatik.', 'error');
-      }
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-
-      const palette = type === 'success'
-        ? 'bg-emerald-600 text-white'
-        : type === 'warning'
-          ? 'bg-amber-400 text-slate-950'
-          : 'bg-rose-600 text-white';
-
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-in ${palette}`;
-      toast.innerHTML = `
-        <span>${type === 'success' ? '✓' : type === 'warning' ? '!' : '✕'}</span>
-        <span class="flex-1">${escapeHtml(message)}</span>
-      `;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 3400);
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function setText(id, val) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    }
-
-    // Tutup modal apabila tekan ESC atau klik latar belakang gelap
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        ['detailModal', 'systemModal', 'imageModal', 'guideModal'].forEach(closeModal);
-      }
-    });
-
-    ['detailModal', 'systemModal', 'imageModal', 'guideModal'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('click', (e) => {
-          if (e.target === el) closeModal(id);
-        });
-      }
-    });
-
-    // Lukis semula carta D3 secara responsif apabila saiz skrin berubah
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(renderPencapaianCharts, 180);
-    });
-
     // =========================================================================
-    // 9. PERMULAAN APLIKASI
-    // =========================================================================
-    // 8B. PROGRESSIVE WEB APP (PWA) — MANIFEST, IKON LENCANA & SERVICE WORKER
+    // 9. PROGRESSIVE WEB APP (PWA) — MANIFEST, IKON RASMI & SERVICE WORKER
     // =========================================================================
     let deferredInstallPrompt = null;
     const pwaState = {
@@ -3458,12 +3482,12 @@
       return null;
     }
 
-    // Jana ikon aplikasi segi empat sama (192x192 & 512x512) daripada lencana sekolah
+    // Jana ikon aplikasi segi empat sama (192x192 & 512x512) daripada ikon PWA rasmi
     function buildPwaIcons() {
       const fallbackIcons = [
-        { src: SCHOOL_LOGO_URL, sizes: '192x192', type: 'image/png', purpose: 'any' },
-        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'any' },
-        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        { src: PWA_ICON_URL, sizes: '192x192', type: 'image/jpeg', purpose: 'any' },
+        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'any' },
+        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'maskable' }
       ];
 
       return new Promise((resolve) => {
@@ -3497,7 +3521,10 @@
 
               const fav = document.getElementById('pwaFavicon');
               const apple = document.getElementById('pwaAppleIcon');
-              if (fav) fav.href = icon192;
+              if (fav) {
+                fav.type = 'image/png';
+                fav.href = icon192;
+              }
               if (apple) apple.href = icon192;
 
               resolve([
@@ -3510,7 +3537,7 @@
             }
           };
           img.onerror = () => resolve(fallbackIcons);
-          img.src = SCHOOL_LOGO_URL;
+          img.src = PWA_ICON_URL;
         } catch (err) {
           resolve(fallbackIcons);
         }
@@ -3535,8 +3562,8 @@
 
       return {
         id: appId,
-        name: 'Dashboard Koko SMKG',
-        short_name: 'KOKO SMKG',
+        name: 'Dashboard Kokurikulum SMKG',
+        short_name: 'KOKURIKULUM SMKG',
         description: 'Sistem Pengurusan Kokurikulum SMK Georgetown menggabungkan pangkalan data murid, rekod kehadiran mingguan, pentaksiran PAJSK, takwim serta analitik pencapaian murid.',
         start_url: startUrl,
         scope: scopeUrl,
@@ -3550,28 +3577,28 @@
         icons,
         shortcuts: [
           {
-            name: '3 Sistem Koko',
+            name: '3 Sistem Kokurikulum',
             short_name: '3 Sistem',
             url: `${shortcutBase}#sistem`,
-            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+            icons: [{ src: icons[0].src, sizes: '192x192', type: icons[0].type || 'image/png' }]
           },
           {
-            name: 'Takwim Koko',
+            name: 'Takwim Kokurikulum',
             short_name: 'Takwim',
             url: `${shortcutBase}#takwim`,
-            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+            icons: [{ src: icons[0].src, sizes: '192x192', type: icons[0].type || 'image/png' }]
           },
           {
             name: 'Carta Organisasi',
             short_name: 'Organisasi',
             url: `${shortcutBase}#organisasi`,
-            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+            icons: [{ src: icons[0].src, sizes: '192x192', type: icons[0].type || 'image/png' }]
           },
           {
             name: 'Analitik Pencapaian',
             short_name: 'Analitik',
             url: `${shortcutBase}#analitik`,
-            icons: [{ src: icons[0].src, sizes: '192x192', type: 'image/png' }]
+            icons: [{ src: icons[0].src, sizes: '192x192', type: icons[0].type || 'image/png' }]
           }
         ]
       };
@@ -3579,12 +3606,13 @@
 
     function getServiceWorkerCode() {
       return [
-        '// Service Worker Rasmi — Dashboard Koko SMKG (PWA)',
-        "const CACHE_NAME = 'koko-smkg-pwa-v1';",
+        '// Service Worker Rasmi — Dashboard Kokurikulum SMKG (PWA)',
+        "const CACHE_NAME = 'koko-smkg-pwa-v2';",
         'const PRECACHE_URLS = [',
         "  './',",
         "  './manifest.json',",
-        "  '" + SCHOOL_LOGO_URL + "'",
+        "  '" + SCHOOL_LOGO_URL + "',",
+        "  '" + PWA_ICON_URL + "'",
         '];',
         '',
         "self.addEventListener('install', (event) => {",
@@ -3658,7 +3686,7 @@
         '    return;',
         '  }',
         '',
-        '  // Aset Statik, CDN, Fon & Lencana Sekolah: Stale-While-Revalidate',
+        '  // Aset Statik, CDN, Fon, Logo & Ikon PWA: Stale-While-Revalidate',
         '  event.respondWith(',
         '    caches.match(req).then((cached) => {',
         '      const networkFetch = fetch(req)',
@@ -3701,7 +3729,7 @@
         }
       } catch (e) {}
 
-      // 2) Jika mod fail tunggal, jana Manifest Blob dinamik bersama lencana sekolah
+      // 2) Jika mod fail tunggal, jana Manifest Blob dinamik bersama ikon PWA rasmi
       if (!usedExternalManifest) {
         try {
           const icons = await buildPwaIcons();
@@ -3715,7 +3743,7 @@
             linkEl.href = url;
             linkEl.dataset.blobUrl = url;
           }
-          pwaState.manifestStatus = 'Aktif (lencana rasmi SMKG)';
+          pwaState.manifestStatus = 'Aktif (ikon PWA rasmi)';
         } catch (err) {
           pwaState.manifestStatus = 'Gagal menjana manifest';
         }
@@ -3762,7 +3790,7 @@
           newWorker.addEventListener('statechange', () => {
             if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
               newWorker.postMessage({ type: 'SKIP_WAITING' });
-              showToast('Versi baharu Dashboard Koko SMKG sedia digunakan.', 'success');
+              showToast('Versi baharu Dashboard Kokurikulum SMKG sedia digunakan.', 'success');
             }
           });
         });
@@ -3802,7 +3830,7 @@
 
     async function installPwa() {
       if (isRunningStandalone()) {
-        showToast('Dashboard Koko SMKG sudah dibuka sebagai aplikasi PWA.', 'success');
+        showToast('Dashboard Kokurikulum SMKG sudah dibuka sebagai aplikasi PWA.', 'success');
         return;
       }
 
@@ -3811,7 +3839,7 @@
           deferredInstallPrompt.prompt();
           const result = await deferredInstallPrompt.userChoice;
           if (result && result.outcome === 'accepted') {
-            showToast('Memasang Dashboard Koko SMKG ke skrin utama...', 'success');
+            showToast('Memasang Dashboard Kokurikulum SMKG ke skrin utama...', 'success');
           } else {
             showToast('Pemasangan dibatalkan.', 'warning');
           }
@@ -3852,9 +3880,9 @@
 
     function downloadManifestFile() {
       const staticIcons = [
-        { src: SCHOOL_LOGO_URL, sizes: '192x192', type: 'image/png', purpose: 'any' },
-        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'any' },
-        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        { src: PWA_ICON_URL, sizes: '192x192', type: 'image/jpeg', purpose: 'any' },
+        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'any' },
+        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'maskable' }
       ];
       const manifestObj = buildPwaManifestObj(staticIcons, true);
       downloadTextFile('manifest.json', JSON.stringify(manifestObj, null, 2), 'application/manifest+json');
@@ -3875,6 +3903,9 @@
       }
     }
 
+    // =========================================================================
+    // 10. PENDENGAR ACARA & PERMULAAN APLIKASI
+    // =========================================================================
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -3887,7 +3918,7 @@
       pwaState.canInstall = false;
       pwaState.isStandalone = true;
       updatePwaStatusUI();
-      showToast('Dashboard Koko SMKG berjaya dipasang sebagai aplikasi!', 'success');
+      showToast('Dashboard Kokurikulum SMKG berjaya dipasang sebagai aplikasi!', 'success');
     });
 
     window.addEventListener('online', () => {
@@ -3901,9 +3932,30 @@
       showToast('Mod luar talian aktif. Menggunakan data simpanan peranti.', 'warning');
     });
 
-    // =========================================================================
-    // 9. PERMULAAN APLIKASI
-    // =========================================================================
+    // Tutup modal bila klik kawasan latar gelap atau tekan kekunci Escape
+    ['detailModal', 'systemModal', 'imageModal', 'guideModal'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['detailModal', 'systemModal', 'imageModal', 'guideModal'].forEach(closeModal);
+      }
+    });
+
+    // Lukis semula carta D3 secara responsif apabila saiz skrin berubah
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderPencapaianCharts, 180);
+    });
+
+    // Mulakan semua modul sebaik sahaja halaman selesai dimuatkan
     window.addEventListener('load', () => {
       applySchoolLogo();
       updateClock();
