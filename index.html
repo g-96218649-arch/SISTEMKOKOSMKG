@@ -15,9 +15,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KOKURIKULUM SMKG" />
   <meta name="msapplication-TileColor" content="#070d1a" />
-  <meta name="msapplication-TileImage" content="https://iili.io/bB6TZmkY.jpg" />
-  <link id="pwaFavicon" rel="icon" type="image/jpeg" href="https://iili.io/bB6TZmkY.jpg" />
-  <link id="pwaAppleIcon" rel="apple-touch-icon" sizes="192x192" href="https://iili.io/bB6TZmkY.jpg" />
+  <meta name="msapplication-TileImage" content="https://iili.io/DkRzuBzh.png" />
+  <link id="pwaFavicon" rel="icon" type="image/png" href="https://iili.io/DkRzuBzh.png" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" sizes="192x192" href="https://iili.io/DkRzuBzh.png" />
   <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
 
   <!-- Fon Moden Inter & Plus Jakarta Sans -->
@@ -1610,9 +1610,6 @@
     // Pautan Logo Sekolah Rasmi (Kekal & Tidak Boleh Diubah)
     const SCHOOL_LOGO_URL = 'https://iili.io/DkRzuBzh.png';
 
-    // Pautan Ikon PWA Rasmi
-    const PWA_ICON_URL = 'https://iili.io/bB6TZmkY.jpg';
-
     // Kunci simpanan cache luar talian (localStorage)
     const CACHE_KEY_TAKWIM = 'smkg_takwim_csv_v1';
     const CACHE_KEY_PENCAPAIAN = 'smkg_pencapaian_csv_v1';
@@ -1949,7 +1946,7 @@
         { num: 5, keys: ['mei', 'may'] },
         { num: 6, keys: ['jun', 'june'] },
         { num: 7, keys: ['julai', 'july', 'jul'] },
-        { num: 8, keys: ['ogos', 'august', 'aug', 'ogo'] },
+        { num: 8, keys: ['ogos', 'august', 'aug'] },
         { num: 9, keys: ['september', 'sept', 'sep'] },
         { num: 10, keys: ['oktober', 'october', 'okt', 'oct'] },
         { num: 11, keys: ['november', 'nov'] },
@@ -3482,12 +3479,12 @@
       return null;
     }
 
-    // Jana ikon aplikasi segi empat sama (192x192 & 512x512) daripada ikon PWA rasmi
+    // Jana ikon aplikasi segi empat sama (192x192 & 512x512) daripada logo rasmi sekolah
     function buildPwaIcons() {
       const fallbackIcons = [
-        { src: PWA_ICON_URL, sizes: '192x192', type: 'image/jpeg', purpose: 'any' },
-        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'any' },
-        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'maskable' }
+        { src: SCHOOL_LOGO_URL, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ];
 
       return new Promise((resolve) => {
@@ -3537,7 +3534,7 @@
             }
           };
           img.onerror = () => resolve(fallbackIcons);
-          img.src = PWA_ICON_URL;
+          img.src = SCHOOL_LOGO_URL;
         } catch (err) {
           resolve(fallbackIcons);
         }
@@ -3607,13 +3604,12 @@
     function getServiceWorkerCode() {
       return [
         '// Service Worker Rasmi — Dashboard Kokurikulum SMKG (PWA)',
-        "const CACHE_NAME = 'koko-smkg-pwa-v3';",
+        "const CACHE_NAME = 'koko-smkg-pwa-v4';",
         'const PRECACHE_URLS = [',
         "  './',",
         "  './index.html',",
         "  './manifest.json',",
-        "  '" + SCHOOL_LOGO_URL + "',",
-        "  '" + PWA_ICON_URL + "'",
+        "  '" + SCHOOL_LOGO_URL + "'",
         '];',
         '',
         "self.addEventListener('install', (event) => {",
@@ -3695,7 +3691,7 @@
         '    return;',
         '  }',
         '',
-        '  // Aset Statik, CDN, Fon, Logo & Ikon PWA: Stale-While-Revalidate',
+        '  // Aset Statik, CDN, Fon & Logo Sekolah: Stale-While-Revalidate',
         '  event.respondWith(',
         '    caches.match(req).then((cached) => {',
         '      const networkFetch = fetch(req)',
@@ -3752,7 +3748,7 @@
             linkEl.href = url;
             linkEl.dataset.blobUrl = url;
           }
-          pwaState.manifestStatus = 'Aktif (ikon PWA rasmi)';
+          pwaState.manifestStatus = 'Aktif (ikon logo sekolah rasmi)';
         } catch (err) {
           pwaState.manifestStatus = 'Gagal menjana manifest';
         }
@@ -3889,9 +3885,9 @@
 
     function downloadManifestFile() {
       const staticIcons = [
-        { src: PWA_ICON_URL, sizes: '192x192', type: 'image/jpeg', purpose: 'any' },
-        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'any' },
-        { src: PWA_ICON_URL, sizes: '512x512', type: 'image/jpeg', purpose: 'maskable' }
+        { src: SCHOOL_LOGO_URL, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: SCHOOL_LOGO_URL, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ];
       const manifestObj = buildPwaManifestObj(staticIcons, true);
       downloadTextFile('manifest.json', JSON.stringify(manifestObj, null, 2), 'application/manifest+json');
